@@ -29,8 +29,8 @@ const navigationLinks = [
     path: "/contact",
   },
   {
-    label: "Play",
-    path: "/play",
+    label: "Styles",
+    path: "/styles",
   },
 ];
 
@@ -80,7 +80,7 @@ function Navbar() {
     applied — brings its own preset-driven navigation, so the
     default site chrome steps aside.
   */
-  if (location.pathname === "/play" || livePreset) {
+  if (location.pathname === "/styles" || livePreset) {
     return null;
   }
 

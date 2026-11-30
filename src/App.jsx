@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import AnimatedBackground from "./components/AnimatedBackground";
@@ -10,10 +10,11 @@ import AnalyticsProvider from "./analytics/AnalyticsProvider";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./pages/Home";
-import Projects from "./pages/Projects";
-import Certificates from "./pages/Certificates";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Projects from "./pages/ProjectsPage";
+import Certificates from "./pages/CertificatesPage";
+import About from "./pages/AboutPage";
+import Contact from "./pages/ContactPage";
+import NotFound from "./pages/NotFoundPage";
 
 // The Play experience carries preset-specific weight — keep it
 // out of the main bundle.
@@ -33,16 +34,81 @@ import TwoFactor from "./pages/admin/settings/TwoFactor";
 
 import WorkList from "./pages/admin/worklist/WorkList";
 import WorkDetail from "./pages/admin/worklist/WorkDetail";
-import EditPortfolio from "./pages/admin/dashboard/EditPortfolio";
 import Messages from "./pages/admin/dashboard/Messages";
 
 import Login from "./pages/auth/Login";
 
-import { PresetProvider } from "./play/PresetContext";
-import PresetSiteTheme from "./play/PresetSiteTheme";
+import { PresetProvider, usePreset } from "./play/PresetContext";
+import AppliedBadge from "./play/AppliedBadge";
 import PresetOr from "./play/PresetOr";
 
 import { ThemeProvider } from "./context/ThemeContext";
+
+import PublicShell from "./brand/PublicShell";
+
+
+// ============================================================
+// SITE FRAME
+// ============================================================
+//
+// The public pages, the 404 and the Play gallery wear the
+// I-Bell frame. A Play preview (/play?style=…) and the public
+// pages while a Play style is applied show the style alone: it
+// brings its own nav, with the applied badge as the way back.
+// The admin and login keep the original frame.
+// ============================================================
+
+const keepsOldFrame = (pathname) => {
+    const path = pathname.toLowerCase();
+    return (
+        path === "/login" ||
+        path === "/admin" ||
+        path.startsWith("/admin/")
+    );
+};
+
+const STYLED_PATHS = new Set(["/", "/projects", "/certificates", "/about", "/contact"]);
+
+// Play was renamed Styles: old /play links (and copied share links) still land
+function PlayRedirect() {
+    const { search } = useLocation();
+    return <Navigate to={`/styles${search}`} replace />;
+}
+
+function SiteFrame({ children }) {
+    const { pathname, search } = useLocation();
+    const { livePreset } = usePreset();
+    const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+
+    if (path === "/styles" && new URLSearchParams(search).has("style")) {
+        return <main>{children}</main>;
+    }
+
+    if (livePreset && STYLED_PATHS.has(path)) {
+        return (
+            <>
+                {children}
+                <AppliedBadge />
+            </>
+        );
+    }
+
+    if (!keepsOldFrame(pathname)) {
+        return <PublicShell>{children}</PublicShell>;
+    }
+
+    return (
+        <>
+            <AnimatedBackground />
+            <ScrollProgress />
+
+            <div className="relative z-10">
+                <Navbar />
+                <main>{children}</main>
+            </div>
+        </>
+    );
+}
 
 function App() {
     return (
@@ -52,15 +118,8 @@ function App() {
 
             <AnalyticsProvider />
 
-            <AnimatedBackground />
-            <ScrollProgress />
-            <PresetSiteTheme />
 
-            <div className="relative z-10">
-
-                <Navbar />
-
-                <main>
+            <SiteFrame>
                     <Routes>
 
                         {/* =========================================
@@ -119,8 +178,10 @@ function App() {
                             }
                         />
 
+                        <Route path="/play" element={<PlayRedirect />} />
+
                         <Route
-                            path="/play"
+                            path="/styles"
                             element={
                                 <Suspense fallback={null}>
                                     <Play />
@@ -151,16 +212,18 @@ function App() {
                         />
 
                         {/* =========================================
-                            PORTFOLIO CONTENT EDITOR
-                            The ONLY editing surface. Admin-only.
+                            RETIRED CONTENT EDITOR
+                            Content now lives in src/content/data/.
+                            Old bookmarks land on the dashboard.
                         ========================================= */}
 
                         <Route
                             path="/admin/edit"
                             element={
-                                <ProtectedRoute>
-                                    <EditPortfolio />
-                                </ProtectedRoute>
+                                <Navigate
+                                    to="/admin/dashboard"
+                                    replace
+                                />
                             }
                         />
 
@@ -292,10 +355,14 @@ function App() {
                             }
                         />
 
-                    </Routes>
-                </main>
+                        {/* =========================================
+                            ANYTHING ELSE: the new-look 404
+                        ========================================= */}
 
-            </div>
+                        <Route path="*" element={<NotFound />} />
+
+                    </Routes>
+            </SiteFrame>
 
         </div>
         </PresetProvider>

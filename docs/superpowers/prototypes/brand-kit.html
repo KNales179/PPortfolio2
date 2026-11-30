@@ -1,0 +1,474 @@
+<title>I-Bell Brand Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Onest:wght@400..700&family=Unbounded:wght@500..800&display=swap">
+<style>
+  /* Layout: one column of open sections on the Bell Metal ground, grouped by space and hairlines. Specimens sit on plates only where they depict a surface (a tab bar, a phone, a chat). */
+  :root {
+    --bg: #EEEDF1; --sheet: #F8F7FB; --ink: #1B1722; --muted: #615C6B; --line: #D9D6E0; --line-strong: #B4AFBF;
+    --accent: #4F2BD1; --accent-ink: #FFFFFF; --bronze: #A4692B; --bronze-text: #8C5A22; --bronze-ink: #FFFFFF;
+    --guide: rgb(79 43 209 / 0.3); --shadow: 0 2px 4px rgb(20 16 30 / 0.06), 0 18px 40px -18px rgb(20 16 30 / 0.4);
+    --mk-ink: #1B1722; --mk-main: #4F2BD1; --mk-detail: #A4692B;
+    --wash-v: color-mix(in srgb, var(--accent) 16%, var(--sheet)); --wash-b: color-mix(in srgb, var(--bronze) 18%, var(--sheet)); --wash-i: color-mix(in srgb, var(--ink) 9%, var(--sheet));
+    /* fixed specimen plates: the dark brand plate, and a generic browser's tab colours */
+    --plate-dark: #14121A; --plate-dark-ink: #EDEBF2; --plate-dark-accent: #A08CFF; --plate-dark-bronze: #D69A55; --plate-dark-muted: #A29DAD;
+    --tab-l-bar: #DEE1E6; --tab-l-tab: #FFFFFF; --tab-l-ink: #3C4043; --tab-d-bar: #202124; --tab-d-tab: #35363A; --tab-d-ink: #E8EAED;
+    --fav-l-main: #4F2BD1; --fav-l-detail: #A4692B; --phone: #2A2733; --app: #4A4656; --chat: #FFFFFF; --chat-ink: #1B1722;
+    --f-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --f-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --f-data: "Martian Mono", "Cascadia Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14121A; --sheet: #1C1924; --ink: #EDEBF2; --muted: #A29DAD; --line: #2F2B38; --line-strong: #4C4757;
+      --accent: #A08CFF; --accent-ink: #14121A; --bronze: #D69A55; --bronze-text: #D69A55; --bronze-ink: #14121A;
+      --guide: rgb(160 140 255 / 0.32); --shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+      --mk-ink: #EDEBF2; --mk-main: #A08CFF; --mk-detail: #D69A55; --chat: #25212E; --chat-ink: #EDEBF2;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14121A; --sheet: #1C1924; --ink: #EDEBF2; --muted: #A29DAD; --line: #2F2B38; --line-strong: #4C4757;
+    --accent: #A08CFF; --accent-ink: #14121A; --bronze: #D69A55; --bronze-text: #D69A55; --bronze-ink: #14121A;
+    --guide: rgb(160 140 255 / 0.32); --shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+    --mk-ink: #EDEBF2; --mk-main: #A08CFF; --mk-detail: #D69A55; --chat: #25212E; --chat-ink: #EDEBF2;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--accent); }
+  ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1, h2, h3 { margin: 0; font-family: var(--f-display); text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
+  h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 650; line-height: 1.12; letter-spacing: -0.025em; }
+  h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0; text-wrap: pretty; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  figure { margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .lead { margin-top: 16px; max-width: 62ch; font-size: 1.08rem; color: var(--muted); }
+  .sec { padding-top: clamp(56px, 8vw, 104px); }
+  .sec-head { border-top: 1px solid var(--line); padding-top: 18px; }
+  .sec-head p { margin-top: 10px; max-width: 64ch; color: var(--muted); }
+  .data { font-family: var(--f-data); font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+  .btn:hover { background: color-mix(in srgb, var(--accent) 84%, var(--ink)); }
+  .btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .btn.quiet:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .btn svg { width: 10px; height: 10px; fill: currentColor; }
+  .notes { display: grid; gap: 8px; margin-top: 22px; max-width: 70ch; }
+  .notes li { position: relative; padding-left: 18px; color: var(--muted); }
+  .notes li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  /* the eye-bell */
+  svg.mark { display: block; overflow: hidden; }
+  .c-lid { opacity: 0; visibility: hidden; }
+  .dings path { fill: none; stroke: var(--mk-detail); stroke-width: 6; stroke-linecap: round; opacity: 0; visibility: hidden; }
+  .guides { fill: none; stroke: var(--guide); stroke-width: 0.8; }
+
+  /* the wordmark */
+  .lockup { display: inline-flex; align-items: center; gap: 0.32em; color: var(--ink); font-family: var(--f-display); font-weight: 700; letter-spacing: -0.03em; line-height: 0.92; }
+  .lockup .lk-mark { width: 1.55em; height: 1.55em; flex: none; }
+  .lockup.v { flex-direction: column; align-items: flex-start; gap: 0.28em; }
+  .lockup.v .lk-mark { width: 2.2em; height: 2.2em; margin-left: -0.32em; }
+  .lk-dot { display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.04em; border-radius: 50%; background: var(--bronze); }
+  .lk-mid { display: inline-block; width: 0.19em; height: 0.19em; margin: 0 0.07em; border-radius: 50%; background: var(--bronze); vertical-align: 0.3em; }
+  .lk-say { font-family: var(--f-data); font-weight: 500; font-size: 0.2em; letter-spacing: 0; color: var(--muted); }
+  .on-dark { background: var(--plate-dark); --ink: var(--plate-dark-ink); --muted: var(--plate-dark-muted); --mk-main: var(--plate-dark-accent); --mk-detail: var(--plate-dark-bronze); --bronze: var(--plate-dark-bronze); color: var(--plate-dark-ink); }
+  .on-violet { background: var(--accent); --ink: var(--accent-ink); --muted: color-mix(in srgb, var(--accent-ink) 75%, var(--accent)); --mk-main: var(--accent-ink); --mk-detail: var(--bronze); color: var(--accent-ink); }
+</style>
+<style>
+  /* ---------- intro stage: a small copy of the homepage, with the intro playing over it ---------- */
+  .stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; margin-top: 28px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+  .mini { position: absolute; inset: 0; display: grid; grid-template-columns: 6.5cqw minmax(0, 1fr); }
+  .mini-rail { display: flex; flex-direction: column; align-items: center; gap: 2.4cqw; padding-top: 2.4cqw; border-right: 1px solid var(--line); background: var(--bg); }
+  .mini-rail .mark { width: 3.6cqw; height: 3.6cqw; }
+  .mini-rail i { width: 1.6cqw; height: 1.6cqw; border: 1.5px solid var(--muted); opacity: 0.7; }
+  .mini-hero { position: relative; overflow: hidden; padding: 7cqw 0 0 5cqw; }
+  .mini-ghost { position: absolute; right: -2cqw; bottom: 3cqw; font-family: var(--f-display); font-weight: 800; font-size: 21cqw; line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 30%, transparent); white-space: nowrap; }
+  .mini-name { position: relative; font-family: var(--f-display); font-weight: 750; font-size: 7.6cqw; line-height: 0.92; letter-spacing: -0.04em; }
+  .mini-role { position: relative; margin-top: 2cqw; font-family: var(--f-display); font-weight: 500; font-size: 1.7cqw; }
+  .mini-cta { position: relative; display: inline-block; margin-top: 2.4cqw; padding: 1.1cqw 1.8cqw; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 1.3cqw; }
+  .mini-c { position: absolute; box-shadow: var(--shadow); display: flex; align-items: flex-end; padding: 1.2cqw; font-family: var(--f-display); font-weight: 650; font-size: 1.8cqw; }
+  .mini-c.a { right: 22cqw; top: 9cqw; width: 22cqw; height: 16cqw; background: var(--wash-v); color: var(--accent); rotate: -3deg; }
+  .mini-c.b { right: 6cqw; top: 6cqw; width: 16cqw; height: 22cqw; background: var(--wash-b); color: var(--bronze-text); rotate: 4deg; }
+  .mini-c.c { right: 13cqw; top: 26cqw; width: 19cqw; height: 12cqw; background: var(--wash-i); color: var(--ink); rotate: 1.5deg; }
+
+  .intro { position: absolute; inset: 0; z-index: 5; }
+  .intro[hidden] { display: none; }
+  .strips { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .strips i { background: var(--bg); box-shadow: inset -1px 0 0 color-mix(in srgb, var(--accent) 7%, transparent); }
+  .lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2.6cqw; }
+  .lock .mark { width: 17cqw; height: 17cqw; flex: none; }
+  .lock-text { display: grid; gap: 1.2cqw; }
+  .lock-name { font-family: var(--f-display); font-weight: 700; font-size: 5.6cqw; line-height: 0.92; letter-spacing: -0.035em; }
+  .lock-name .ch { display: inline-block; }
+  .lock-name .lk-dot { width: 0.19em; height: 0.19em; }
+  .lock-say { font-family: var(--f-data); font-size: 1.25cqw; color: var(--muted); }
+  .stage-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+
+  /* ---------- wordmark specimens ---------- */
+  .marks { margin-top: 32px; display: grid; gap: 40px; }
+  .hero-lockup { font-size: clamp(2.2rem, 6.2vw, 4.6rem); }
+  .lockups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 28px; align-items: end; }
+  .lockups figure { display: grid; gap: 12px; }
+  .lockups figcaption, .specimen figcaption { font-size: 0.9rem; color: var(--muted); }
+  .lockups figcaption b, .specimen figcaption b { color: var(--ink); font-weight: 600; }
+  .plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plates > div { display: grid; place-items: center; min-height: 168px; padding: 28px 16px; font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
+  .plates > .on-light { background: var(--sheet); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+  .rules li { padding-block: 14px; border-top: 1px solid var(--line); color: var(--muted); }
+  .rules b { display: block; color: var(--ink); font-weight: 600; }
+  .context { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: stretch; }
+  .ctx-nav { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); padding: 22px 20px; display: grid; gap: 14px; align-content: start; font-size: 1.15rem; }
+  .ctx-nav .role { font-size: 0.82rem; color: var(--muted); margin-top: -6px; }
+  .ctx-nav ul { display: grid; gap: 8px; margin-top: 6px; font-size: 0.92rem; color: var(--muted); }
+  .ctx-nav li.on { color: var(--ink); font-weight: 600; }
+  .ctx-nav li.on::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: var(--bronze); }
+  .ctx-foot { display: grid; align-content: end; gap: 18px; padding: 22px 20px; box-shadow: inset 0 0 0 1px var(--line); }
+  .ctx-foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 0.88rem; color: var(--muted); }
+
+  /* ---------- icons ---------- */
+  .icons { margin-top: 32px; display: grid; gap: 44px; }
+  .tabs { display: grid; gap: 18px; }
+  .tabbar { display: flex; align-items: flex-end; height: 46px; padding: 0 14px; }
+  .tabbar.l { background: var(--tab-l-bar); }
+  .tabbar.d { background: var(--tab-d-bar); }
+  .tab { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; border-radius: 9px 9px 0 0; font: 400 12.5px/1 system-ui, sans-serif; white-space: nowrap; overflow: hidden; max-width: 330px; }
+  .l .tab { background: var(--tab-l-tab); color: var(--tab-l-ink); }
+  .d .tab { background: var(--tab-d-tab); color: var(--tab-d-ink); }
+  .tab svg { width: 16px; height: 16px; flex: none; }
+  .tab.dim { background: transparent; opacity: 0.7; }
+  .zoom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; }
+  .zoom figure { display: grid; gap: 8px; }
+  .zoom img { display: block; image-rendering: pixelated; }
+  .zoom .px16 { width: 128px; height: 128px; }
+  .zoom .px32 { width: 128px; height: 128px; }
+  .zoom .tile-l { background: var(--tab-l-tab); box-shadow: inset 0 0 0 1px var(--line); }
+  .home-share { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; align-items: start; }
+  .phone { background: var(--phone); padding: 28px 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; justify-items: center; }
+  .app { display: grid; gap: 6px; justify-items: center; font: 400 11px system-ui, sans-serif; color: var(--plate-dark-ink); }
+  .app span { width: 56px; height: 56px; border-radius: 22%; background: var(--app); display: block; overflow: hidden; }
+  .app img { width: 56px; height: 56px; display: block; }
+  .chat { background: var(--chat); color: var(--chat-ink); padding: 12px; box-shadow: var(--shadow); display: grid; gap: 10px; max-width: 560px; }
+  .chat img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; }
+  .chat b { font-size: 0.95rem; }
+  .chat p { font-size: 0.85rem; opacity: 0.75; }
+  .files li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr); gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+  .files li:last-child { border-bottom: 1px solid var(--line); }
+  .files .data { color: var(--ink); }
+  .files span:last-child { color: var(--muted); }
+  footer.end { padding-block: 64px 96px; }
+
+  @media (max-width: 760px) {
+    .plates, .context, .home-share { grid-template-columns: minmax(0, 1fr); }
+    .phone { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 8px; padding: 22px 12px; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><clipPath id="eye-clip"><path d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/></clipPath></defs>
+  <symbol id="eyebell" viewBox="0 0 240 240">
+    <circle cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+    <path fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+    <circle cx="120" cy="174" r="13" fill="var(--mk-detail)"/>
+  </symbol>
+  <symbol id="eyebell-small" viewBox="32 34 176 176">
+    <circle cx="120" cy="46" r="11" fill="var(--mk-main)"/>
+    <path fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+    <circle cx="120" cy="173" r="15" fill="var(--mk-detail)"/>
+  </symbol>
+</svg>
+
+<main>
+  <header class="wrap sec" style="padding-top:clamp(40px,7vw,88px)">
+    <h1>Wordmark, icons and intro</h1>
+    <p class="lead">The last three brand pieces. Every page uses them: the wordmark in the nav and footer, the icons in browser tabs, on phones and in link previews, and the intro the first time someone visits.</p>
+  </header>
+
+  <section class="wrap sec" id="intro-sec">
+    <div class="sec-head">
+      <h2>The intro</h2>
+      <p>The eye-bell draws itself from nothing, the way your friend's KA does, then hands the screen over to the site. The page underneath is already there the whole time.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="mini" aria-hidden="true">
+        <div class="mini-rail">
+          <svg class="mark" id="navMark" viewBox="0 0 240 240">
+            <g class="c-bell">
+              <circle class="c-knob" cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+              <path class="c-body" fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+              <g clip-path="url(#eye-clip)"><g class="c-look"><circle class="c-pupil" cx="120" cy="174" r="13" fill="var(--mk-detail)"/></g></g>
+              <path class="c-lid" fill="var(--mk-main)" d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+            </g>
+            <g class="dings"><path data-dir="-1" d="M46 96 Q34 118 46 140"/><path data-dir="-1" d="M32 88 Q14 118 32 148"/><path data-dir="1" d="M194 96 Q206 118 194 140"/><path data-dir="1" d="M208 88 Q226 118 208 148"/></g>
+          </svg>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="mini-hero">
+          <span class="mini-ghost">IVHEL</span>
+          <div class="mini-c a">FiCo</div><div class="mini-c b">TODA-GO</div><div class="mini-c c">BEYA</div>
+          <p class="mini-name">Ivhel<br>Nales</p>
+          <p class="mini-role">Mobile &amp; full-stack developer</p>
+          <span class="mini-cta">See the work</span>
+        </div>
+      </div>
+      <div class="intro" id="intro" hidden>
+        <div class="strips"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lock">
+          <svg class="mark" id="introMark" viewBox="0 0 240 240" aria-hidden="true">
+            <g class="guides">
+              <line x1="120" y1="12" x2="120" y2="228"/>
+              <line x1="14" y1="172" x2="226" y2="172"/>
+              <circle cx="120" cy="47" r="9"/>
+              <circle cx="120" cy="96" r="40"/>
+              <circle cx="120" cy="92.97" r="98.03"/>
+              <circle cx="120" cy="251.03" r="98.03"/>
+            </g>
+            <g class="c-bell">
+              <circle class="c-knob" cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+              <path class="c-body" fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+              <g clip-path="url(#eye-clip)"><g class="c-look"><circle class="c-pupil" cx="120" cy="174" r="13" fill="var(--mk-detail)"/></g></g>
+              <path class="c-lid" fill="var(--mk-main)" d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+            </g>
+            <g class="dings"><path data-dir="-1" d="M46 96 Q34 118 46 140"/><path data-dir="-1" d="M32 88 Q14 118 32 148"/><path data-dir="1" d="M194 96 Q206 118 194 140"/><path data-dir="1" d="M208 88 Q226 118 208 148"/></g>
+          </svg>
+          <div class="lock-text">
+            <p class="lock-name"><span class="chs">Ivhel Nales</span><i class="lk-dot"></i></p>
+            <p class="lock-say">say it: eye-bell</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage-ctl">
+      <button type="button" class="btn" id="play-full"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Play the intro</button>
+      <button type="button" class="btn quiet" id="play-light">Play the light version</button>
+      <span class="data" id="intro-state">Click the screen during the intro to skip it.</span>
+    </div>
+    <ul class="notes">
+      <li><b>Full, about 2.6 s.</b> Construction lines draw in, the knob pops, the bell fills downward, the eye opens, the clapper drops into it and the bell rings. Your name rises beside it and the bronze dot lands last.</li>
+      <li><b>The handoff.</b> The screen lifts away column by column along the 12-column grid, while the bell flies into its spot in the nav and rings once more there.</li>
+      <li><b>Once per visit.</b> A click, key press, tap or scroll speeds it straight to the end. Light devices get the short version, about 1 s. Reduced motion gets no intro at all.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="wordmark">
+    <div class="sec-head">
+      <h2>The wordmark</h2>
+      <p>Your name in Unbounded, finished with the clapper. The bronze dot is the same round piece that hangs inside the bell, so the name ends the way the logo does. It's also the only circle in the lettering, which keeps the rule that circles belong to the brand.</p>
+    </div>
+    <div class="marks">
+      <div class="hero-lockup"><span class="lockup"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span></div>
+      <div class="lockups">
+        <figure><span class="lockup" style="font-size:1.9rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span><figcaption><b>Horizontal.</b> The nav panel, the footer, the contact band.</figcaption></figure>
+        <figure><span class="lockup v" style="font-size:2.1rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel<br>Nales<i class="lk-dot"></i></span><span class="lk-say">say it: eye-bell</span></span><figcaption><b>Stacked.</b> The intro, the share image, anywhere with height to spare.</figcaption></figure>
+        <figure><span class="lockup" style="font-size:2.3rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>I<i class="lk-mid"></i>Bell</span></span><figcaption><b>Short: I·Bell.</b> The dot replaces the hyphen in "I-Bell" and sits at the middle like a joint. For handles and tight spaces.</figcaption></figure>
+      </div>
+      <div class="plates">
+        <div class="on-light"><span class="lockup"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span></div>
+        <div class="on-dark"><span class="lockup"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span></div>
+        <div class="on-violet"><span class="lockup"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span></div>
+      </div>
+      <ul class="rules">
+        <li><b>Type</b>Unbounded 700, tracking −0.03em. The site already loads the font, so the wordmark is live text, not an image.</li>
+        <li><b>The dot</b>Always bronze and always round. It sits on the baseline after "Nales" and at mid height in "I·Bell".</li>
+        <li><b>Space</b>Keep at least half the bell's width clear around any lockup.</li>
+        <li><b>Smallest sizes</b>Horizontal lockup 120 px wide. Below 24 px, the bell alone switches to the heavier icon cut shown further down.</li>
+      </ul>
+      <div class="context">
+        <div class="ctx-nav">
+          <span class="lockup" style="font-size:1.2rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel Nales<i class="lk-dot"></i></span></span>
+          <span class="role">Mobile &amp; full-stack developer</span>
+          <ul><li class="on">Home</li><li>Projects</li><li>Certificates</li><li>About</li><li>Contact</li><li>Play</li></ul>
+        </div>
+        <div class="ctx-foot">
+          <span class="lockup v" style="font-size:2.6rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>Ivhel<br>Nales<i class="lk-dot"></i></span></span>
+          <div class="row"><span>Mobile &amp; full-stack developer</span><span class="lockup" style="font-size:0.95rem;gap:0.4em"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>I<i class="lk-mid"></i>Bell</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="icons">
+    <div class="sec-head">
+      <h2>The icons</h2>
+      <p>At tab size the full logo turns to mush, so the icon is a heavier cut: the bell cropped tight, a bigger knob and a bigger clapper. The tab icon follows the visitor's light or dark setting by itself.</p>
+    </div>
+    <div class="icons">
+      <figure class="specimen tabs">
+        <div class="tabbar l"><div class="tab"><svg aria-hidden="true" style="--mk-main:var(--fav-l-main);--mk-detail:var(--fav-l-detail)"><use href="#eyebell-small"/></svg>Ivhel Nales · Mobile &amp; full-stack developer</div><div class="tab dim">New tab</div></div>
+        <div class="tabbar d"><div class="tab"><svg aria-hidden="true" style="--mk-main:var(--plate-dark-accent);--mk-detail:var(--plate-dark-bronze)"><use href="#eyebell-small"/></svg>Ivhel Nales · Mobile &amp; full-stack developer</div><div class="tab dim">New tab</div></div>
+        <figcaption><b>Browser tabs at real size.</b> One SVG file swaps violet for lilac when the browser is dark.</figcaption>
+      </figure>
+      <div class="zoom">
+        <figure><img class="px16 tile-l" src="favicon-16.png" alt="The 16 pixel icon enlarged eight times"><figcaption class="data">16 px, shown ×8</figcaption></figure>
+        <figure><img class="px32 tile-l" src="favicon-32.png" alt="The 32 pixel icon enlarged four times"><figcaption class="data">32 px, shown ×4</figcaption></figure>
+      </div>
+      <div class="home-share">
+        <figure class="specimen">
+          <div class="phone" aria-label="A phone home screen with the I-Bell app icon">
+            <div class="app"><span></span>Photos</div><div class="app"><span></span>Mail</div><div class="app"><span></span>Maps</div><div class="app"><span></span>Notes</div>
+            <div class="app"><span></span>Clock</div><div class="app"><span><img src="icon-192.png" alt=""></span>Ivhel</div><div class="app"><span></span>Music</div><div class="app"><span></span>Files</div>
+          </div>
+          <figcaption><b>Saved to a home screen.</b> Lilac bell on the dark ground, so it stands out among bright icons.</figcaption>
+        </figure>
+        <figure class="specimen">
+          <div class="chat"><img src="og-image.png" alt="The share image: Ivhel Nales, Mobile and full-stack developer, the eye-bell with its construction lines, and the outlined IVHEL"><b>Ivhel Nales · Mobile &amp; full-stack developer</b><p>Portfolio</p></div>
+          <figcaption><b>When your link is shared.</b> The share image is 1200 × 630, with the stacked wordmark, the eye-bell on its construction lines, and your outlined IVHEL along the bottom.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="files">
+    <div class="sec-head">
+      <h2>Files</h2>
+      <p>Saved in your project at <span class="data">docs/superpowers/prototypes/brand-assets/</span>, ready to move into <span class="data">public/</span> during the build.</p>
+    </div>
+    <ul class="files" style="margin-top:20px">
+      <li><span class="data">favicon.svg</span><span>Tab icon for modern browsers; switches colours with light and dark</span></li>
+      <li><span class="data">favicon.ico</span><span>16, 32 and 48 px for older browsers</span></li>
+      <li><span class="data">favicon-16.png, favicon-32.png, favicon-48.png</span><span>The same icon as separate PNGs</span></li>
+      <li><span class="data">apple-touch-icon.png</span><span>180 px, for iPhone and iPad home screens</span></li>
+      <li><span class="data">icon-192.png, icon-512.png</span><span>For Android and installed web apps</span></li>
+      <li><span class="data">icon-maskable-512.png</span><span>The same with extra margin, so Android can crop it into any shape</span></li>
+      <li><span class="data">og-image.png</span><span>1200 × 630 share image for link previews</span></li>
+    </ul>
+  </section>
+  <footer class="wrap end"><span class="lockup" style="font-size:1.1rem"><svg class="lk-mark" aria-hidden="true"><use href="#eyebell"/></svg><span>I<i class="lk-mid"></i>Bell</span></span></footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const g = window.gsap;
+  const stage = document.getElementById("stage");
+  const intro = document.getElementById("intro");
+  const mark = document.getElementById("introMark");
+  const navMark = document.getElementById("navMark");
+  const state = document.getElementById("intro-state");
+  const buttons = [document.getElementById("play-full"), document.getElementById("play-light")];
+  if (!g) { buttons.forEach((b) => { b.hidden = true; }); state.textContent = "The animation library didn't load, so the intro can't play here."; return; }
+
+  // split the name into letters once, so they can rise one after another
+  const chs = intro.querySelector(".chs");
+  const text = chs.textContent;
+  chs.textContent = "";
+  chs.setAttribute("aria-label", text);
+  [...text].forEach((c) => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = c === " " ? " " : c;
+    s.setAttribute("aria-hidden", "true");
+    chs.appendChild(s);
+  });
+  const letters = chs.querySelectorAll(".ch");
+  const dot = intro.querySelector(".lk-dot");
+  const say = intro.querySelector(".lock-say");
+  const strips = intro.querySelectorAll(".strips i");
+  const lockText = intro.querySelector(".lock-text");
+
+  /* the ring: a damped swing, a blink and two pairs of sound arcs */
+  const AMPS = [11, -8, 5, -2.5, 0];
+  const DURS = [0.13, 0.22, 0.2, 0.18, 0.24];
+  function ring(svg, tl, at) {
+    const swing = (el, scale, start) => {
+      let t = start;
+      AMPS.forEach((a, i) => { tl.to(el, { rotation: a * scale, svgOrigin: "120 47", duration: DURS[i], ease: "sine.inOut" }, t); t += DURS[i]; });
+    };
+    swing(svg.querySelector(".c-bell"), 1, at);
+    swing(svg.querySelector(".c-pupil"), -0.45, at + 0.07);
+    const lid = svg.querySelector(".c-lid");
+    tl.set(lid, { autoAlpha: 1, scaleY: 0, transformOrigin: "50% 50%" }, at + 0.02);
+    tl.to(lid, { scaleY: 1, duration: 0.08, ease: "power2.in" }, at + 0.02);
+    tl.to(lid, { scaleY: 0, duration: 0.14, ease: "power2.out" }, at + 0.12);
+    tl.set(lid, { autoAlpha: 0 }, at + 0.27);
+    svg.querySelectorAll(".dings path").forEach((p, i) => {
+      const dir = Number(p.dataset.dir);
+      const lag = i % 2 ? 0.07 : 0;
+      tl.fromTo(p, { autoAlpha: 0, x: 0 }, { autoAlpha: 1, x: dir * 3, duration: 0.14, ease: "power2.out", immediateRender: false }, at + 0.04 + lag);
+      tl.to(p, { autoAlpha: 0, x: dir * 10, duration: 0.5, ease: "power1.in" }, at + 0.2 + lag);
+    });
+  }
+
+  let tl = null;
+  function reset() {
+    g.set([mark, ...letters, dot, say, lockText, ...strips], { clearProps: "all" });
+    g.set(mark.querySelectorAll(".c-bell, .c-knob, .c-body, .c-pupil, .c-lid, .dings path, .guides > *"), { clearProps: "all" });
+  }
+  // where the big bell has to travel to land exactly on the nav's bell
+  function flight() {
+    const a = mark.getBoundingClientRect();
+    const b = navMark.getBoundingClientRect();
+    return { x: b.left - a.left, y: b.top - a.top, scale: b.width / a.width };
+  }
+
+  function play(full) {
+    if (tl) tl.progress(1);
+    reset();
+    intro.hidden = false;
+    buttons.forEach((b) => { b.disabled = true; });
+    state.textContent = full ? "Playing the full intro. Click the screen to skip." : "Playing the light version.";
+    tl = g.timeline({ onComplete: done });
+    const f = flight();
+    const knob = mark.querySelector(".c-knob");
+    const body = mark.querySelector(".c-body");
+    const pupil = mark.querySelector(".c-pupil");
+    const lid = mark.querySelector(".c-lid");
+    const guides = [...mark.querySelectorAll(".guides > *")];
+    let handoff;
+    if (full) {
+      // 1. construction lines draw in
+      guides.forEach((el) => { const len = el.getTotalLength(); g.set(el, { strokeDasharray: len, strokeDashoffset: len }); });
+      tl.to(guides, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.06 }, 0);
+      // 2. the knob pops, the bell fills downward along the lines, the eye opens, the clapper drops in
+      tl.fromTo(knob, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 0.45);
+      tl.fromTo(body, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.inOut" }, 0.55);
+      tl.set(lid, { autoAlpha: 1, scaleY: 1, transformOrigin: "50% 50%" }, 0.98);
+      tl.to(lid, { scaleY: 0, duration: 0.2, ease: "power2.out" }, 1.08);
+      tl.set(lid, { autoAlpha: 0 }, 1.28);
+      tl.fromTo(pupil, { y: -127, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "bounce.out" }, 1.12);
+      // 3. the name rises beside it, the bronze dot lands last
+      tl.fromTo(letters, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out", stagger: 0.035 }, 1.15);
+      tl.fromTo(dot, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "elastic.out(1, 0.45)" }, 1.62);
+      tl.fromTo(say, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.7);
+      // 4. the bell rings, the lines fade
+      ring(mark, tl, 1.5);
+      tl.to(guides, { autoAlpha: 0, duration: 0.3 }, 1.6);
+      handoff = 2.15;
+    } else {
+      g.set(guides, { autoAlpha: 0 });
+      tl.fromTo([knob, body, pupil], { scale: 0.7, autoAlpha: 0, transformOrigin: "50% 50%" }, { scale: 1, autoAlpha: 1, duration: 0.25, ease: "power3.out" }, 0);
+      tl.fromTo(lockText, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: "power3.out" }, 0.08);
+      handoff = 0.45;
+    }
+    // 5. the handoff: the screen lifts away column by column, the bell flies into the nav
+    tl.to(mark, { x: f.x, y: f.y, scale: f.scale, transformOrigin: "0 0", duration: full ? 0.55 : 0.4, ease: "power3.inOut" }, handoff);
+    tl.to(lockText, { autoAlpha: 0, x: -14, duration: 0.2, ease: "power2.in" }, handoff);
+    tl.to(strips, { yPercent: -102, duration: full ? 0.5 : 0.4, ease: "power3.inOut", stagger: full ? 0.03 : 0.015 }, handoff + 0.05);
+    tl.to({}, { duration: 0.6 }, handoff);
+  }
+
+  function done() {
+    intro.hidden = true;
+    reset();
+    buttons.forEach((b) => { b.disabled = false; });
+    state.textContent = "Click the screen during the intro to skip it.";
+    // the nav's own bell takes over and rings once
+    const r = g.timeline();
+    ring(navMark, r, 0);
+    tl = null;
+  }
+
+  document.getElementById("play-full").addEventListener("click", () => play(true));
+  document.getElementById("play-light").addEventListener("click", () => play(false));
+  // a click on the screen during the intro speeds it to the end
+  stage.addEventListener("pointerdown", () => { if (tl) tl.timeScale(5); });
+})();
+</script>

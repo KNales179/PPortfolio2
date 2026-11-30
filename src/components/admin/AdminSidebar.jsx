@@ -6,7 +6,6 @@ import {
     LayoutDashboard,
     Mail,
     Settings,
-    SquarePen,
     UserCircle,
     Users,
     X,
@@ -360,12 +359,6 @@ function AdminSidebar({ open, onClose }) {
                         <SectionTitle>Portfolio</SectionTitle>
 
                         <div className="space-y-1">
-                            <NavItem
-                                to="/admin/edit"
-                                icon={SquarePen}
-                                label="Edit Portfolio"
-                                onClose={onClose}
-                            />
                             <NavItem
                                 to="/admin/dashboard/messages"
                                 icon={Mail}

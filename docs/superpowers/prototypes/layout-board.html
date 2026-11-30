@@ -1,0 +1,1260 @@
+<title>I-Bell Layout Directions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Onest:wght@400..700&family=Unbounded:wght@500..800&display=swap">
+<style>
+  /* Layout: Swiss asymmetric page. A sticky index rail is the grid's first column; topics run down the second, grouped by space and hairlines, never boxed. Example screens carry corner ticks like drawing sheets. */
+  :root {
+    --bg: #EEEDF1;
+    --sheet: #F8F7FB;
+    --card: #FFFFFF;
+    --ink: #1B1722;
+    --muted: #615C6B;
+    --line: #D9D6E0;
+    --line-strong: #B4AFBF;
+    --accent: #4F2BD1;
+    --accent-ink: #FFFFFF;
+    --bronze: #A4692B;
+    --bronze-text: #8C5A22;
+    --bronze-ink: #FFFFFF;
+    --tick: #9A94A6;
+    --guide: rgb(27 23 34 / 0.24);
+    --soft-shadow: rgb(20 16 30 / 0.22);
+    --mk-ink: #1B1722;
+    --mk-main: #4F2BD1;
+    --mk-detail: #A4692B;
+    --wash-v: color-mix(in srgb, var(--accent) 16%, var(--sheet));
+    --wash-b: color-mix(in srgb, var(--bronze) 18%, var(--sheet));
+    --wash-i: color-mix(in srgb, var(--ink) 8%, var(--sheet));
+    --stripe: color-mix(in srgb, var(--accent) 5%, transparent);
+    --f-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --f-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --f-data: "Martian Mono", "Cascadia Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14121A; --sheet: #1C1924; --card: #25212E; --ink: #EDEBF2; --muted: #A29DAD; --line: #2F2B38; --line-strong: #4C4757;
+      --accent: #A08CFF; --accent-ink: #14121A; --bronze: #D69A55; --bronze-text: #D69A55; --bronze-ink: #14121A;
+      --tick: #615B6C; --guide: rgb(237 235 242 / 0.2); --soft-shadow: rgb(0 0 0 / 0.55);
+      --mk-ink: #EDEBF2; --mk-main: #A08CFF; --mk-detail: #D69A55;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14121A; --sheet: #1C1924; --card: #25212E; --ink: #EDEBF2; --muted: #A29DAD; --line: #2F2B38; --line-strong: #4C4757;
+    --accent: #A08CFF; --accent-ink: #14121A; --bronze: #D69A55; --bronze-text: #D69A55; --bronze-ink: #14121A;
+    --tick: #615B6C; --guide: rgb(237 235 242 / 0.2); --soft-shadow: rgb(0 0 0 / 0.55);
+    --mk-ink: #EDEBF2; --mk-main: #A08CFF; --mk-detail: #D69A55;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent; scroll-padding-top: 72px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--f-text); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; caret-color: var(--accent); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3 { margin: 0; font-family: var(--f-display); text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 650; line-height: 1.06; letter-spacing: -0.035em; }
+  h2 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 650; line-height: 1.14; letter-spacing: -0.025em; }
+  h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  figure { margin: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .data, .code { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+
+  /* page grid */
+  .page { display: grid; grid-template-columns: minmax(0, 1fr); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  main { min-width: 0; max-width: 1240px; padding-bottom: 96px; }
+  @media (min-width: 1000px) {
+    html { scroll-padding-top: 24px; }
+    .page { grid-template-columns: 188px minmax(0, 1fr); column-gap: clamp(36px, 4vw, 72px); }
+    main { padding-right: clamp(0px, 2vw, 32px); }
+  }
+
+  /* index rail (option 7C) */
+  .rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; align-self: start; display: flex; align-items: center; gap: 14px; background: var(--bg); border-bottom: 1px solid var(--line); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px; }
+  .rail-mark { flex: none; display: block; width: 36px; }
+  .rail-mark svg { display: block; width: 100%; height: auto; }
+  .rail-title, .rail-note { display: none; }
+  .ix-wrap { position: relative; min-width: 0; flex: 1; }
+  .ix { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-block: 6px; }
+  .ix::-webkit-scrollbar { display: none; }
+  .ix a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+  .ix a .n { font-family: var(--f-data); font-size: 0.68rem; }
+  .ix a.on { color: var(--ink); font-weight: 600; }
+  .ix a.on .n { color: var(--bronze-text); }
+  .ix-dot, .ix-prog { display: none; }
+  .roll { display: inline-block; }
+  .roll-l { display: inline-flex; overflow: hidden; height: 1.4em; line-height: 1.4; }
+  .roll-l span { display: inline-block; white-space: pre; text-shadow: 0 1.4em 0 var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .roll-l span { transition: transform 0.34s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--i) * 14ms); }
+    .ix a:hover .roll-l span, .ix a:focus-visible .roll-l span { transform: translateY(-1.4em); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roll-l span { text-shadow: none; }
+    .ix a:hover { color: var(--accent); }
+  }
+  @media (min-width: 1000px) {
+    .rail { flex-direction: column; align-items: stretch; gap: 22px; height: 100vh; height: 100dvh; margin: 0; padding: 36px 0 28px; border-bottom: 0; background: transparent; }
+    .rail-mark { width: 64px; }
+    .rail-title { display: block; font-family: var(--f-display); font-weight: 600; font-size: 0.92rem; letter-spacing: -0.01em; line-height: 1.3; }
+    .rail-note { display: block; margin-top: auto; font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .ix-wrap { flex: none; padding-left: 18px; }
+    .ix { flex-direction: column; gap: 2px; overflow: visible; padding: 0; }
+    .ix a { font-size: 0.92rem; padding-block: 3px; }
+    .ix-prog { display: block; position: absolute; left: 3px; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+    .ix-prog b { display: block; height: 100%; background: var(--accent); transform-origin: top; transform: scaleY(0); }
+    .ix-dot { display: block; position: absolute; left: 0; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--bronze); opacity: 0; }
+  }
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    .ix-dot { transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s; }
+  }
+
+  /* marks */
+  svg.mark { overflow: hidden; }
+  .guides { fill: none; stroke: var(--guide); stroke-width: 0.8; }
+  .dims text { font-family: var(--f-data); font-size: 8.5px; fill: var(--muted); }
+  .c-lid { opacity: 0; visibility: hidden; }
+  .dings path { fill: none; stroke: var(--mk-detail); stroke-width: 5; stroke-linecap: round; opacity: 0; visibility: hidden; }
+  html.motion [data-stage] { cursor: pointer; }
+  html:not(.motion) .needs-motion { display: none; }
+
+  /* hero */
+  .hero { display: grid; gap: 28px; align-items: center; padding-block: clamp(40px, 7vw, 92px) clamp(16px, 3vw, 40px); }
+  .hero .lead { margin-top: 18px; max-width: 60ch; font-size: 1.08rem; color: var(--muted); }
+  .hero .lead + .lead { margin-top: 12px; }
+  .reply { margin-top: 22px; max-width: 60ch; }
+  .reply .code { color: var(--accent); font-size: 0.85rem; }
+  .hero-fig { width: 100%; max-width: 340px; justify-self: center; }
+  .hero-fig svg { display: block; width: 100%; height: auto; }
+  .hero-fig figcaption { margin-top: 6px; font-size: 0.82rem; color: var(--muted); text-align: center; }
+  @media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } .hero-fig { justify-self: end; } }
+
+  /* topics */
+  .topic { padding-top: clamp(56px, 8vw, 104px); }
+  .t-head { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .t-num { font-family: var(--f-data); font-size: 0.9rem; color: var(--accent); padding-top: 0.45em; }
+  .t-q { margin-top: 10px; max-width: 62ch; color: var(--muted); font-size: 1.02rem; }
+  .specs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 28px; margin-top: 36px; }
+  @media (min-width: 700px) {
+    .specs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .specs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .why { margin-top: 36px; max-width: 68ch; }
+  @media (min-width: 700px) { .why, .after { padding-left: calc(2.2rem + 12px); } }
+  .rm-note { display: none; margin-top: 14px; max-width: 62ch; font-size: 0.92rem; color: var(--bronze-text); }
+  @media (prefers-reduced-motion: reduce) { .rm-note { display: block; } }
+
+  /* example screens */
+  .spec { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .frame { position: relative; --tc: var(--tick); }
+  .frame::before { content: ""; position: absolute; inset: -6px; pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(var(--tc), var(--tc)) left top / 11px 1px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) left top / 1px 11px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) right top / 11px 1px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) right top / 1px 11px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) left bottom / 11px 1px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) left bottom / 1px 11px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) right bottom / 11px 1px no-repeat,
+      linear-gradient(var(--tc), var(--tc)) right bottom / 1px 11px no-repeat; }
+  .spec.pick .frame { --tc: var(--bronze); }
+  .spec > figcaption { display: grid; gap: 6px; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+  .cap-h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; color: var(--ink); font-weight: 600; font-size: 1rem; }
+  .cap-h .code { font-size: 0.76rem; font-weight: 500; color: var(--accent); }
+  .pick-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--bronze-text); }
+  .pick-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bronze); }
+  .k { color: var(--ink); font-weight: 600; }
+
+  /* motion controls */
+  .ctl { display: grid; grid-template-columns: auto 88px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.88rem; font-weight: 600; padding: 8px 14px 8px 12px; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+  .btn:hover { background: var(--accent); color: var(--accent-ink); }
+  .btn svg { width: 10px; height: 10px; fill: currentColor; }
+  html:not(.has-gsap) .btn[data-play] { display: none; }
+  .curve { width: 88px; height: 44px; }
+  .curve .base { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+  .curve .c-path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  .curve .c-dot { fill: var(--bronze); }
+  .ctl .data { font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
+
+  /* directions table */
+  .table-wrap { margin-top: 32px; overflow-x: auto; }
+  .dir { width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed; font-size: 0.93rem; }
+  .dir col.c0 { width: 16%; }
+  .dir th, .dir td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .dir thead th { border-top: 0; padding-bottom: 14px; vertical-align: bottom; font-family: var(--f-display); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+  .dir thead .pick-tag { display: flex; margin-top: 4px; font-family: var(--f-text); }
+  .dir tbody th { font-weight: 600; white-space: nowrap; }
+  .dir tbody th .code { margin-right: 8px; font-size: 0.74rem; font-weight: 500; color: var(--accent); }
+  .dir td { color: var(--muted); }
+  .dir td .code { margin-right: 6px; font-size: 0.74rem; color: var(--ink); }
+  .dir .p { background: color-mix(in srgb, var(--accent) 7%, transparent); color: var(--ink); }
+  .dir tr.feel td { color: var(--ink); }
+  .after { margin-top: 40px; }
+  .after ul { margin-top: 12px; display: grid; gap: 8px; }
+  .after li, .src li { position: relative; padding-left: 18px; }
+  .after li::before, .src li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: var(--bronze); }
+  .src ul { margin-top: 16px; display: grid; gap: 8px; font-size: 0.95rem; }
+</style>
+<style>
+  /* mini pages: everything inside a screen is sized in cqw so it scales with the screen */
+  .screen { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; background: var(--sheet); color: var(--ink); font-family: var(--f-text); isolation: isolate; }
+  .screen.tall { aspect-ratio: 4 / 3; }
+  .m { position: absolute; inset: 0; font-size: 2.2cqw; line-height: 1.4; }
+  .mn { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+  .mr { color: var(--muted); font-weight: 500; }
+  .ml { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.6cqw; color: var(--muted); }
+  .lnk { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+  .mk { display: block; width: 100%; height: auto; }
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2cqw; border-top: 1px solid var(--line); padding-block: 1.2cqw; }
+  .rows b { font-weight: 600; }
+  .rows span { color: var(--muted); }
+
+  /* 1A boxed */
+  .s-1a .m { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 2.2cqw; padding: 3.6cqw; }
+  .s-1a .b { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.6cqw; min-width: 0; overflow: hidden; padding: 2.4cqw; background: var(--card); border-radius: 2.6cqw; box-shadow: 0 0.5cqw 1.8cqw -0.8cqw var(--soft-shadow); }
+  .s-1a .b1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .s-1a .b1 .mn { font-size: 6cqw; }
+  .s-1a .b1 .mr { font-size: 1.8cqw; }
+  .s-1a .b2 { grid-column: 3; grid-row: 1; align-items: center; justify-content: center; padding: 1cqw; }
+  .s-1a .b2 .mk { width: 70%; }
+  .s-1a .b3 { grid-column: 4; grid-row: 1; }
+  .s-1a .b4 { grid-column: 3 / 5; grid-row: 2; }
+  .s-1a .b5 { grid-column: 1; grid-row: 3; }
+  .s-1a .b6 { grid-column: 2 / 5; grid-row: 3; background: var(--accent); color: var(--accent-ink); }
+  .s-1a .bt { font-family: var(--f-display); font-weight: 600; font-size: 2.5cqw; letter-spacing: -0.02em; }
+  .s-1a .bt.sm { font-family: var(--f-text); font-size: 1.8cqw; font-weight: 500; line-height: 1.3; }
+
+  /* 1B open */
+  .s-1b .m { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); grid-template-rows: auto 1fr auto; column-gap: 4cqw; padding: 5cqw 6cqw 4cqw; }
+  .s-1b .hd, .s-1c .hd { display: grid; gap: 1.2cqw; }
+  .s-1b .hd { grid-column: 1 / -1; }
+  .s-1b .hd .mn, .s-1c .hd .mn { font-size: 6.4cqw; }
+  .s-1b .hd .mr, .s-1c .hd .mr { font-size: 2.1cqw; }
+  .s-1b .lab { margin-top: 5.4cqw; }
+  .s-1b .rows { margin-top: 4.4cqw; }
+  .s-1b .rows li { font-size: 2cqw; padding-block: 1.3cqw; }
+  .s-1b .ft { grid-column: 1 / -1; align-self: end; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.6cqw; font-size: 1.8cqw; color: var(--muted); }
+
+  /* 1C open, framed objects */
+  .s-1c .m { display: grid; grid-template-rows: auto 1fr; padding: 5cqw 6cqw 4.6cqw; }
+  .s-1c .objs { align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6cqw; }
+  .s-1c figure { display: grid; gap: 1.1cqw; }
+  .s-1c .obj { aspect-ratio: 4 / 3; display: grid; place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 2.5cqw; letter-spacing: -0.02em; }
+  .o-v { background: var(--wash-v); color: var(--accent); }
+  .o-b { background: var(--wash-b); color: var(--bronze-text); }
+  .o-i { background: var(--wash-i); color: var(--ink); }
+  .s-1c figcaption { font-size: 1.75cqw; color: var(--muted); line-height: 1.3; }
+  .s-1c figcaption b { display: block; color: var(--ink); font-weight: 600; }
+
+  /* 2A centred */
+  .s-2a .m { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.6cqw; padding: 4cqw; }
+  .s-2a .mk { width: 9cqw; }
+  .s-2a .mn { font-size: 5.6cqw; }
+  .s-2a .mr { font-size: 2.2cqw; }
+  .s-2a .go { margin-top: 1.2cqw; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 2cqw; padding: 1.2cqw 2.6cqw; }
+  .s-2a .list { margin-top: 2.4cqw; font-size: 2cqw; color: var(--muted); }
+
+  /* 2B swiss asymmetric */
+  .s-2b .cols, .s-2b .m { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.4cqw; padding: 4cqw 4.5cqw; }
+  .s-2b .cols i { background: var(--stripe); }
+  .s-2b .m { grid-template-rows: auto auto 1fr; row-gap: 3cqw; }
+  .s-2b .who { grid-column: 1 / 5; font-family: var(--f-display); font-weight: 600; font-size: 1.9cqw; letter-spacing: -0.01em; }
+  .s-2b .nv { grid-column: 8 / 13; justify-self: end; font-size: 1.8cqw; color: var(--muted); word-spacing: 1.2cqw; }
+  .s-2b .hl { grid-column: 4 / 13; font-size: 5.6cqw; margin-top: 2cqw; }
+  .s-2b .lab { grid-column: 1 / 4; grid-row: 3; margin-top: 1.2cqw; }
+  .s-2b .rows { grid-column: 4 / 9; grid-row: 3; font-size: 2cqw; }
+  .s-2b .rows li { display: flex; justify-content: space-between; gap: 2cqw; padding-block: 1.1cqw; }
+  .s-2b .img { grid-column: 10 / 13; grid-row: 3; margin-right: -4.5cqw; margin-bottom: -4cqw; background: var(--wash-v); }
+
+  /* 2C collage */
+  .s-2c .t { position: absolute; display: flex; align-items: flex-end; padding: 1.4cqw; font-family: var(--f-display); font-weight: 600; font-size: 2.2cqw; box-shadow: 0 0.6cqw 1.6cqw -0.6cqw var(--soft-shadow); }
+  .s-2c .t1 { left: 7%; top: 10%; width: 34cqw; height: 24cqw; rotate: -5deg; }
+  .s-2c .t2 { left: 44%; top: 6%; width: 28cqw; height: 32cqw; rotate: 4deg; }
+  .s-2c .t3 { left: 62%; top: 38%; width: 30cqw; height: 20cqw; rotate: -2.5deg; }
+  .s-2c .nm { position: absolute; left: 6%; bottom: 8%; font-size: 9cqw; z-index: 2; }
+  .s-2c .stk { position: absolute; right: 7%; bottom: 9%; width: 11cqw; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--bronze); color: var(--bronze-ink); font-weight: 700; font-size: 2.2cqw; rotate: 12deg; z-index: 3; }
+
+  /* 3 shape: shared component strip */
+  .s-3 .m { display: grid; align-content: center; gap: 3.2cqw; padding: 5cqw 7cqw; font-size: 3cqw; }
+  .s-3 .r1, .s-3 .r2, .s-3 .r3 { display: flex; align-items: center; gap: 2.4cqw; }
+  .s-3 .r2 { flex-wrap: wrap; }
+  .s-3 .c-btn { position: relative; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; padding: 2cqw 3.6cqw; border: 0; }
+  .s-3 .c-link { color: var(--accent); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+  .s-3 .c-tag { font-size: 2.5cqw; padding: 1cqw 2cqw; border: 1px solid var(--line-strong); }
+  .s-3 .c-in { flex: 1; min-width: 0; padding: 2cqw 2.6cqw; border: 1px solid var(--line-strong); color: var(--muted); background: var(--sheet); }
+  .s-3 .c-send { padding: 2cqw 3cqw; background: var(--ink); color: var(--bg); font-weight: 600; }
+  .s-3 .r4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4cqw; align-items: center; }
+  .s-3 .c-img { aspect-ratio: 16 / 10; display: grid; place-items: center; background: var(--wash-v); color: var(--accent); font-family: var(--f-display); font-weight: 600; font-size: 3.6cqw; }
+  .s-3 .c-nav { display: grid; gap: 1cqw; font-size: 2.8cqw; }
+  .s-3 .c-nav li { display: flex; align-items: center; gap: 1.6cqw; padding: 0.8cqw 1.6cqw; color: var(--muted); }
+  .s-3 .c-nav li.on { color: var(--ink); font-weight: 600; }
+  .s-3 .c-nav i { width: 1.6cqw; height: 1.6cqw; flex: none; }
+  .s-3a .c-nav li.on i { background: var(--accent); }
+  .s-3b .c-btn, .s-3b .c-tag, .s-3b .c-send { border-radius: 999px; }
+  .s-3b .c-btn { box-shadow: 0 0.8cqw 1.8cqw -0.8cqw color-mix(in srgb, var(--accent) 70%, transparent); }
+  .s-3b .c-tag { background: var(--wash-v); border-color: transparent; }
+  .s-3b .c-in { border-radius: 2.4cqw; }
+  .s-3b .c-img { border-radius: 3cqw; box-shadow: 0 1cqw 2.4cqw -1cqw var(--soft-shadow); }
+  .s-3b .c-nav li.on { background: var(--wash-v); border-radius: 999px; }
+  .s-3b .c-nav i { display: none; }
+  .s-3c .c-nav li.on i { background: var(--bronze); border-radius: 50%; }
+  .s-3c .c-btn { cursor: pointer; }
+  .s-3c .corner { position: absolute; right: 4.5cqw; top: 4cqw; width: 8cqw; }
+  .ripple { position: absolute; width: 0; height: 0; border-radius: 50%; border: 1.5px solid var(--accent); translate: -50% -50%; pointer-events: none; animation: ripple 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes ripple { from { width: 0; height: 0; opacity: 1; } to { width: 34cqw; height: 34cqw; opacity: 0; } }
+
+  /* 4 motion stages */
+  .s-4 .m { display: grid; align-content: start; gap: 3cqw; padding: 6cqw 7cqw; }
+  .s-4 .hd { display: flex; align-items: center; justify-content: space-between; min-height: 10cqw; }
+  .s-4 .hd .mn { font-size: 4.6cqw; font-weight: 650; }
+  .s-4 .hd svg { width: 10cqw; flex: none; }
+  .s-4 .rows li { font-size: 2.8cqw; padding-block: 1.6cqw; }
+
+  /* 5A clean */
+  .s-5a .m { display: grid; grid-template-rows: auto 1fr auto; padding: 7cqw 9cqw; }
+  .s-5a .who, .s-5c .who { font-family: var(--f-display); font-weight: 600; font-size: 1.9cqw; letter-spacing: -0.01em; }
+  .s-5a .hl { align-self: center; max-width: 62cqw; font-size: 4.8cqw; }
+  .s-5a .lnk { font-size: 2cqw; }
+
+  /* 5B maximal */
+  .s-5b .gridbg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 6.25cqw 6.25cqw; }
+  .s-5b .giant { position: absolute; left: -3cqw; top: -5cqw; font-family: var(--f-display); font-weight: 800; font-size: 26cqw; line-height: 0.85; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--accent); }
+  .s-5b .strip { position: absolute; left: -6%; right: -6%; top: 46%; rotate: -5deg; overflow: hidden; white-space: nowrap; padding: 1.1cqw 0; background: var(--ink); color: var(--bg); font-family: var(--f-display); font-weight: 600; font-size: 2.3cqw; }
+  .s-5b .mk { position: absolute; right: 6cqw; top: 5cqw; width: 13cqw; rotate: 14deg; }
+  .s-5b .nm { position: absolute; left: 5cqw; bottom: 6cqw; font-size: 6cqw; }
+  .s-5b .tags { position: absolute; right: 5cqw; bottom: 6.4cqw; display: flex; gap: 1cqw; }
+  .s-5b .tags li { border: 1px solid var(--ink); padding: 0.5cqw 1.3cqw; font-size: 1.7cqw; font-weight: 600; background: var(--sheet); }
+  .s-5b .stk { position: absolute; left: 44%; top: 14%; width: 11cqw; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--bronze); color: var(--bronze-ink); font-weight: 700; font-size: 2.2cqw; rotate: -12deg; }
+  .s-5b .blk { position: absolute; right: 0; bottom: 21cqw; width: 9cqw; height: 12cqw; background: var(--accent); }
+
+  /* 5C quiet pages, loud moments */
+  .s-5c .m { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 0.85fr); }
+  .s-5c .q { display: grid; align-content: start; gap: 2.6cqw; padding: 5cqw 7cqw 2cqw; }
+  .s-5c .rows { max-width: 64cqw; font-size: 2cqw; }
+  .s-5c .loud { display: flex; align-items: flex-end; overflow: hidden; background: var(--accent); color: var(--accent-ink); }
+  .s-5c .loud span { font-family: var(--f-display); font-weight: 800; font-size: 25cqw; line-height: 0.78; letter-spacing: -0.04em; margin: 0 0 -3cqw -1.5cqw; }
+</style>
+<style>
+  /* 6A the usual modern */
+  .s-6a .blob { position: absolute; inset: -10%; background: radial-gradient(closest-side at 32% 34%, color-mix(in srgb, var(--accent) 50%, transparent), transparent), radial-gradient(closest-side at 72% 64%, color-mix(in srgb, var(--bronze) 40%, transparent), transparent); filter: blur(3cqw); }
+  .s-6a .m { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.6cqw; padding: 3.6cqw 5cqw 4cqw; }
+  .s-6a .pn { display: flex; gap: 2.4cqw; padding: 1cqw 2.6cqw; margin-bottom: 2.6cqw; border-radius: 999px; background: color-mix(in srgb, var(--card) 70%, transparent); backdrop-filter: blur(6px); font-size: 1.7cqw; }
+  .s-6a i { font-style: normal; }
+  .s-6a .hi { font-family: var(--f-display); font-weight: 700; font-size: 6cqw; line-height: 1; letter-spacing: -0.03em; }
+  .s-6a .mr { font-size: 2.1cqw; }
+  .s-6a .ps { display: flex; gap: 1.6cqw; margin-top: 1cqw; }
+  .s-6a .ps i { padding: 1.1cqw 2.6cqw; border-radius: 999px; font-size: 1.8cqw; font-weight: 600; }
+  .s-6a .p1 { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1cqw 2cqw -1cqw var(--accent); }
+  .s-6a .p2 { background: color-mix(in srgb, var(--card) 70%, transparent); }
+  .s-6a .gl { width: 100%; margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw; }
+  .s-6a .gl span { height: 10cqw; padding: 2cqw 2.4cqw; text-align: left; border-radius: 2.4cqw; background: color-mix(in srgb, var(--card) 55%, transparent); border: 1px solid color-mix(in srgb, var(--card) 80%, transparent); backdrop-filter: blur(8px); font-size: 1.9cqw; font-weight: 600; }
+
+  /* 6B swiss */
+  .s-6b .m { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 1.4cqw; padding: 5cqw; }
+  .s-6b .nm { grid-column: 1 / 9; font-size: 9cqw; }
+  .s-6b .info { grid-column: 9 / 13; display: grid; gap: 0.8cqw; align-content: start; padding-top: 1cqw; font-size: 1.8cqw; color: var(--muted); }
+  .s-6b .bar { grid-column: 1 / 3; grid-row: 2; height: 0.7cqw; margin-top: 2.6cqw; background: var(--accent); }
+  .s-6b .rows { grid-column: 5 / 13; grid-row: 3; align-self: end; font-size: 2cqw; }
+
+  /* 6C blueprint */
+  .s-6c .bp { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #bp-grid path { fill: none; stroke: var(--guide); stroke-width: 0.5; }
+  .bp-g, .bp-reg path, .bp-dim line { fill: none; vector-effect: non-scaling-stroke; }
+  .bp-g { stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 1; }
+  .bp-reg path, .bp-dim line { stroke: var(--muted); stroke-width: 1; }
+  .bp-dim text { font-family: var(--f-data); font-size: 7px; fill: var(--muted); }
+  .s-6c .m { display: grid; align-content: start; gap: 1.4cqw; padding: 7cqw 0 0 7cqw; width: 54%; }
+  .s-6c .nm { font-size: 7.4cqw; }
+  .s-6c .mr { font-size: 2cqw; }
+  .s-6c .rows { margin-top: 4cqw; font-size: 1.9cqw; }
+  .s-6c .rows li { background: var(--sheet); }
+
+  /* 6D poster */
+  .s-6d { background: var(--accent); color: var(--accent-ink); }
+  .s-6d .pg { position: absolute; left: -2cqw; bottom: -7cqw; font-family: var(--f-display); font-weight: 800; font-size: 31cqw; line-height: 0.8; letter-spacing: -0.04em; white-space: nowrap; }
+  .s-6d .blk { position: absolute; right: 7cqw; top: 7cqw; width: 15cqw; height: 21cqw; background: var(--bronze); }
+  .s-6d .cap { position: absolute; left: 5cqw; top: 6cqw; max-width: 30cqw; font-size: 2.2cqw; font-weight: 600; line-height: 1.3; }
+  .s-6d .nv { position: absolute; left: 5cqw; top: 16cqw; display: flex; gap: 2.4cqw; font-size: 1.9cqw; }
+
+  /* 7 navigation: shared content column */
+  .s-7 .m { display: grid; }
+  .s-7 .ct { display: grid; align-content: start; gap: 2.6cqw; min-width: 0; padding: 5cqw 6cqw; }
+  .s-7 .ct .mn { font-size: 4.4cqw; font-weight: 650; }
+  .s-7 .ct .rows li { font-size: 2.1cqw; }
+  .s-7a .m { grid-template-columns: 9cqw minmax(0, 1fr); }
+  .s-7b .m { grid-template-columns: 36cqw minmax(0, 1fr); }
+  .s-7c .m { grid-template-columns: 22cqw minmax(0, 1fr); }
+  .s-7d .m { grid-template-columns: 9cqw minmax(0, 1fr); }
+
+  .s-7a .rl { display: flex; flex-direction: column; align-items: center; gap: 1.8cqw; padding-block: 3.4cqw; border-right: 1px solid var(--line); }
+  .s-7a .rl .mk { width: 5.6cqw; margin-bottom: 1.2cqw; }
+  .s-7a .ic { position: relative; display: grid; place-items: center; width: 5.4cqw; height: 5.4cqw; color: var(--muted); }
+  .s-7a .ic svg { width: 3cqw; height: 3cqw; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .s-7a .ic.on { background: var(--wash-v); color: var(--accent); }
+  .s-7a .ic.hv { color: var(--ink); }
+  .s-7a .ic em { position: absolute; left: calc(100% + 1.4cqw); top: 50%; translate: 0 -50%; z-index: 2; padding: 0.7cqw 1.4cqw; white-space: nowrap; font-style: normal; font-size: 1.9cqw; font-weight: 600; background: var(--ink); color: var(--bg); }
+
+  .s-7b .pc { display: flex; flex-direction: column; gap: 1.4cqw; padding: 5cqw 4cqw 4cqw 5cqw; border-right: 1px solid var(--line); }
+  .s-7b .pc .mn { font-size: 3.6cqw; }
+  .s-7b .pc .mr { font-size: 1.8cqw; }
+  .s-7b .bio { margin-top: 0.6cqw; font-size: 1.7cqw; line-height: 1.45; color: var(--muted); }
+  .s-7b .pn { display: grid; gap: 1.3cqw; margin-top: 2.4cqw; font-size: 1.7cqw; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .s-7b .pn li { display: flex; align-items: center; gap: 1.4cqw; }
+  .s-7b .pn li::before { content: ""; width: 3cqw; height: 1px; background: currentColor; }
+  .s-7b .pn li.on { color: var(--ink); }
+  .s-7b .pn li.on::before { width: 6cqw; }
+  .s-7b .pn li.hv { color: var(--accent); }
+  .s-7b .pn li.hv::before { width: 4.6cqw; }
+  .s-7b .soc { margin-top: auto; font-size: 1.7cqw; color: var(--muted); }
+
+  .s-7c .ir { display: flex; flex-direction: column; gap: 3cqw; padding: 4.4cqw 1.6cqw 4cqw 4.4cqw; }
+  .s-7c .ir .mk { width: 6.4cqw; }
+  .s-7c .ir ul { position: relative; display: grid; gap: 1.5cqw; padding-left: 2.8cqw; font-size: 2.1cqw; color: var(--muted); }
+  .s-7c .ir ul::before { content: ""; position: absolute; left: 0.5cqw; top: 0.3cqw; bottom: 0.3cqw; width: 1px; background: linear-gradient(var(--accent), var(--accent)) top / 100% 34% no-repeat, var(--line); }
+  .s-7c .ir li { position: relative; }
+  .s-7c .ir li.on { color: var(--ink); font-weight: 600; }
+  .s-7c .ir li.on::before { content: ""; position: absolute; left: -2.8cqw; top: 50%; width: 1.1cqw; height: 1.1cqw; translate: 0 -50%; border-radius: 50%; background: var(--bronze); }
+  .s-7c .ir li.hv { color: var(--accent); }
+  .s-7c .ir li.hv::after { content: ""; position: absolute; left: calc(100% + 1.2cqw); top: 55%; width: 4cqw; border-top: 1px dashed var(--accent); }
+
+  .s-7d .el { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-block: 4cqw; border-right: 1px solid var(--line); }
+  .s-7d .el span { writing-mode: vertical-rl; rotate: 180deg; font-family: var(--f-display); font-weight: 600; font-size: 2cqw; color: var(--muted); }
+  .s-7d .el span.on { color: var(--accent); font-size: 2.8cqw; }
+  .s-7d .el span.hv { color: var(--ink); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="eye-clip"><path d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/></clipPath>
+    <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20"/></pattern>
+  </defs>
+  <symbol id="sym-c" viewBox="0 0 240 240">
+    <circle cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+    <path fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+    <circle cx="120" cy="174" r="13" fill="var(--mk-detail)"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="rail" aria-label="Sections">
+    <a class="rail-mark" href="#top" data-stage aria-label="Back to top">
+      <svg class="mark" viewBox="0 0 240 240" aria-hidden="true">
+        <g class="c-bell">
+          <circle class="c-knob" cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+          <path class="c-body" fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+          <g clip-path="url(#eye-clip)"><g class="c-look"><circle class="c-pupil" cx="120" cy="174" r="13" fill="var(--mk-detail)"/></g></g>
+          <path class="c-lid" fill="var(--mk-main)" d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+        </g>
+        <g class="dings"><path data-dir="-1" d="M46 96 Q34 118 46 140"/><path data-dir="-1" d="M32 88 Q14 118 32 148"/><path data-dir="1" d="M194 96 Q206 118 194 140"/><path data-dir="1" d="M208 88 Q226 118 208 148"/></g>
+      </svg>
+    </a>
+    <p class="rail-title">Layout and feel</p>
+    <div class="ix-wrap">
+      <span class="ix-prog" aria-hidden="true"><b></b></span>
+      <span class="ix-dot" aria-hidden="true"></span>
+      <ul class="ix">
+        <li><a href="#t1"><span class="n">1</span><span class="roll">Content</span></a></li>
+        <li><a href="#t2"><span class="n">2</span><span class="roll">Grid</span></a></li>
+        <li><a href="#t3"><span class="n">3</span><span class="roll">Shape</span></a></li>
+        <li><a href="#t4"><span class="n">4</span><span class="roll">Motion</span></a></li>
+        <li><a href="#t5"><span class="n">5</span><span class="roll">Density</span></a></li>
+        <li><a href="#t6"><span class="n">6</span><span class="roll">Style</span></a></li>
+        <li><a href="#t7"><span class="n">7</span><span class="roll">Side nav</span></a></li>
+        <li><a href="#dirs"><span class="roll">Directions</span></a></li>
+        <li><a href="#srcs"><span class="roll">Sources</span></a></li>
+      </ul>
+    </div>
+    <p class="rail-note">This index is option 7C. Hover a link, and watch the eye.</p>
+  </nav>
+
+  <main>
+    <header class="hero" id="top">
+      <div>
+        <h1>Seven decisions about layout and feel</h1>
+        <p class="lead">Your picks are set: the eye-bell, Bell Metal and Constructed type. These seven choices decide how every page uses them. Each option is shown as a small screen in your brand, with what it says about you and where it can go wrong, and my pick is marked.</p>
+        <p class="lead">This page follows its own advice. There are no cards on it: space and thin lines do the grouping, and the only frames are around the example screens.</p>
+        <p class="reply">Reply with codes such as <span class="code">1C</span>, <span class="code">3C</span> and <span class="code">5A</span>, or ask me to build any option or direction as a full example.</p>
+      </div>
+      <figure class="hero-fig" data-stage>
+        <svg class="mark" viewBox="-20 0 280 240" role="img" aria-label="The eye-bell drawn with its construction circles and their radii">
+          <g class="guides">
+            <line x1="120" y1="12" x2="120" y2="228"/>
+            <line x1="14" y1="172" x2="226" y2="172"/>
+            <circle cx="120" cy="96" r="40"/>
+            <circle cx="120" cy="47" r="9"/>
+            <circle cx="120" cy="92.97" r="98.03"/>
+            <circle cx="120" cy="251.03" r="98.03"/>
+          </g>
+          <g class="c-bell">
+            <circle class="c-knob" cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+            <path class="c-body" fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+            <g clip-path="url(#eye-clip)"><g class="c-look"><circle class="c-pupil" cx="120" cy="174" r="13" fill="var(--mk-detail)"/></g></g>
+            <path class="c-lid" fill="var(--mk-main)" d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+          </g>
+          <g class="dings"><path data-dir="-1" d="M46 96 Q34 118 46 140"/><path data-dir="-1" d="M32 88 Q14 118 32 148"/><path data-dir="1" d="M194 96 Q206 118 194 140"/><path data-dir="1" d="M208 88 Q226 118 208 148"/></g>
+          <g class="dims" aria-hidden="true">
+            <text x="134" y="40">r 9</text>
+            <text x="152" y="60">r 40</text>
+            <text x="20" y="70" text-anchor="end">r 98.03</text>
+            <text x="128" y="230">r 13</text>
+          </g>
+        </svg>
+        <figcaption>The logo's own construction lines, the look behind option 6C.<span class="needs-motion"> Hover or tap it.</span></figcaption>
+      </figure>
+    </header>
+
+    <section class="topic" id="t1" data-sec>
+      <header class="t-head"><span class="t-num">1</span><div><h2>What holds the content</h2><p class="t-q">Boxes around everything, or content sitting on the page?</p></div></header>
+      <div class="specs three">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-1a" role="img" aria-label="Option 1A: name, logo, two projects, stack and a contact button, each in its own rounded box">
+            <div class="m">
+              <div class="b b1"><span class="mn">Ivhel<br>Nales</span><span class="mr">Mobile and full-stack developer</span></div>
+              <div class="b b2"><svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><use href="#sym-c"/></svg></div>
+              <div class="b b3"><span class="ml">Project</span><span class="bt">FiCo</span></div>
+              <div class="b b4"><span class="ml">Project</span><span class="bt">TODA-GO</span></div>
+              <div class="b b5"><span class="ml">Stack</span><span class="bt sm">React, Node, MongoDB</span></div>
+              <div class="b b6"><span class="bt">Say hi</span></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">1A</span>Boxed</p>
+            <p><span class="k">Says</span> Tidy, modern, app-like.</p>
+            <p><span class="k">Risk</span> Every box gets the same weight, so nothing leads. It reads as a tray of widgets: the lunch box.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-1b" role="img" aria-label="Option 1B: big name, then a list of projects separated by thin lines, with no boxes">
+            <div class="m">
+              <div class="hd"><span class="mn">Ivhel Nales</span><span class="mr">Mobile and full-stack developer</span></div>
+              <span class="ml lab">Selected work</span>
+              <ul class="rows">
+                <li><b>FiCo</b><span>Everyday financial companion</span></li>
+                <li><b>TODA-GO</b><span>Passenger and driver app</span></li>
+                <li><b>FareCheck Lucena</b><span>Offline fare calculator</span></li>
+              </ul>
+              <div class="ft"><span>React, Node, MongoDB</span><span class="lnk">Say hi</span></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">1B</span>Open</p>
+            <p><span class="k">Says</span> Confident. The content leads and the page stays out of the way.</p>
+            <p><span class="k">Risk</span> Needs a firm grid and good type, or it looks unfinished.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-1c" role="img" aria-label="Option 1C: an open page where only the three project images are framed, with captions sitting on the page">
+            <div class="m">
+              <div class="hd"><span class="mn">Ivhel Nales</span><span class="mr">Mobile and full-stack developer</span></div>
+              <div class="objs">
+                <figure><div class="obj o-v">FiCo</div><figcaption><b>FiCo</b>Financial companion</figcaption></figure>
+                <figure><div class="obj o-b">TODA-GO</div><figcaption><b>TODA-GO</b>Passenger and driver app</figcaption></figure>
+                <figure><div class="obj o-i">FareCheck</div><figcaption><b>FareCheck Lucena</b>Offline fare calculator</figcaption></figure>
+              </div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">1C</span>Open, with framed objects <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> Reading and choosing look different. Words sit on the page, and projects are objects you pick up.</p>
+            <p><span class="k">Risk</span> You have to resist framing anything else.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 1C. A border tells the eye that things belong together, and it's such a strong signal that it overrides spacing (<a href="https://www.nngroup.com/articles/common-region/">NN/g on common region</a>). Box every piece of content and every piece looks equally important, so the eye has nowhere to land first. That's the lunch box. Spacing groups things just as well without walls. Cards are meant as short previews of something you can open (<a href="https://www.nngroup.com/articles/cards-component/">NN/g on cards</a>), and on your site that means projects. So the rule is simple: only things you can open get an edge.</p>
+    </section>
+
+    <section class="topic" id="t2" data-sec>
+      <header class="t-head"><span class="t-num">2</span><div><h2>The grid</h2><p class="t-q">Where things sit on the page.</p></div></header>
+      <div class="specs three">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-2a" role="img" aria-label="Option 2A: logo, name, role, button and project names all centred in one column">
+            <div class="m">
+              <svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><use href="#sym-c"/></svg>
+              <span class="mn">Ivhel Nales</span>
+              <span class="mr">Mobile and full-stack developer</span>
+              <span class="go">View my work</span>
+              <span class="list">FiCo, TODA-GO, FareCheck Lucena</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">2A</span>Centred column</p>
+            <p><span class="k">Says</span> Simple and safe.</p>
+            <p><span class="k">Risk</span> It's the shape of most templates, so nothing about it says you.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-2b" role="img" aria-label="Option 2B: twelve faint columns, labels in a narrow left column, the headline starting further in, and an image running off the right edge">
+            <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="m">
+              <span class="who">Ivhel Nales</span>
+              <span class="nv">Work About Contact</span>
+              <span class="mn hl">Mobile and full&#8209;stack developer</span>
+              <span class="ml lab">Work</span>
+              <ul class="rows">
+                <li><b>FiCo</b><span>Finance</span></li>
+                <li><b>TODA-GO</b><span>Mobility</span></li>
+                <li><b>TIRS</b><span>Records</span></li>
+              </ul>
+              <div class="img"></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">2B</span>Swiss, asymmetric <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> Considered and in control. Labels hang in a narrow left column and the content starts further in.</p>
+            <p><span class="k">Risk</span> Everything has to sit on the grid. One stray element shows.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-2c" role="img" aria-label="Option 2C: project images overlapping at slight angles, with the name across them and a round Play sticker">
+            <div class="m">
+              <div class="t t1 o-v">FiCo</div>
+              <div class="t t2 o-b">TODA-GO</div>
+              <div class="t t3 o-i">TIRS</div>
+              <span class="mn nm">Ivhel<br>Nales</span>
+              <span class="stk">Play</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">2C</span>Collage</p>
+            <p><span class="k">Says</span> Playful, with art-school energy.</p>
+            <p><span class="k">Risk</span> Harder to read, and hard to keep working on a phone.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 2B. Every page gets the same clear starting point, big and top left, and images can run off the edge when a page needs drama. It also gives your side nav a home: the nav becomes the grid's first column instead of floating over the page. The faint stripes in 2B are the twelve columns everything lines up to.</p>
+    </section>
+
+    <section class="topic" id="t3" data-sec>
+      <header class="t-head"><span class="t-num">3</span><div><h2>Sharp or smooth: shape</h2><p class="t-q">“Sharp or smooth” is really two questions. The first is the shape of things: corners, buttons, tags and images.</p></div></header>
+      <div class="specs three">
+        <figure class="spec">
+          <div class="frame"><div class="screen tall s-3 s-3a" role="img" aria-label="Option 3A: square buttons, tags, input, image and a square marker on the active link">
+            <div class="m">
+              <div class="r1"><span class="c-btn">View project</span><span class="c-link">Source code</span></div>
+              <div class="r2"><span class="c-tag">React Native</span><span class="c-tag">Node</span><span class="c-tag">MongoDB</span></div>
+              <div class="r3"><span class="c-in">Your email</span><span class="c-send">Send</span></div>
+              <div class="r4"><div class="c-img">FiCo</div><ul class="c-nav"><li class="on"><i></i>Work</li><li><i></i>About</li><li><i></i>Contact</li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">3A</span>Square</p>
+            <p><span class="k">Says</span> Precise, technical, editorial.</p>
+            <p><span class="k">Risk</span> Can feel cold when the type is cold too.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen tall s-3 s-3b" role="img" aria-label="Option 3B: pill buttons and tags, a rounded input and image with soft shadows, and a pill behind the active link">
+            <div class="m">
+              <div class="r1"><span class="c-btn">View project</span><span class="c-link">Source code</span></div>
+              <div class="r2"><span class="c-tag">React Native</span><span class="c-tag">Node</span><span class="c-tag">MongoDB</span></div>
+              <div class="r3"><span class="c-in">Your email</span><span class="c-send">Send</span></div>
+              <div class="r4"><div class="c-img">FiCo</div><ul class="c-nav"><li class="on"><i></i>Work</li><li><i></i>About</li><li><i></i>Contact</li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">3B</span>Soft</p>
+            <p><span class="k">Says</span> Friendly and app-like.</p>
+            <p><span class="k">Risk</span> Rounded cards and pill buttons are the default look of apps and AI-made sites right now, so it blends in.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen tall s-3 s-3c" role="img" aria-label="Option 3C: square components, with the only round shapes being the logo and a bronze dot on the active link">
+            <div class="m">
+              <svg class="mk corner" viewBox="0 0 240 240" aria-hidden="true"><use href="#sym-c"/></svg>
+              <div class="r1"><button type="button" class="c-btn" tabindex="-1" data-ring-btn>View project</button><span class="c-link">Source code</span></div>
+              <div class="r2"><span class="c-tag">React Native</span><span class="c-tag">Node</span><span class="c-tag">MongoDB</span></div>
+              <div class="r3"><span class="c-in">Your email</span><span class="c-send">Send</span></div>
+              <div class="r4"><div class="c-img">FiCo</div><ul class="c-nav"><li class="on"><i></i>Work</li><li><i></i>About</li><li><i></i>Contact</li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">3C</span>Square page, round brand <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> The only round things are yours: the eye-bell, the clapper dot that marks where you are, and the ring when you press.</p>
+            <p><span class="k">Risk</span> Needs policing. One stray rounded corner breaks the rule.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 3C. You already prefer square corners, so 3C keeps them and gives every curve to the logo. Because nothing else is round, a circle on the page always means the brand. Press View project in 3C to see the ring.</p>
+    </section>
+
+    <section class="topic" id="t4" data-sec>
+      <header class="t-head"><span class="t-num">4</span><div><h2>Sharp or smooth: motion</h2><p class="t-q">The second question is how things move. Press Play on each one. The curve shows the movement over time, and the dot follows it.</p><p class="rm-note">Your device asks for reduced motion, so nothing on this page moves on its own. The Play buttons still work, because the movement is what you're comparing.</p></div></header>
+      <div class="specs three">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-4" data-motion="fluid" role="img" aria-label="Option 4A demo: a heading and three project rows that glide in slowly">
+            <div class="m">
+              <div class="hd"><span class="mn mv">Selected work</span></div>
+              <ul class="rows">
+                <li class="mv"><b>FiCo</b><span>Financial companion</span></li>
+                <li class="mv"><b>TODA-GO</b><span>Passenger and driver app</span></li>
+                <li class="mv"><b>FareCheck Lucena</b><span>Offline fare calculator</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <div class="ctl">
+            <button type="button" class="btn" data-play="fluid"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Play 4A</button>
+            <svg class="curve" viewBox="0 0 200 100" data-curve="fluid" aria-hidden="true"><line class="base" x1="10" y1="80" x2="190" y2="80"/><line class="base" x1="10" y1="30" x2="190" y2="30"/><path class="c-path"/><circle class="c-dot" cx="190" cy="30" r="6"/></svg>
+            <span class="data">1100 ms<br>slow in, slow out</span>
+          </div>
+          <figcaption>
+            <p class="cap-h"><span class="code">4A</span>Fluid</p>
+            <p><span class="k">Says</span> Premium and cinematic, often paired with smooth scrolling.</p>
+            <p><span class="k">Risk</span> Feels slow by the fifth visit, and smooth scrolling fights the visitor's own scroll wheel.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-4" data-motion="snappy" role="img" aria-label="Option 4B demo: a heading and three project rows that snap in quickly">
+            <div class="m">
+              <div class="hd"><span class="mn mv">Selected work</span></div>
+              <ul class="rows">
+                <li class="mv"><b>FiCo</b><span>Financial companion</span></li>
+                <li class="mv"><b>TODA-GO</b><span>Passenger and driver app</span></li>
+                <li class="mv"><b>FareCheck Lucena</b><span>Offline fare calculator</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <div class="ctl">
+            <button type="button" class="btn" data-play="snappy"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Play 4B</button>
+            <svg class="curve" viewBox="0 0 200 100" data-curve="snappy" aria-hidden="true"><line class="base" x1="10" y1="80" x2="190" y2="80"/><line class="base" x1="10" y1="30" x2="190" y2="30"/><path class="c-path"/><circle class="c-dot" cx="190" cy="30" r="6"/></svg>
+            <span class="data">220 ms<br>fast out</span>
+          </div>
+          <figcaption>
+            <p class="cap-h"><span class="code">4B</span>Snappy</p>
+            <p><span class="k">Says</span> Fast and precise, like a good tool.</p>
+            <p><span class="k">Risk</span> Correct but forgettable on its own.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-4" data-motion="ring" role="img" aria-label="Option 4C demo: rows strike into place and settle with a small ring, then the eye-bell rings">
+            <div class="m">
+              <div class="hd"><span class="mn mv">Selected work</span>
+                <svg class="mark" viewBox="0 0 240 240" aria-hidden="true">
+                  <g class="c-bell">
+                    <circle class="c-knob" cx="120" cy="47" r="9" fill="var(--mk-main)"/>
+                    <path class="c-body" fill="var(--mk-main)" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+                    <g clip-path="url(#eye-clip)"><g class="c-look"><circle class="c-pupil" cx="120" cy="174" r="13" fill="var(--mk-detail)"/></g></g>
+                    <path class="c-lid" fill="var(--mk-main)" d="M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+                  </g>
+                  <g class="dings"><path data-dir="-1" d="M46 96 Q34 118 46 140"/><path data-dir="-1" d="M32 88 Q14 118 32 148"/><path data-dir="1" d="M194 96 Q206 118 194 140"/><path data-dir="1" d="M208 88 Q226 118 208 148"/></g>
+                </svg>
+              </div>
+              <ul class="rows">
+                <li class="mv"><b>FiCo</b><span>Financial companion</span></li>
+                <li class="mv"><b>TODA-GO</b><span>Passenger and driver app</span></li>
+                <li class="mv"><b>FareCheck Lucena</b><span>Offline fare calculator</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <div class="ctl">
+            <button type="button" class="btn" data-play="ring"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8l7-4z"/></svg>Play 4C</button>
+            <svg class="curve" viewBox="0 0 200 100" data-curve="ring" aria-hidden="true"><line class="base" x1="10" y1="80" x2="190" y2="80"/><line class="base" x1="10" y1="30" x2="190" y2="30"/><path class="c-path"/><circle class="c-dot" cx="190" cy="30" r="6"/></svg>
+            <span class="data">600 ms<br>in place at 60 ms</span>
+          </div>
+          <figcaption>
+            <p class="cap-h"><span class="code">4C</span>Strike and ring <span class="pick-tag">My pick, for brand moments</span></p>
+            <p><span class="k">Says</span> It moves like its name: a quick hit, then a small ring that dies away. The eye-bell rings at the end.</p>
+            <p><span class="k">Risk</span> Cute turns annoying if everything rings.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd use 4B for ordinary interface motion and save 4C for a few brand moments: the intro, the logo, and sending a message. Most interface motion should last between 100 and 500 ms (<a href="https://www.nngroup.com/articles/animation-duration/">NN/g on animation duration</a>). 4B sits near the fast end, and 4C reaches its place in about 60 ms while the ring carries on. Anyone whose device asks for reduced motion gets none of it (<a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">WCAG 2.3.3</a>).</p>
+    </section>
+
+    <section class="topic" id="t5" data-sec>
+      <header class="t-head"><span class="t-num">5</span><div><h2>Clean or maximal</h2><p class="t-q">How much is on screen at once.</p></div></header>
+      <div class="specs three">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-5a" role="img" aria-label="Option 5A: a mostly empty page with the name, one sentence and one link">
+            <div class="m">
+              <span class="who">Ivhel Nales</span>
+              <span class="mn hl">Mobile and full-stack developer.</span>
+              <span class="lnk">See the work</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">5A</span>Clean</p>
+            <p><span class="k">Says</span> Calm, focused, sure of itself.</p>
+            <p><span class="k">Risk</span> Easy to mistake for a template, and it can feel empty.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-5b" role="img" aria-label="Option 5B: layered giant outlined name, a tilted strip of project names, a grid, a sticker and tags">
+            <div class="m">
+              <div class="gridbg"></div>
+              <span class="giant">IVHEL</span>
+              <div class="strip">FiCo · TODA-GO · FareCheck · TIRS · BEYA · CORA · FiCo · TODA-GO · FareCheck · TIRS</div>
+              <svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><use href="#sym-c"/></svg>
+              <span class="blk"></span>
+              <span class="stk">Play</span>
+              <span class="mn nm">Ivhel Nales</span>
+              <ul class="tags"><li>Mobile</li><li>Web</li><li>Backend</li></ul>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">5B</span>Maximal</p>
+            <p><span class="k">Says</span> Energetic and impossible to ignore.</p>
+            <p><span class="k">Risk</span> Tiring and slow to read. Someone skimming for your work has to dig for it.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-5c" role="img" aria-label="Option 5C: a calm reading page above, and a loud full-width violet band with a giant cropped word below">
+            <div class="m">
+              <div class="q">
+                <span class="who">Ivhel Nales</span>
+                <ul class="rows"><li><b>FiCo</b><span>Financial companion</span></li><li><b>TODA-GO</b><span>Passenger and driver app</span></li></ul>
+              </div>
+              <div class="loud"><span>Play</span></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">5C</span>Quiet pages, loud moments <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> You know when to perform.</p>
+            <p><span class="k">Risk</span> The loud moments carry the brand, so each one has to be very good.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 5C, because your site already splits this way. Projects, About and Certificates are for reading, so they stay quiet. The first screen, the Play pages and the moment someone contacts you get to be loud, and that's also where anything shareable would live.</p>
+    </section>
+
+    <section class="topic" id="t6" data-sec>
+      <header class="t-head"><span class="t-num">6</span><div><h2>What “modern” means here</h2><p class="t-q">The style family. Each of these is modern, in a different way.</p></div></header>
+      <div class="specs four">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-6a" role="img" aria-label="Option 6A: a centred greeting over a soft violet and bronze gradient, pill buttons and frosted glass cards">
+            <div class="blob"></div>
+            <div class="m">
+              <span class="pn"><i>Home</i><i>Work</i><i>About</i><i>Contact</i></span>
+              <span class="hi">Hi, I'm Ivhel</span>
+              <span class="mr">Mobile and full-stack developer</span>
+              <span class="ps"><i class="p1">View my work</i><i class="p2">Contact me</i></span>
+              <div class="gl"><span>FiCo</span><span>TODA-GO</span><span>FareCheck</span></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">6A</span>The usual modern</p>
+            <p><span class="k">Says</span> Up to date.</p>
+            <p><span class="k">Risk</span> Soft gradients, glass panels and pill buttons are what templates and AI site builders make by default, so it looks like everyone else.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-6b" role="img" aria-label="Option 6B: a big flush-left name, a short violet bar, small details at top right and a ruled project list">
+            <div class="m">
+              <span class="mn nm">Ivhel<br>Nales</span>
+              <div class="info"><span>Mobile and full-stack developer</span><span>Work, About, Contact</span></div>
+              <span class="bar"></span>
+              <ul class="rows">
+                <li><b>FiCo</b><span>Personal and shared finance</span></li>
+                <li><b>TODA-GO</b><span>Passenger and driver app</span></li>
+                <li><b>TIRS</b><span>Tricycle records system</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">6B</span>Swiss</p>
+            <p><span class="k">Says</span> Clear, objective, serious.</p>
+            <p><span class="k">Risk</span> Can be dry without a moment of play.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-6c" role="img" aria-label="Option 6C: the Swiss layout on a faint grid, with the eye-bell's construction circles, a dimension line and registration marks">
+            <svg class="bp" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="200" fill="url(#bp-grid)"/>
+              <g class="bp-g">
+                <line x1="238" y1="26" x2="238" y2="182"/>
+                <line x1="170" y1="130" x2="306" y2="130"/>
+                <circle cx="238" cy="92" r="20"/>
+                <circle cx="238" cy="90.5" r="49"/>
+                <circle cx="238" cy="169.5" r="49"/>
+              </g>
+              <use href="#sym-c" x="178" y="44" width="120" height="120"/>
+              <g class="bp-dim">
+                <line x1="178" y1="176" x2="298" y2="176"/>
+                <line x1="178" y1="172" x2="178" y2="180"/>
+                <line x1="298" y1="172" x2="298" y2="180"/>
+                <text x="238" y="171" text-anchor="middle">240</text>
+              </g>
+              <g class="bp-reg"><path d="M8 15V8h7M312 15V8h-7M8 185v7h7M312 185v7h-7"/></g>
+            </svg>
+            <div class="m">
+              <span class="mn nm">Ivhel<br>Nales</span>
+              <span class="mr">Mobile and full-stack developer</span>
+              <ul class="rows">
+                <li><b>FiCo</b><span>Finance</span></li>
+                <li><b>TODA-GO</b><span>Mobility</span></li>
+                <li><b>TIRS</b><span>Records</span></li>
+              </ul>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">6C</span>Blueprint <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> You build things, and you show how. The faint lines are the logo's own construction, used as the look of the whole site.</p>
+            <p><span class="k">Risk</span> Overdone, it turns into a generic “tech” theme. Keep the lines faint and let more of them appear on hover.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-6d" role="img" aria-label="Option 6D: a violet poster with a giant cropped IVHEL, a bronze block and a few small words">
+            <div class="m">
+              <span class="cap">Mobile and full-stack developer</span>
+              <span class="nv"><span>Work</span><span>Play</span></span>
+              <span class="blk"></span>
+              <span class="pg">IVHEL</span>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">6D</span>Poster</p>
+            <p><span class="k">Says</span> Loud and memorable.</p>
+            <p><span class="k">Risk</span> Hard to fit real content into, and tiring across many pages. It works best for the loud moments in 5C.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 6C, with 6D for the loud moments. Blueprint is Swiss with the working shown, and it ties the whole site to the logo: the eye-bell is drawn from circles and lines, and the site uses the same kind of lines. The grid glow in FiCo and the corner brackets in Resolve already work this way, so your projects and your brand would match. I left out neo-brutalism, with its thick borders and hard offset shadows, because it's close to your friend's brand.</p>
+    </section>
+
+    <section class="topic" id="t7" data-sec>
+      <header class="t-head"><span class="t-num">7</span><div><h2>The side nav</h2><p class="t-q">Four ways to put navigation on the side. Each one shows a link being hovered.</p></div></header>
+      <div class="specs four">
+        <figure class="spec">
+          <div class="frame"><div class="screen s-7 s-7a" role="img" aria-label="Option 7A: a narrow rail of icons, with a label sliding out from the hovered icon">
+            <div class="m">
+              <div class="rl">
+                <svg class="mk" viewBox="0 0 240 240" aria-hidden="true"><use href="#sym-c"/></svg>
+                <span class="ic on"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></span>
+                <span class="ic"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg></span>
+                <span class="ic hv"><svg viewBox="0 0 24 24"><use href="#i-award"/></svg><em>Certificates</em></span>
+                <span class="ic"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span>
+                <span class="ic"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span>
+                <span class="ic"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
+              </div>
+              <div class="ct"><span class="mn">Selected work</span><ul class="rows"><li><b>FiCo</b><span>Financial companion</span></li><li><b>TODA-GO</b><span>Passenger and driver app</span></li><li><b>TIRS</b><span>Tricycle records system</span></li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">7A</span>Icon rail</p>
+            <p><span class="k">Says</span> Compact and app-like.</p>
+            <p><span class="k">Risk</span> An icon for Certificates or Journey is guesswork, and the site starts to feel like a dashboard.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-7 s-7b" role="img" aria-label="Option 7B: a wide left column with name, role, a short bio, links with line markers and contact links">
+            <div class="m">
+              <aside class="pc">
+                <span class="mn">Ivhel Nales</span>
+                <span class="mr">Mobile and full-stack developer</span>
+                <p class="bio">Apps for everyday life, from tricycle rides to personal finance.</p>
+                <ul class="pn"><li class="on">Work</li><li class="hv">About</li><li>Certificates</li><li>Contact</li></ul>
+                <span class="soc">GitHub, Email</span>
+              </aside>
+              <div class="ct"><span class="mn">Selected work</span><ul class="rows"><li><b>FiCo</b><span>Finance</span></li><li><b>TODA-GO</b><span>Mobility</span></li><li><b>TIRS</b><span>Records</span></li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">7B</span>Profile column</p>
+            <p><span class="k">Says</span> Who you are is always on screen.</p>
+            <p><span class="k">Risk</span> Very common on developer portfolios, and it uses a third of the width.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec pick">
+          <div class="frame"><div class="screen s-7 s-7c" role="img" aria-label="Option 7C: a slim index column with the eye-bell, a progress line, a bronze dot on the current link and a guide line from the hovered link">
+            <div class="m">
+              <nav class="ir" aria-hidden="true">
+                <svg class="mk" viewBox="0 0 240 240"><use href="#sym-c"/></svg>
+                <ul><li class="on">Work</li><li class="hv">About</li><li>Certificates</li><li>Contact</li><li>Play</li></ul>
+              </nav>
+              <div class="ct"><span class="mn">Selected work</span><ul class="rows"><li><b>FiCo</b><span>Financial companion</span></li><li><b>TODA-GO</b><span>Passenger and driver app</span></li><li><b>TIRS</b><span>Tricycle records system</span></li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">7C</span>Index rail <span class="pick-tag">My pick</span></p>
+            <p><span class="k">Says</span> You read the site like a book and always know where you are.</p>
+            <p><span class="k">Risk</span> The hover details need care to feel crisp on every link.</p>
+          </figcaption>
+        </figure>
+        <figure class="spec">
+          <div class="frame"><div class="screen s-7 s-7d" role="img" aria-label="Option 7D: sideways labels along the left edge, with the current one larger and violet">
+            <div class="m">
+              <div class="el"><span class="on">Work</span><span class="hv">About</span><span>Contact</span><span>Play</span></div>
+              <div class="ct"><span class="mn">Selected work</span><ul class="rows"><li><b>FiCo</b><span>Financial companion</span></li><li><b>TODA-GO</b><span>Passenger and driver app</span></li><li><b>TIRS</b><span>Tricycle records system</span></li></ul></div>
+            </div>
+          </div></div>
+          <figcaption>
+            <p class="cap-h"><span class="code">7D</span>Edge labels</p>
+            <p><span class="k">Says</span> Bold and editorial.</p>
+            <p><span class="k">Risk</span> Sideways text is slower to read, and only a few links fit.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="why">I'd pick 7C. It's the first column of the 2B grid, so it never covers content, and each part means something: the bronze dot is the bell's clapper and marks where you are, the line fills as you scroll, and the eye follows your cursor. This page's index is 7C, so try its links. On a phone the real site would shrink it to a slim top bar that opens a full-screen index. Here it turns into a strip you can swipe.</p>
+    </section>
+
+    <section class="topic" id="dirs" data-sec>
+      <header class="t-head"><span class="t-num"></span><div><h2>Three directions</h2><p class="t-q">Decisions work together, so judging each one alone can mislead. These are three complete combinations, and any of them can become a full homepage example.</p></div></header>
+      <div class="table-wrap">
+        <table class="dir">
+          <colgroup><col class="c0"><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">Decision</span></th>
+              <th scope="col" class="p">Drafted<span class="pick-tag">My pick</span></th>
+              <th scope="col">Smooth studio</th>
+              <th scope="col">Poster</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="code">1</span>Content</th><td class="p"><span class="code">1C</span>Open, framed objects</td><td><span class="code">1B</span>Open</td><td><span class="code">1B</span>Open</td></tr>
+            <tr><th scope="row"><span class="code">2</span>Grid</th><td class="p"><span class="code">2B</span>Swiss, asymmetric</td><td><span class="code">2B</span>Swiss, asymmetric</td><td><span class="code">2C</span>Collage</td></tr>
+            <tr><th scope="row"><span class="code">3</span>Shape</th><td class="p"><span class="code">3C</span>Square page, round brand</td><td><span class="code">3B</span>Soft</td><td><span class="code">3A</span>Square</td></tr>
+            <tr><th scope="row"><span class="code">4</span>Motion</th><td class="p"><span class="code">4B</span>Snappy, with <span class="code">4C</span>for brand moments</td><td><span class="code">4A</span>Fluid, with smooth scrolling</td><td><span class="code">4B</span>Snappy</td></tr>
+            <tr><th scope="row"><span class="code">5</span>Density</th><td class="p"><span class="code">5C</span>Quiet pages, loud moments</td><td><span class="code">5A</span>Clean</td><td><span class="code">5B</span>Maximal</td></tr>
+            <tr><th scope="row"><span class="code">6</span>Style</th><td class="p"><span class="code">6C</span>Blueprint, with <span class="code">6D</span>moments</td><td><span class="code">6B</span>Swiss</td><td><span class="code">6D</span>Poster</td></tr>
+            <tr><th scope="row"><span class="code">7</span>Side nav</th><td class="p"><span class="code">7C</span>Index rail</td><td><span class="code">7B</span>Profile column</td><td><span class="code">7D</span>Edge labels</td></tr>
+            <tr class="feel"><th scope="row">Feels like</th><td class="p">A precise drawing that comes alive when you touch it</td><td>A calm, premium studio site</td><td>A gig poster people screenshot</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="after">
+        <h3>What to ask for next</h3>
+        <ul>
+          <li>“Build Drafted as a full homepage.”</li>
+          <li>“Build Drafted and Poster side by side.”</li>
+          <li>“Drafted, but with 4A motion.”</li>
+          <li>“Show 7C at full size, with the phone version.”</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="topic src" id="srcs" data-sec>
+      <header class="t-head"><span class="t-num"></span><div><h2>Sources</h2></div></header>
+      <ul class="why">
+        <li><a href="https://www.nngroup.com/articles/common-region/">The Principle of Common Region: Containers Create Groupings</a>, Nielsen Norman Group</li>
+        <li><a href="https://www.nngroup.com/articles/cards-component/">Cards: UI-Component Definition</a>, Nielsen Norman Group</li>
+        <li><a href="https://www.nngroup.com/articles/animation-duration/">Executing UX Animations: Duration and Motion Characteristics</a>, Nielsen Norman Group</li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html">Understanding Success Criterion 2.3.3: Animation from Interactions</a>, W3C</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const g = window.gsap;
+  const root = document.documentElement;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (g) root.classList.add("has-gsap");
+  const motion = !!g && !reduce;
+  if (motion) root.classList.add("motion");
+
+  /* Letter roll: split index labels into letters; screen readers get the plain label. */
+  document.querySelectorAll(".roll").forEach((el) => {
+    const text = el.textContent.trim();
+    const sr = document.createElement("span");
+    sr.className = "sr";
+    sr.textContent = text;
+    const vis = document.createElement("span");
+    vis.className = "roll-l";
+    vis.setAttribute("aria-hidden", "true");
+    [...text].forEach((ch, i) => {
+      const s = document.createElement("span");
+      s.textContent = ch;
+      s.style.setProperty("--i", i);
+      vis.appendChild(s);
+    });
+    el.replaceChildren(sr, vis);
+  });
+
+  /* Index rail: current section, bronze dot, scroll progress. */
+  const links = [...document.querySelectorAll(".ix a")];
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const secs = [...document.querySelectorAll("[data-sec]")];
+  const dot = document.querySelector(".ix-dot");
+  const bar = document.querySelector(".ix-prog b");
+  const strip = document.querySelector(".ix");
+  let current, ticking = false;
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    const a = byId.get(id);
+    links.forEach((l) => {
+      l.classList.toggle("on", l === a);
+      if (l === a) l.setAttribute("aria-current", "true");
+      else l.removeAttribute("aria-current");
+    });
+    if (dot) {
+      if (a) { dot.style.transform = `translateY(${a.offsetTop + a.offsetHeight / 2}px)`; dot.style.opacity = "1"; }
+      else dot.style.opacity = "0";
+    }
+    if (a && strip && strip.scrollWidth > strip.clientWidth + 1) {
+      strip.scrollTo({ left: Math.max(0, a.offsetLeft - 24), behavior: reduce ? "auto" : "smooth" });
+    }
+  }
+  function onScroll() {
+    ticking = false;
+    const line = window.innerHeight * 0.32;
+    let id = null;
+    for (const s of secs) if (s.getBoundingClientRect().top <= line) id = s.id;
+    setActive(id);
+    const max = root.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = `scaleY(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+  }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", () => { current = undefined; onScroll(); });
+  if (document.fonts) document.fonts.ready.then(() => { current = undefined; onScroll(); });
+  onScroll();
+
+  /* Easing curves, matching GSAP's power3.inOut, power4.out and elastic.out(1, 0.4). */
+  const EASE = {
+    fluid: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (2 - 2 * t) ** 4 / 2),
+    snappy: (t) => 1 - (1 - t) ** 5,
+    ring: (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 2 ** (-10 * t) * Math.sin((t - 0.1) * 5 * Math.PI) + 1),
+  };
+  const cx = (t) => 10 + t * 180;
+  const cy = (v) => 80 - v * 50;
+  document.querySelectorAll("svg[data-curve]").forEach((svg) => {
+    const f = EASE[svg.dataset.curve];
+    let d = "";
+    for (let i = 0; i <= 90; i++) {
+      const t = i / 90;
+      d += `${i ? "L" : "M"}${cx(t).toFixed(1)} ${cy(f(t)).toFixed(1)}`;
+    }
+    svg.querySelector(".c-path").setAttribute("d", d);
+  });
+
+  if (!g) return;
+
+  /* The eye-bell ring: a damped swing, a blink and two sound arcs. */
+  const AMPS = [11, -8, 5, -2.5, 0];
+  const DURS = [0.13, 0.22, 0.2, 0.18, 0.24];
+  function swing(tl, el, pivot, scale, at) {
+    let t = at;
+    AMPS.forEach((a, i) => {
+      tl.to(el, { rotation: a * scale, svgOrigin: pivot, duration: DURS[i], ease: "sine.inOut" }, t);
+      t += DURS[i];
+    });
+  }
+  function ring(svg, tl, at) {
+    swing(tl, svg.querySelector(".c-bell"), "120 47", 1, at);
+    swing(tl, svg.querySelector(".c-pupil"), "120 47", -0.45, at + 0.07);
+    const lid = svg.querySelector(".c-lid");
+    tl.set(lid, { autoAlpha: 1, scaleY: 0, transformOrigin: "50% 50%" }, at + 0.02);
+    tl.to(lid, { scaleY: 1, duration: 0.08, ease: "power2.in" }, at + 0.02);
+    tl.to(lid, { scaleY: 0, duration: 0.14, ease: "power2.out" }, at + 0.12);
+    tl.set(lid, { autoAlpha: 0 }, at + 0.27);
+    svg.querySelectorAll(".dings path").forEach((p, i) => {
+      const dir = Number(p.dataset.dir);
+      const lag = i % 2 ? 0.07 : 0;
+      tl.fromTo(p, { autoAlpha: 0, x: 0 }, { autoAlpha: 1, x: dir * 3, duration: 0.14, ease: "power2.out" }, at + 0.04 + lag);
+      tl.to(p, { autoAlpha: 0, x: dir * 10, duration: 0.5, ease: "power1.in" }, at + 0.2 + lag);
+    });
+  }
+  const running = new Map();
+  function ringNow(svg) {
+    if (running.has(svg)) return;
+    g.set(svg.querySelectorAll(".dings path"), { autoAlpha: 0, x: 0 });
+    const tl = g.timeline({ onComplete: () => running.delete(svg) });
+    running.set(svg, tl);
+    ring(svg, tl, 0);
+  }
+
+  /* Motion demos. The movement is the information here, so Play works even with reduced motion. */
+  const MOTION = {
+    fluid: { dur: 1.1, ease: "power3.inOut", stagger: 0.14, dist: 0.07 },
+    snappy: { dur: 0.22, ease: "power4.out", stagger: 0.035, dist: 0.025 },
+    ring: { dur: 0.6, ease: "elastic.out(1, 0.4)", stagger: 0.06, dist: 0.05 },
+  };
+  document.querySelectorAll("[data-play]").forEach((btn) => {
+    const key = btn.dataset.play;
+    const m = MOTION[key];
+    const stage = document.querySelector(`[data-motion="${key}"]`);
+    const items = stage.querySelectorAll(".mv");
+    const cdot = document.querySelector(`svg[data-curve="${key}"] .c-dot`);
+    const f = EASE[key];
+    let tl;
+    btn.addEventListener("click", () => {
+      if (tl) tl.progress(1).kill();
+      const dist = stage.clientWidth * m.dist;
+      tl = g.timeline();
+      if (key === "ring") {
+        tl.fromTo(items, { y: dist }, { y: 0, duration: m.dur, ease: m.ease, stagger: m.stagger }, 0);
+        tl.fromTo(items, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: "power1.out", stagger: m.stagger }, 0);
+        const bell = stage.querySelector("svg.mark");
+        if (bell) { g.set(bell.querySelectorAll(".dings path"), { autoAlpha: 0, x: 0 }); ring(bell, tl, 0.24); }
+      } else {
+        tl.fromTo(items, { y: dist, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: m.dur, ease: m.ease, stagger: m.stagger }, 0);
+      }
+      const p = { t: 0 };
+      tl.to(p, { t: 1, duration: m.dur, ease: "none", onUpdate: () => { cdot.setAttribute("cx", cx(p.t)); cdot.setAttribute("cy", cy(f(p.t))); } }, 0);
+      tl.set(items, { clearProps: "transform,opacity,visibility" });
+    });
+  });
+
+  if (!motion) return;
+
+  /* Hover or tap a mark to ring it. */
+  document.querySelectorAll("[data-stage]").forEach((stage) => {
+    const svg = stage.querySelector("svg.mark");
+    if (!svg) return;
+    stage.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") ringNow(svg); });
+    stage.addEventListener("click", () => ringNow(svg));
+  });
+
+  /* 3C: pressing the button sends out a ring, the one round thing allowed. */
+  document.querySelectorAll("[data-ring-btn]").forEach((btn) => {
+    btn.addEventListener("pointerdown", (e) => {
+      const host = btn.closest(".m");
+      const r = host.getBoundingClientRect();
+      for (let i = 0; i < 2; i++) {
+        const s = document.createElement("span");
+        s.className = "ripple";
+        s.style.left = `${e.clientX - r.left}px`;
+        s.style.top = `${e.clientY - r.top}px`;
+        s.style.animationDelay = `${i * 0.12}s`;
+        s.addEventListener("animationend", () => s.remove());
+        host.appendChild(s);
+      }
+    });
+  });
+
+  /* The eye follows the cursor. The pupil is clipped to the eye, so it slides under the lid. */
+  const eyes = [...document.querySelectorAll("svg.mark .c-look")].map((look) => ({
+    svg: look.ownerSVGElement,
+    x: g.quickTo(look, "x", { duration: 0.45, ease: "power3.out" }),
+    y: g.quickTo(look, "y", { duration: 0.45, ease: "power3.out" }),
+  }));
+  let mx = 0, my = 0, raf = 0;
+  function look() {
+    raf = 0;
+    for (const e of eyes) {
+      const r = e.svg.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > window.innerHeight) continue;
+      const vb = e.svg.viewBox.baseVal;
+      const ex = r.left + ((120 - vb.x) / vb.width) * r.width;
+      const ey = r.top + ((172 - vb.y) / vb.height) * r.height;
+      const dx = mx - ex, dy = my - ey;
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, d / 280);
+      e.x((dx / d) * k * 24);
+      e.y((dy / d) * k * 6);
+    }
+  }
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    mx = e.clientX; my = e.clientY;
+    if (!raf) raf = requestAnimationFrame(look);
+  }, { passive: true });
+  root.addEventListener("pointerleave", () => eyes.forEach((e) => { e.x(0); e.y(0); }));
+})();
+</script>

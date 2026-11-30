@@ -26,11 +26,11 @@ const FALLBACK_MILESTONES = [
   These values correspond to the SVG viewBox.
 */
 const points = [
-  { x: 80, y: 150 },
-  { x: 280, y: 75 },
-  { x: 500, y: 175 },
-  { x: 720, y: 80 },
-  { x: 920, y: 150 },
+  { x: 80, y: 175 },
+  { x: 280, y: 145 },
+  { x: 500, y: 115 },
+  { x: 720, y: 90 },
+  { x: 920, y: 60 },
 ];
 
 /*
@@ -66,11 +66,11 @@ const milestonePoint = (index, count) => {
   The actual curved journey path.
 */
 const PATH =
-  "M 80 150 " +
-  "C 145 150, 180 75, 280 75 " +
-  "C 380 75, 400 175, 500 175 " +
-  "C 600 175, 620 80, 720 80 " +
-  "C 820 80, 840 150, 920 150";
+  "M 80 175 " +
+  "C 180 175, 180 145, 280 145 " +
+  "C 380 145, 400 115, 500 115 " +
+  "C 600 115, 620 90, 720 90 " +
+  "C 820 90, 840 60, 920 60";
 
 function MobileJourney({ milestones, activeIndex, selectMilestone }) {
   return (
@@ -470,13 +470,6 @@ function Journey() {
               const isActive =
                 index === activeIndex;
 
-              /*
-                Put some years above and some below
-                the path for a map-like appearance.
-              */
-              const yearAbove =
-                index % 2 === 0;
-
               return (
                 <motion.div
                   key={item.id || `${item.year}-${index}`}
@@ -511,16 +504,9 @@ function Journey() {
                       opacity: isActive
                         ? 1
                         : 0.45,
-                      y: isActive
-                        ? yearAbove
-                          ? -2
-                          : 2
-                        : 0,
+                      y: isActive ? 2 : 0,
                     }}
-                    className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-[0.2em] ${yearAbove
-                        ? "bottom-9"
-                        : "top-9"
-                      }`}
+                    className="absolute left-1/2 top-9 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-[0.2em]"
                   >
                     <span
                       className={

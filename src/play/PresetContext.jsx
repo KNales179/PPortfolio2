@@ -10,11 +10,8 @@ import {
     PRESETS,
     DEFAULT_PRESET_ID,
     getPreset,
-} from "./presets/registry";
-import {
-    buildThemeStyle,
-    buildScopeVars,
-} from "./theme/applyTheme";
+} from "./registry";
+import { switchMode } from "./modeTransition";
 
 
 // ============================================================
@@ -81,17 +78,29 @@ export const PresetProvider = ({ children }) => {
     const [presetId, setPresetId] = useState(
         () => read(PRESET_KEY) || DEFAULT_PRESET_ID
     );
-    const [mode, setMode] = useState(() =>
-        read(MODE_KEY) === "dark" ? "dark" : "light"
-    );
+    // The visitor's own light / dark choice, or null until they
+    // make one. Until then each style opens in its own default.
+    const [storedMode, setStoredMode] = useState(() => {
+        const stored = read(MODE_KEY);
+        return stored === "dark" || stored === "light" ? stored : null;
+    });
     const [applied, setApplied] = useState(
         () => read(APPLIED_KEY) === "1"
     );
     const [allOverrides, setAllOverrides] =
         useState(readOverrides);
 
-    const preset = getPreset(presetId);
+    // The style being previewed on /play, if any. The customise
+    // panel and the overrides helpers work on it; the applied
+    // style (presetId) only changes when the visitor applies.
+    const [previewId, setPreviewId] = useState(null);
+
+    const chosen = getPreset(presetId);
+    const preset = previewId ? getPreset(previewId) : chosen;
     const activeId = preset.id;
+
+    // the mode the focused style is actually showing
+    const mode = storedMode || preset.defaultMode || "light";
 
     const overrides = allOverrides[activeId] || EMPTY;
 
@@ -100,14 +109,27 @@ export const PresetProvider = ({ children }) => {
         write(PRESET_KEY, id);
     }, []);
 
-    const toggleMode = useCallback(() => {
-        setMode((current) => {
-            const next =
-                current === "light" ? "dark" : "light";
+    // every light/dark change plays the style's own transition
+    // (play/modeTransition.js); `instant` skips it (a share link on load)
+    const chooseMode = useCallback((next, { instant = false } = {}) => {
+        if (next !== "light" && next !== "dark") {
+            return;
+        }
+        const commit = () => {
+            setStoredMode(next);
             write(MODE_KEY, next);
-            return next;
-        });
+        };
+        if (instant) {
+            commit();
+        } else {
+            switchMode(next, commit);
+        }
     }, []);
+
+    const toggleMode = useCallback(
+        () => chooseMode(mode === "dark" ? "light" : "dark"),
+        [mode, chooseMode]
+    );
 
     const apply = useCallback(() => {
         setApplied(true);
@@ -174,39 +196,44 @@ export const PresetProvider = ({ children }) => {
         });
     }, [activeId]);
 
+    // A share link installs someone else's tweaks for one style.
+    const replaceOverridesFor = useCallback((id, tokens) => {
+        setAllOverrides((current) => {
+            const next = { ...current };
+            if (tokens && Object.keys(tokens).length) {
+                next[id] = { ...tokens };
+            } else {
+                delete next[id];
+            }
+            write(OVERRIDES_KEY, JSON.stringify(next));
+            return next;
+        });
+    }, []);
+
     const overridesFor = useCallback(
         (id) => allOverrides[id] || EMPTY,
         [allOverrides]
     );
 
-    // The /play preview always reflects the picker + overrides.
-    const themeStyle = useMemo(
-        () => buildThemeStyle(preset, { mode, overrides }),
-        [preset, mode, overrides]
-    );
-
-    // Sitewide CSS variables — only meaningful while `applied`.
-    const scopeVars = useMemo(
-        () => buildScopeVars(preset, { mode, overrides }),
-        [preset, mode, overrides]
-    );
-
     const value = useMemo(
         () => ({
             preset,
-            presetId: preset.id,
+            presetId: chosen.id,
             presets: PRESETS,
             setPreset,
+            focusStyle: setPreviewId,
 
             mode,
+            storedMode,
             toggleMode,
+            setMode: chooseMode,
 
             applied,
             apply,
             reset,
             // The preset that is actually live on the main site,
             // or null when the default site is showing.
-            livePreset: applied ? preset : null,
+            livePreset: applied ? chosen : null,
 
             overrides,
             setOverride,
@@ -215,15 +242,16 @@ export const PresetProvider = ({ children }) => {
             hasOverrides:
                 Object.keys(overrides).length > 0,
             overridesFor,
-
-            themeStyle,
-            scopeVars,
+            replaceOverridesFor,
         }),
         [
             preset,
+            chosen,
             setPreset,
             mode,
+            storedMode,
             toggleMode,
+            chooseMode,
             applied,
             apply,
             reset,
@@ -232,8 +260,7 @@ export const PresetProvider = ({ children }) => {
             setOverrides,
             resetOverrides,
             overridesFor,
-            themeStyle,
-            scopeVars,
+            replaceOverridesFor,
         ]
     );
 

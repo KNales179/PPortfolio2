@@ -1,0 +1,480 @@
+/* ============================================================
+   CYANOTYPE: Prussian blue, sunlight and water
+   ============================================================
+   IM Fell English for titles and plate numbers, EB Garamond for
+   reading. Prints are cream paper with a hand-brushed blue field
+   (the mask was generated once from a seeded random walk). Dark
+   is the deep blue album page; light is a positive print, blue
+   ink on paper. The prints themselves are blue in both.
+   ============================================================ */
+
+@property --cy-wash {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+@property --cy-wash2 {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+.pw-blueprint { font-size: 18px; line-height: 1.55; }
+
+.cy {
+    --pad: clamp(18px, 5vw, 72px);
+    --prussian: #1d4385;
+    --prussian-deep: #142f63;
+    --unexposed: #e2e0b3;
+    --paper: #f2ede0;
+    --print-ink: #f5f2e9;
+    --brush: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201000%20700%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M18%2C35L42%2C19L66%2C19L90%2C22L114%2C20L139%2C25L163%2C19L187%2C24L211%2C21L235%2C25L259%2C25L283%2C22L307%2C20L331%2C18L355%2C22L380%2C21L404%2C21L428%2C23L452%2C21L476%2C21L500%2C24L524%2C24L548%2C18L572%2C32L596%2C19L621%2C22L645%2C19L669%2C24L693%2C36L717%2C24L741%2C20L765%2C19L789%2C21L813%2C20L837%2C19L862%2C23L886%2C22L910%2C19L934%2C25L958%2C24L982%2C21L980%2C18L977%2C42L976%2C65L982%2C89L976%2C113L976%2C137L979%2C160L978%2C184L980%2C208L977%2C231L976%2C255L980%2C279L976%2C303L980%2C326L961%2C350L979%2C374L977%2C397L981%2C421L980%2C445L981%2C469L981%2C492L982%2C516L975%2C540L976%2C563L977%2C587L975%2C611L967%2C635L979%2C658L968%2C682L982%2C682L958%2C678L934%2C670L910%2C681L886%2C679L862%2C672L837%2C677L813%2C678L789%2C678L765%2C677L741%2C680L717%2C679L693%2C667L669%2C679L645%2C679L621%2C678L596%2C682L572%2C679L548%2C681L524%2C678L500%2C675L476%2C677L452%2C678L428%2C677L404%2C681L380%2C678L355%2C680L331%2C677L307%2C680L283%2C678L259%2C677L235%2C676L211%2C676L187%2C681L163%2C681L139%2C676L114%2C678L90%2C681L66%2C679L42%2C679L18%2C675L23%2C682L22%2C658L19%2C635L19%2C611L20%2C587L24%2C563L19%2C540L24%2C516L19%2C492L23%2C469L21%2C445L24%2C421L21%2C397L20%2C374L30%2C350L19%2C326L23%2C303L24%2C279L23%2C255L20%2C231L22%2C208L23%2C184L20%2C160L22%2C137L22%2C113L19%2C89L24%2C65L32%2C42L22%2C18Z%20M58%2C24%20l-34%2C-14%20l6%2C10%20l40%2C10%20z%20M976%2C592%20l20%2C30%20l-4%2C-40%20z%20M24%2C542%20l-14%2C46%20l18%2C-20%20z%20M762%2C678%20l60%2C14%20l-20%2C-14%20z%27%20fill%3D%27black%27%2F%3E%3C%2Fsvg%3E");
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / 0.06), transparent 50%),
+        var(--play-bg);
+}
+
+:where(.cy) :where(h1, h2, h3, p, figure, dl, dd, ul, ol) { margin: 0; }
+
+.cy a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cy i,
+.cy em { font-style: italic; }
+
+
+/* ---------- running head and foot ---------- */
+
+.cy-running,
+.cy-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 32px;
+    padding: 22px var(--pad);
+    font-family: var(--play-font-head);
+}
+
+.cy-running { border-bottom: 1px solid var(--play-border); }
+.cy-foot { margin-top: var(--play-section-y); border-top: 1px solid var(--play-border); color: var(--play-muted); font-family: var(--play-font-body); }
+
+.cy-running-title { font-size: 1.15rem; text-decoration: none; }
+.cy-running nav,
+.cy-foot nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.cy-running nav a,
+.cy-foot nav a { text-decoration: none; }
+.cy-running nav a:hover,
+.cy-foot nav a:hover { text-decoration: underline; }
+.cy-running nav a[aria-current="page"] { font-style: italic; text-decoration: underline; text-underline-offset: 6px; }
+
+.cy-main { padding: 0 var(--pad); }
+
+
+/* ---------- prints ---------- */
+
+.cy-print { display: grid; gap: 14px; }
+
+.cy-print figcaption {
+    max-width: 44em;
+    color: var(--play-muted);
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.45;
+}
+
+.cy-plate-no { color: var(--play-text); font-family: var(--play-font-head); font-style: normal; }
+
+.cy-print-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: inherit;
+    cursor: zoom-in;
+}
+
+.cy-print-open:focus-visible { outline: 2px solid var(--play-accent); outline-offset: 6px; }
+
+/* the sheet of paper, with the brushed blue field on it */
+.cy-field {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+    padding: 9% 10%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.5), transparent 60%),
+        radial-gradient(ellipse at 80% 90%, rgb(160 130 80 / 0.14), transparent 55%),
+        var(--paper);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 22px 40px -26px rgb(0 0 0 / 0.65);
+}
+
+.cy-field::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 4.5% 5%;
+    background:
+        radial-gradient(ellipse at 20% 15%, rgb(255 255 255 / 0.1), transparent 45%),
+        radial-gradient(ellipse at 75% 80%, rgb(0 10 40 / 0.28), transparent 55%),
+        radial-gradient(circle at 60% 30%, rgb(60 110 200 / 0.25), transparent 35%),
+        var(--prussian);
+    -webkit-mask: var(--brush) center / 100% 100% no-repeat;
+    mask: var(--brush) center / 100% 100% no-repeat;
+}
+
+/* the impression: shadows become blue, highlights stay white */
+.cy-gram {
+    position: relative;
+    z-index: 1;
+    display: block;
+    max-width: 100%;
+    max-height: 62vh;
+    filter: grayscale(1) contrast(1.45) brightness(1.06);
+    mix-blend-mode: screen;
+}
+
+/* light screens and papers print inverted: their marks white on blue */
+.cy-field[data-invert] .cy-gram { filter: grayscale(1) invert(1) contrast(1.6) brightness(1.08); }
+
+.cy-field-text,
+.cy-title-type { position: relative; z-index: 1; color: var(--print-ink); }
+
+.cy-field-text { font-family: var(--play-font-head); font-size: 1.3rem; font-style: italic; }
+
+/* the unexposed paper, washed away as the print develops */
+.cy-field::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 4.5% 5%;
+    background:
+        radial-gradient(ellipse at 40% 30%, rgb(255 255 240 / 0.45), transparent 60%),
+        var(--unexposed);
+    pointer-events: none;
+    -webkit-mask-image:
+        var(--brush),
+        radial-gradient(circle at 18% 24%, transparent var(--cy-wash), #000 calc(var(--cy-wash) + 26%)),
+        radial-gradient(circle at 86% 80%, transparent var(--cy-wash2), #000 calc(var(--cy-wash2) + 32%));
+    mask-image:
+        var(--brush),
+        radial-gradient(circle at 18% 24%, transparent var(--cy-wash), #000 calc(var(--cy-wash) + 26%)),
+        radial-gradient(circle at 86% 80%, transparent var(--cy-wash2), #000 calc(var(--cy-wash2) + 32%));
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    transition:
+        --cy-wash 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95),
+        --cy-wash2 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.25s,
+        opacity 0.5s ease 3.5s;
+}
+
+/* 100% reaches the farthest corner, so just past it the field is clear */
+.cy-print[data-dev="on"] .cy-field::after { --cy-wash: 106%; --cy-wash2: 110%; opacity: 0; }
+
+/* Light: a plain fade. None: already developed. */
+.pw-blueprint[data-tier="light"] .cy-field::after {
+    -webkit-mask-image: var(--brush);
+    mask-image: var(--brush);
+    transition: opacity 0.8s ease;
+}
+
+.pw-blueprint[data-tier="none"] .cy-field::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cy-field::after { display: none; }
+}
+
+.cy-print-open:hover .cy-field { box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 30px 50px -26px rgb(0 0 0 / 0.75); }
+
+
+/* ---------- the title page ---------- */
+
+.cy-title { padding-top: clamp(32px, 6vw, 80px); }
+
+.cy-frontis .cy-field { padding: 14% 10%; }
+
+@media (min-width: 761px) {
+    .cy-frontis .cy-field { aspect-ratio: 16 / 10; padding: 8% 10%; }
+}
+
+.cy-title-type {
+    display: grid;
+    justify-items: center;
+    gap: 0.5em;
+    font-family: var(--play-font-head);
+    text-align: center;
+}
+
+.cy-title-small { font-size: clamp(1.1rem, 2.6vw, 2rem); letter-spacing: 0.32em; text-transform: uppercase; }
+.cy-title-of { font-size: clamp(1rem, 2vw, 1.5rem); font-style: italic; }
+.cy-title-big { font-size: clamp(2.4rem, 7.2vw, 6rem); line-height: 0.95; }
+.cy-title-rule { width: min(60%, 340px); height: 1px; margin: 0.4em 0; background: currentColor; opacity: 0.8; }
+.cy-title-by { margin-top: 0.6em; font-family: var(--play-font-body); font-size: clamp(0.8rem, 1.5vw, 1.05rem); letter-spacing: 0.12em; line-height: 1.6; }
+
+.cy-preface,
+.cy-feature,
+.cy-contents { max-width: 1100px; margin: var(--play-section-y) auto 0; }
+
+.cy-preface { max-width: 40em; display: grid; gap: 16px; }
+
+.cy h2 {
+    font-family: var(--play-font-head);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.cy-preface p { font-size: 1.15rem; }
+
+.cy-dropped::first-letter {
+    float: left;
+    margin: 0.04em 0.08em 0 0;
+    font-family: var(--play-font-head);
+    font-size: 3.6em;
+    line-height: 0.8;
+}
+
+.cy-feature { display: grid; gap: 32px; }
+
+.cy-trio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 40px;
+    align-items: start;
+}
+
+.cy-trio .cy-print:nth-child(2) { margin-top: clamp(0px, 6vw, 80px); }
+
+/* three sheets of one size: a phone capture stands on its sheet, a
+   wide screen lies across it (the field is 80 x 82 of the sheet width) */
+.cy-trio .cy-field { container-type: inline-size; aspect-ratio: 1; }
+.cy-trio .cy-gram { max-width: 100%; max-height: 82cqw; }
+
+.cy-contents { max-width: 40em; display: grid; gap: 18px; }
+.cy-contents ol { display: grid; gap: 2px; padding: 0; list-style: none; }
+
+.cy-contents a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.cy-contents a i { flex: 1; border-bottom: 2px dotted var(--play-muted); translate: 0 -5px; }
+.cy-contents a:hover span:first-child { text-decoration: underline; }
+
+
+/* ---------- plates ---------- */
+
+.cy-head {
+    display: grid;
+    gap: 12px;
+    max-width: 46em;
+    padding: clamp(40px, 7vw, 96px) 0 clamp(36px, 5vw, 64px);
+}
+
+.cy-head h1 { font-family: var(--play-font-head); font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 400; line-height: 1; }
+.cy-head p { color: var(--play-muted); font-size: 1.1rem; }
+
+.cy-plates { display: grid; gap: clamp(72px, 10vw, 150px); padding: 0; list-style: none; }
+
+.cy-plates li { display: grid; gap: 22px; align-items: end; }
+
+@media (min-width: 960px) {
+    .cy-plates li { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; }
+    .cy-plates li:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+    .cy-plates li:nth-child(even) .cy-print { order: 2; }
+}
+
+.cy-plate-notes { display: grid; gap: 12px; max-width: 30em; padding-bottom: 46px; }
+.cy-state { color: var(--play-muted); font-size: 0.95rem; }
+
+.cy-certs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 56px 44px;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* ---------- notes of the photographer ---------- */
+
+.cy-notes { display: grid; gap: 48px; }
+
+@media (min-width: 960px) {
+    .cy-notes { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
+    .cy-portrait { position: sticky; top: 28px; }
+}
+
+.cy-portrait .cy-field { aspect-ratio: 4 / 5; }
+.cy-portrait .cy-gram { max-height: none; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.cy-notes-text { display: grid; gap: 18px; max-width: 38em; }
+.cy-notes-text h2 { margin-top: 22px; }
+.cy-notes-lede { font-family: var(--play-font-head); font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.25; }
+
+.cy-chrono { display: grid; gap: 14px; }
+.cy-chrono div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 12px; }
+.cy-chrono dt { font-family: var(--play-font-head); font-size: 1.2rem; }
+
+.cy-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.cy-pursuits { color: var(--play-muted); }
+
+
+/* ---------- orders ---------- */
+
+.cy-orders { display: grid; gap: 56px; }
+
+@media (min-width: 960px) {
+    .cy-orders { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 72px; align-items: start; }
+}
+
+.cy-slip {
+    display: grid;
+    gap: 18px;
+    padding: clamp(24px, 4vw, 44px);
+    background: var(--paper);
+    color: #1b2f57;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 26px 46px -30px rgb(0 0 0 / 0.7);
+}
+
+.cy-slip-head { font-family: var(--play-font-head); font-size: 1.6rem; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
+.cy-slip label { display: grid; gap: 4px; }
+.cy-slip label > span { font-size: 0.95rem; font-style: italic; }
+
+.cy-slip input,
+.cy-slip textarea {
+    width: 100%;
+    padding: 6px 2px;
+    border: 0;
+    border-bottom: 1px solid rgb(27 47 87 / 0.45);
+    background: transparent;
+    color: #1b2f57;
+    font-family: var(--play-font-body);
+    font-size: 1.05rem;
+}
+
+.cy-slip textarea { resize: vertical; }
+.cy-slip :is(input, textarea):focus-visible { outline: 2px solid var(--prussian); outline-offset: 2px; }
+
+.cy-slip-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+.cy-slip button {
+    padding: 12px 22px;
+    border: 0;
+    background: var(--prussian);
+    color: var(--print-ink);
+    font-family: var(--play-font-head);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.cy-slip button:hover { background: var(--prussian-deep); }
+.cy-slip button:disabled { opacity: 0.6; cursor: progress; }
+.cy-slip .is-error { color: #9b2a1f; }
+
+.cy-corr { display: grid; gap: 24px; }
+.cy-corr a { overflow-wrap: anywhere; }
+
+
+/* ---------- the plate, opened ---------- */
+
+.cy-dialog { width: 100vw; height: 100vh; height: 100dvh; }
+
+.cy-sheet {
+    position: relative;
+    display: grid;
+    height: 100%;
+    overflow-y: auto;
+    background: var(--play-bg);
+    color: var(--play-text);
+    font-family: var(--play-font-body);
+    font-size: 18px;
+}
+
+@media (min-width: 960px) {
+    .cy-sheet { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); overflow: hidden; }
+    .cy-sheet-art,
+    .cy-sheet-text { height: 100vh; height: 100dvh; }
+    .cy-sheet-text { overflow-y: auto; }
+}
+
+.cy-sheet-art { display: grid; place-items: center; align-content: center; gap: 18px; padding: 72px var(--pad, 24px) 28px; }
+.cy-sheet-field { width: 100%; }
+.cy-sheet-field .cy-gram { max-height: 70vh; }
+.cy-sheet-field.is-original .cy-gram { filter: none; mix-blend-mode: normal; }
+.cy-sheet-field.is-original[data-invert] .cy-gram { filter: none; }
+.cy-sheet-field::after { display: none; }
+.cy-unexposed::before { background: var(--unexposed); }
+.cy-unexposed .cy-field-text { color: #4a4a2a; }
+
+.cy-sheet-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+
+.cy-sheet-tools button,
+.cy-close {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border: 1px solid var(--play-border);
+    background: transparent;
+    color: var(--play-text);
+    font-family: var(--play-font-head);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cy-sheet-tools button[aria-pressed="true"] { background: var(--play-text); color: var(--play-bg); }
+
+.cy-sheet-text { display: grid; align-content: start; gap: 14px; padding: clamp(32px, 6vw, 80px) clamp(22px, 5vw, 64px) 72px; }
+.cy-sheet-text h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.cy-sheet-type { color: var(--play-muted); font-style: italic; }
+.cy-lede { font-size: 1.2rem; }
+.cy-sheet-text h3 { margin-top: 10px; font-family: var(--play-font-head); font-size: 1.35rem; font-weight: 400; }
+.cy-materials { color: var(--play-muted); }
+.cy-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+
+.cy-close { position: fixed; top: 16px; right: 16px; z-index: 3; background: var(--play-bg); }
+
+
+/* ---------- phones ---------- */
+
+@media (max-width: 760px) {
+    .cy-running nav { display: none; }
+    .cy-field { padding: 11% 11%; }
+    .cy-plates .cy-gram { max-height: 46vh; }
+}
+
+/* ---------- light and dark: the sheet is washed and the new print develops, corner to corner ---------- */
+html[data-pw-vt="blueprint"]::view-transition-old(root) { animation: none; }
+html[data-pw-vt="blueprint"]::view-transition-new(root) {
+    -webkit-mask: linear-gradient(135deg, #000 42%, transparent 58%) 100% 100% / 300% 300% no-repeat;
+    mask: linear-gradient(135deg, #000 42%, transparent 58%) 100% 100% / 300% 300% no-repeat;
+    animation: cy-vt-develop 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes cy-vt-develop {
+    from { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; filter: saturate(0.2) brightness(1.35); }
+    to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; }
+}
+
+
+/* ---------- the title page's list of plates ---------- */
+.cy-plate-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.cy-plate-list button { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) minmax(0, 1.3fr); align-items: baseline; gap: 2px 16px; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px dotted var(--play-border); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cy-plate-list button > span:last-child { color: var(--play-muted); }
+.cy-plate-list button:is(:hover, :focus-visible) i { text-decoration: underline; }
+
+@media (max-width: 700px) {
+    .cy-plate-list button { grid-template-columns: 3rem minmax(0, 1fr); }
+    .cy-plate-list button > span:last-child { grid-column: 2; }
+}

@@ -1,0 +1,537 @@
+/* ============================================================
+   HOMEPAGE (spec §6 "Homepage")
+   Hero, Play and Contact are the loud moments; the rest reads
+   quietly. Values from the approved prototype; tracking never
+   tighter than -0.04em, headings never above 6rem.
+   ============================================================ */
+
+/* ---------- hero ---------- */
+
+.ib-page .h-hero { position: relative; overflow: hidden; padding-top: clamp(40px, 8vw, 104px); }
+
+.ib-page .h-cols {
+    position: absolute;
+    inset: -40px 0;
+    display: none;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(14px, 1.8vw, 24px);
+    pointer-events: none;
+}
+
+.ib-page .h-cols i { background: color-mix(in srgb, var(--ib-accent) 3.5%, transparent); }
+
+.ib-page .h-cols.hot {
+    --mx: -999px;
+    --my: -999px;
+    -webkit-mask-image: radial-gradient(300px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+    mask-image: radial-gradient(300px circle at var(--mx) var(--my), #000 0%, transparent 72%);
+    background-image: linear-gradient(to bottom, var(--ib-guide-hot) 1px, transparent 1px);
+    background-size: 100% 32px;
+}
+
+.ib-page .h-cols.hot i {
+    background: color-mix(in srgb, var(--ib-accent) 10%, transparent);
+    box-shadow: inset 1px 0 0 var(--ib-guide-hot), inset -1px 0 0 var(--ib-guide-hot);
+}
+
+.ib-page .h-hero-g { position: relative; align-items: center; row-gap: 48px; }
+
+.ib-page .h-hero h1 {
+    font-size: clamp(3rem, 7.4vw, 6rem);
+    font-weight: 750;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+}
+
+.ib-page .h-role {
+    margin-top: 22px;
+    font-family: var(--ib-f-display);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    letter-spacing: -0.015em;
+}
+
+.ib-page .h-intro { margin-top: 14px; max-width: 44ch; font-size: 1.08rem; color: var(--ib-muted); }
+.ib-page .h-acts { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+
+.ib-page .h-acts .ib-lnk {
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+}
+
+.ib-page .h-collage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 10 / 9;
+    justify-self: center;
+}
+
+.ib-page .h-collage .ib-obj {
+    position: absolute;
+    transition: rotate 0.24s var(--ib-snap), translate 0.24s var(--ib-snap);
+}
+
+.ib-page .h-collage .ib-cover { box-shadow: var(--ib-shadow); }
+.ib-page .h-collage .ib-cap { display: none; }
+
+.ib-page .h-collage .c1 { left: 0; top: 12%; width: 60%; rotate: -3deg; z-index: 2; }
+.ib-page .h-collage .c1 .ib-cover { aspect-ratio: 4 / 3; }
+.ib-page .h-collage .c2 { right: 0; top: 0; width: 44%; rotate: 4deg; z-index: 1; }
+.ib-page .h-collage .c2 .ib-cover { aspect-ratio: 3 / 4; justify-content: flex-start; }
+
+/* The other two covers overlap this one's lower left, so its
+   name sits at the top and the cross moves down. */
+.ib-page .h-collage .c2 .ib-cover::before { top: auto; bottom: 9cqw; }
+.ib-page .h-collage .c3 { left: 22%; top: 56%; width: 50%; rotate: 1.5deg; z-index: 3; }
+.ib-page .h-collage .c3 .ib-cover { aspect-ratio: 16 / 10; }
+
+.ib-page [data-speed] { translate: 0 var(--py, 0px); }
+
+.ib-page .h-collage .ib-obj:hover {
+    z-index: 5;
+    rotate: 0deg;
+    translate: 0 calc(var(--py, 0px) - 6px);
+}
+
+.ib-page .h-sticker {
+    position: absolute;
+    right: 4%;
+    bottom: 4%;
+    z-index: 4;
+    width: clamp(72px, 17%, 96px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--ib-bronze);
+    color: var(--ib-bronze-ink);
+    font-family: var(--ib-f-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    rotate: -10deg;
+    box-shadow: var(--ib-shadow);
+}
+
+/* the giant outlined IVHEL (decorative, not a heading) */
+.ib-page .h-ghost {
+    position: absolute;
+    right: -1vw;
+    bottom: 64px;
+    font-family: var(--ib-f-display);
+    font-weight: 800;
+    font-size: clamp(7rem, 21vw, 19rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--ib-accent) 30%, transparent);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+}
+
+/* tilted strips that move with scroll */
+.ib-page .h-strip,
+.ib-page .h-presets {
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--ib-f-display);
+    font-weight: 600;
+}
+
+.ib-page .h-strip {
+    margin: clamp(48px, 7vw, 88px) -4vw 0;
+    rotate: -2deg;
+    padding: 14px 0;
+    background: var(--ib-ink);
+    color: var(--ib-bg);
+    font-size: clamp(1rem, 1.9vw, 1.35rem);
+    letter-spacing: -0.01em;
+}
+
+.ib-page .h-strip-in { display: inline-block; will-change: transform; }
+.ib-page .h-strip-in span { margin: 0 0.9em; }
+
+.ib-page .h-strip-in i {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.42em;
+    border-radius: 50%;
+    background: var(--ib-bronze);
+    vertical-align: middle;
+}
+
+
+/* ---------- quiet sections ---------- */
+
+.ib-page .h-sec { padding-top: clamp(80px, 10vw, 140px); }
+.ib-page .h-head { row-gap: 14px; align-items: end; }
+
+.ib-page .h-title {
+    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.ib-page .h-head p { color: var(--ib-muted); max-width: 40ch; }
+
+.ib-page .h-works { margin-top: 48px; row-gap: 52px; }
+.ib-page .w-feat .ib-cover { aspect-ratio: 16 / 9; }
+.ib-page .w-side .ib-cover { aspect-ratio: 4 / 3; }
+.ib-page .w-a .ib-cover, .ib-page .w-b .ib-cover, .ib-page .w-c .ib-cover { aspect-ratio: 4 / 3; }
+
+/* ruled lists: "Also built", skills, numbers */
+.ib-page .h-ruled li { border-top: 1px solid var(--ib-line); }
+.ib-page .h-ruled li:last-child { border-bottom: 1px solid var(--ib-line); }
+
+.ib-page .h-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 16px;
+    width: 100%;
+    padding-block: 15px;
+    border: 0;
+    background: none;
+    text-align: left;
+}
+
+.ib-page .h-row .k { font-weight: 600; }
+.ib-page .h-row .v { color: var(--ib-muted); }
+
+.ib-page button.h-row { cursor: url("./cursors/point.svg") 8 7, pointer; transition: color 0.15s; }
+.ib-page button.h-row:hover .k { color: var(--ib-accent); }
+
+.ib-page .h-also { margin-top: 64px; }
+.ib-page .h-also h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.ib-page .h-also ul { margin-top: 12px; }
+
+.ib-page .h-split { row-gap: 28px; }
+.ib-page .h-note { color: var(--ib-muted); max-width: 52ch; }
+.ib-page .h-split .h-ruled { margin-top: 28px; }
+
+/* numbers are data, so they're set in Martian Mono */
+.ib-page .h-num {
+    font-family: var(--ib-f-data);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ib-ink);
+}
+
+
+/* ---------- journey: a line that rises, years below it ---------- */
+
+.ib-page .h-line-box { position: relative; margin-top: 28px; --rise-h: 150px; }
+.ib-page .h-line-path, .ib-page .h-line .dot { display: none; }
+
+.ib-page .h-line li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 4px 16px;
+    padding-block: 16px;
+    border-top: 1px solid var(--ib-line);
+}
+
+.ib-page .h-line li:last-child { border-bottom: 1px solid var(--ib-line); }
+
+.ib-page .h-line .yr {
+    font-family: var(--ib-f-data);
+    font-size: 0.85rem;
+    color: var(--ib-bronze-text);
+    padding-top: 3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ib-page .h-line b {
+    font-family: var(--ib-f-display);
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+.ib-page .h-line p { grid-column: 2; color: var(--ib-muted); font-size: 0.94rem; }
+
+
+/* ---------- loud bands ---------- */
+
+.ib-page .h-band { position: relative; overflow: hidden; margin-top: clamp(88px, 11vw, 150px); }
+.ib-page .h-band > .ib-wrap { padding-block: clamp(56px, 8vw, 104px); }
+.ib-page .h-band :focus-visible { outline-color: currentColor; }
+
+.ib-page .h-play { background: var(--ib-ink); color: var(--ib-bg); }
+
+.ib-page .h-giant {
+    font-family: var(--ib-f-display);
+    font-weight: 800;
+    font-size: clamp(5.5rem, 20vw, 17rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    margin-left: -0.05em;
+}
+
+.ib-page .h-play-g { margin-top: 28px; row-gap: 24px; align-items: end; }
+
+.ib-page .h-play-g p {
+    max-width: 38ch;
+    font-size: 1.12rem;
+    color: color-mix(in srgb, var(--ib-bg) 78%, var(--ib-ink));
+}
+
+.ib-page .h-play .ib-btn { background: var(--ib-bronze); color: var(--ib-bronze-ink); }
+.ib-page .h-play .ib-btn:hover { background: color-mix(in srgb, var(--ib-bronze) 85%, var(--ib-bg)); }
+
+.ib-page .h-presets {
+    margin: 56px -4vw 0;
+    rotate: 2.5deg;
+    padding: 13px 0;
+    background: var(--ib-accent);
+    color: var(--ib-accent-ink);
+    font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+}
+
+.ib-page .h-count {
+    position: absolute;
+    right: max(44px, env(safe-area-inset-right, 0px));
+    top: clamp(48px, 7vw, 88px);
+    width: clamp(84px, 11vw, 128px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--ib-bronze);
+    color: var(--ib-bronze-ink);
+    font-family: var(--ib-f-display);
+    font-weight: 700;
+    line-height: 1.05;
+    font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+    rotate: 12deg;
+}
+
+.ib-page .h-count b { display: block; font-size: 2.1em; font-weight: 800; }
+
+/* A quiet surface with only a hint of violet (Ivhel: a full violet
+   field reads too blue). The giant "Say hi.", the bell and the
+   button carry the colour instead. */
+.ib-page .h-contact {
+    background: color-mix(in srgb, var(--ib-accent) 10%, var(--ib-bg));
+    border-block: 1px solid color-mix(in srgb, var(--ib-accent) 20%, var(--ib-bg));
+    color: var(--ib-ink);
+    --ib-mk-main: var(--ib-royal);
+    --ib-mk-detail: var(--ib-bronze);
+}
+
+/* the band's own background: a faint drafting grid that fades out
+   to the left. */
+.ib-page .h-contact { isolation: isolate; }
+
+.ib-page .h-contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ib-page .h-contact::before {
+    background:
+        linear-gradient(color-mix(in srgb, var(--ib-accent) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, color-mix(in srgb, var(--ib-accent) 9%, transparent) 1px, transparent 1px) 0 0 / 48px 48px;
+    -webkit-mask: linear-gradient(90deg, transparent 5%, #000 60%);
+    mask: linear-gradient(90deg, transparent 5%, #000 60%);
+}
+
+.ib-page .h-contact .h-dot { color: var(--ib-bronze); }
+
+.ib-page .h-contact-g { align-items: center; row-gap: 40px; }
+
+.ib-page .h-contact :is(h1, h2) {
+    font-size: clamp(3.4rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+}
+
+.ib-page .h-contact-text > p { margin-top: 22px; max-width: 40ch; font-size: 1.12rem; }
+.ib-page .h-contact .h-acts { gap: 18px; }
+
+.ib-page .h-contact .ib-btn { position: relative; }
+.ib-page .h-big-bell { width: min(260px, 60vw); justify-self: center; }
+
+/* while it loops, the bell is its own pause button */
+.ib-page .h-bell-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+}
+.ib-page .h-bell-btn:focus-visible { outline: 2px solid var(--ib-ink); outline-offset: 6px; }
+
+.ib-page .h-ripple {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    translate: -50% -50%;
+    pointer-events: none;
+    animation: ib-ripple 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes ib-ripple {
+    from { width: 0; height: 0; opacity: 0.9; }
+    to { width: 360px; height: 360px; opacity: 0; }
+}
+
+/* the message form, on the tinted band */
+.ib-page .h-form { margin-top: 56px; display: grid; gap: 18px; }
+.ib-page .h-field { display: grid; gap: 6px; }
+.ib-page .h-field label { font-weight: 600; font-size: 0.92rem; }
+
+.ib-page .h-field input,
+.ib-page .h-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--ib-line-strong);
+    border-radius: 0;
+    background: var(--ib-bg);
+    color: var(--ib-ink);
+    caret-color: var(--ib-accent);
+    transition: border-color 0.15s ease;
+}
+
+.ib-page .h-field textarea { min-height: 148px; resize: vertical; }
+
+.ib-page .h-field input::placeholder,
+.ib-page .h-field textarea::placeholder { color: var(--ib-muted); }
+
+.ib-page .h-field input:hover,
+.ib-page .h-field textarea:hover { border-color: var(--ib-muted); }
+
+.ib-page .h-field input:focus-visible,
+.ib-page .h-field textarea:focus-visible {
+    outline: 2px solid var(--ib-accent);
+    outline-offset: 2px;
+    border-color: var(--ib-accent);
+}
+.ib-page .h-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ib-page .h-send { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.ib-page .h-status { min-height: 1.6em; font-weight: 600; }
+
+
+/* ---------- footer ---------- */
+
+.ib-page .h-foot { padding-block: 40px 96px; }
+.ib-page .h-foot-g { row-gap: 18px; align-items: baseline; }
+.ib-page .h-foot .ib-word { font-size: 1.05rem; }
+.ib-page .h-foot nav, .ib-page .h-foot .h-social { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.ib-page .h-foot a { color: var(--ib-muted); text-decoration: none; }
+.ib-page .h-foot a:hover { color: var(--ib-accent); }
+.ib-page .h-foot small { color: var(--ib-muted); font-size: 0.85rem; }
+
+
+/* ---------- the 12-column placements ---------- */
+
+@media (min-width: 900px) {
+    .ib-page .h-cols { display: grid; }
+    .ib-page .h-hero-text { grid-column: 1 / 8; }
+    .ib-page .h-collage { grid-column: 8 / 13; justify-self: end; }
+    .ib-page .h-head h2 { grid-column: 1 / 8; }
+    .ib-page .h-head p { grid-column: 9 / 13; }
+    .ib-page .w-feat { grid-column: 1 / 9; }
+    .ib-page .w-side { grid-column: 9 / 13; margin-top: 112px; }
+    .ib-page .w-side .ib-cover { aspect-ratio: 4 / 5; }
+    .ib-page .w-a { grid-column: 1 / 5; }
+    .ib-page .w-b { grid-column: 5 / 9; margin-top: 56px; }
+    .ib-page .w-c { grid-column: 9 / 13; }
+    .ib-page .h-also { grid-column: 4 / 13; }
+    .ib-page .h-split > h2 { grid-column: 1 / 4; }
+    .ib-page .h-split-body { grid-column: 4 / 13; }
+    .ib-page .h-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+    .ib-page .h-play-g p { grid-column: 1 / 7; }
+    .ib-page .h-play-g .ib-btn { grid-column: 9 / 13; justify-self: start; }
+    .ib-page .h-contact-text { grid-column: 1 / 8; }
+    .ib-page .h-big-bell { grid-column: 9 / 13; }
+    .ib-page .h-form { grid-column: 1 / 9; grid-template-columns: 1fr 1fr; }
+    .ib-page .h-form .full { grid-column: 1 / -1; }
+    .ib-page .h-foot .ib-word { grid-column: 1 / 4; }
+    .ib-page .h-foot nav { grid-column: 4 / 8; }
+    .ib-page .h-foot .h-social { grid-column: 8 / 11; }
+    .ib-page .h-foot small { grid-column: 11 / 13; justify-self: end; }
+
+    /* journey: the line climbs left to right; each year sits below its dot */
+    .ib-page .h-line {
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+        column-gap: clamp(14px, 1.8vw, 24px);
+        padding-top: var(--rise-h);
+    }
+
+    .ib-page .h-line-path {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: var(--rise-h);
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .ib-page .h-line-path polyline {
+        fill: none;
+        stroke: var(--ib-accent);
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+    }
+
+    .ib-page .h-line li {
+        position: relative;
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+
+    .ib-page .h-line li:last-child { border: 0; }
+
+    .ib-page .h-line .dot {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: calc(var(--y) - var(--rise-h));
+        width: 11px;
+        height: 11px;
+        margin-top: -5.5px;
+        border-radius: 50%;
+        background: var(--ib-bronze);
+    }
+
+    .ib-page .h-line .yr {
+        position: absolute;
+        left: 0;
+        top: calc(var(--y) - var(--rise-h) + 14px);
+        padding: 0;
+    }
+
+    .ib-page .h-line b { display: block; }
+    .ib-page .h-line p { margin-top: 6px; }
+}
+
+@media (max-width: 899px) {
+    .ib-page .h-ghost { bottom: 120px; }
+    .ib-page .h-count { top: 24px; right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ib-page .h-collage .ib-obj { transition: none; }
+}

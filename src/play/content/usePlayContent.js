@@ -3,19 +3,21 @@ import { useMemo } from "react";
 import { usePortfolioContent } from "../../content/usePortfolioContent";
 import { useProjects } from "../../content/useProjects";
 import { resumeHref } from "../../content/siteAssets";
+import { pickFeatured } from "../../home/featured";
+import { yearSpan } from "../kit/facts";
 
 
 // ============================================================
 // usePlayContent
 // ============================================================
 //
-// The Play pages' single source of truth. It reads the exact
-// same live DB content as the main site (hero / about / skills /
-// journey / projects / awards / certificates / hobbies /
-// contact links) and flattens it into one stable shape that
-// every preset's section components consume.
+// Play's single source of truth: the same content files as the
+// main site, flattened into one stable shape every style reads.
+// Styles only decide how it looks, never what it says.
 //
-// Presets never touch this — they only decide how it looks.
+// Photos: `photos.portrait`, `photos.hobbies` and
+// `photos.contact` are for About and Contact only. Never put a
+// personal photo on a home page (Ivhel's rule).
 // ============================================================
 
 const FALLBACK = {
@@ -23,69 +25,61 @@ const FALLBACK = {
         greeting: "Hello, I'm",
         name: "Ivhel Nales",
         role: "Mobile & Full-Stack Developer",
-        description:
-            "I build practical digital experiences, end to end.",
+        description: "I build practical digital experiences, end to end.",
         photoUrl: "",
     },
     about: {
         label: "About",
-        title:
-            "Building practical systems through logic, planning, and continuous learning.",
+        title: "Building practical systems through logic, planning, and continuous learning.",
         description: "",
     },
 };
 
+const BASE = import.meta.env?.BASE_URL || "/";
+const asset = (file) => (file ? (/^https?:/.test(file) ? file : `${BASE}${file.replace(/^\/+/, "")}`) : "");
+
 
 export const usePlayContent = () => {
-    const {
-        content,
-        loading: contentLoading,
-    } = usePortfolioContent();
-
-    const {
-        projects,
-        loading: projectsLoading,
-    } = useProjects();
+    const { content, loading: contentLoading } = usePortfolioContent();
+    const { projects, loading: projectsLoading } = useProjects();
 
     return useMemo(() => {
         const text = content.text || {};
-
-        const hero = {
-            ...FALLBACK.hero,
-            ...(text.hero || {}),
-        };
-
-        const about = {
-            ...FALLBACK.about,
-            ...(text.about || {}),
-        };
+        const hero = { ...FALLBACK.hero, ...(text.hero || {}) };
+        const about = { ...FALLBACK.about, ...(text.about || {}) };
+        const list = projects || [];
+        const journey = content.journey || [];
 
         return {
-            loading:
-                (contentLoading &&
-                    content.skills.length === 0) ||
-                (projectsLoading && projects.length === 0),
+            loading: (contentLoading && content.skills.length === 0) || (projectsLoading && list.length === 0),
 
             hero,
             about,
+            bio: text.nav?.bio || "",
 
             skills: content.skills || [],
-            journey: content.journey || [],
+            journey,
+            years: yearSpan(journey),
             awards: content.awards || [],
-            certificates: content.certificates || [],
+            certificates: (content.certificates || []).map((certificate) => ({
+                ...certificate,
+                src: asset(certificate.image),
+            })),
             hobbies: content.hobbies || [],
             strengths: content.strengths || [],
 
             contacts: content.contactLinks || [],
 
-            projects: projects || [],
+            projects: list,
+            featured: pickFeatured(list, text.home?.featured),
+
+            photos: {
+                portrait: asset("beh.webp"),
+                hobbies: asset(about.hobbiesPhoto),
+                contact: asset(text.contact?.photo),
+            },
 
             resumeHref: resumeHref(content),
         };
-    }, [
-        content,
-        projects,
-        contentLoading,
-        projectsLoading,
-    ]);
+    }, [content, projects, contentLoading, projectsLoading]);
 };

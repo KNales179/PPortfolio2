@@ -1,0 +1,463 @@
+/* ============================================================
+   I-BELL BRAND (spec §5, §6)
+   ============================================================
+   Every custom property is prefixed --ib- and every rule is
+   scoped to the public shell (.ib) or a redesigned page
+   (.ib-page), so the admin and the old page bodies keep their
+   look. Values come from the approved homepage prototype.
+   ============================================================ */
+
+@import "@fontsource-variable/unbounded/index.css";
+@import "@fontsource-variable/onest/index.css";
+@import "@fontsource/martian-mono/400.css";
+@import "@fontsource/martian-mono/500.css";
+
+:root {
+    --ib-bg: #EEEDF1;
+    --ib-sheet: #F8F7FB;
+    --ib-ink: #1B1722;
+    --ib-muted: #615C6B;
+    --ib-line: #D9D6E0;
+    --ib-line-strong: #B4AFBF;
+    --ib-accent: #4F2BD1; --ib-royal: #1343BF;
+    --ib-accent-ink: #FFFFFF;
+    --ib-bronze: #A4692B;
+    --ib-bronze-text: #8C5A22;
+    --ib-bronze-ink: #FFFFFF;
+    --ib-guide: rgb(27 23 34 / 0.12);
+    --ib-guide-hot: rgb(79 43 209 / 0.35);
+    --ib-shadow: 0 2px 4px rgb(20 16 30 / 0.06), 0 18px 40px -18px rgb(20 16 30 / 0.4);
+    --ib-mk-main: var(--ib-royal);
+    --ib-mk-detail: var(--ib-bronze);
+    --ib-mk-split: color-mix(in srgb, var(--ib-mk-main) 50%, #FFFFFF);
+    --ib-wash-v: color-mix(in srgb, var(--ib-accent) 16%, var(--ib-sheet));
+    --ib-wash-b: color-mix(in srgb, var(--ib-bronze) 18%, var(--ib-sheet));
+    --ib-wash-i: color-mix(in srgb, var(--ib-ink) 9%, var(--ib-sheet));
+    --ib-rail: 72px;
+    --ib-panel: 292px;
+    --ib-f-display: "Unbounded Variable", "Unbounded", "Segoe UI", system-ui, sans-serif;
+    --ib-f-text: "Onest Variable", "Onest", "Segoe UI", system-ui, sans-serif;
+    --ib-f-data: "Martian Mono", "Cascadia Mono", ui-monospace, monospace;
+    --ib-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ib-bg: #14121A; --ib-sheet: #1C1924; --ib-ink: #EDEBF2; --ib-muted: #A29DAD;
+        --ib-line: #2F2B38; --ib-line-strong: #4C4757;
+        --ib-accent: #A08CFF; --ib-royal: #6A9AFF; --ib-accent-ink: #14121A;
+        --ib-bronze: #D69A55; --ib-bronze-text: #D69A55; --ib-bronze-ink: #14121A;
+        --ib-guide: rgb(237 235 242 / 0.08); --ib-guide-hot: rgb(160 140 255 / 0.4);
+        --ib-shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+    }
+}
+
+:root[data-theme="dark"] {
+    --ib-bg: #14121A; --ib-sheet: #1C1924; --ib-ink: #EDEBF2; --ib-muted: #A29DAD;
+    --ib-line: #2F2B38; --ib-line-strong: #4C4757;
+    --ib-accent: #A08CFF; --ib-royal: #6A9AFF; --ib-accent-ink: #14121A;
+    --ib-bronze: #D69A55; --ib-bronze-text: #D69A55; --ib-bronze-ink: #14121A;
+    --ib-guide: rgb(237 235 242 / 0.08); --ib-guide-hot: rgb(160 140 255 / 0.4);
+    --ib-shadow: 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+}
+
+
+/* ---------- the shell and browser surfaces ---------- */
+
+html:has(.ib) {
+    background: var(--ib-bg);
+    scrollbar-color: color-mix(in srgb, var(--ib-accent) 45%, transparent) transparent;
+    scroll-padding-top: 76px;
+}
+
+html:has(.ib) body {
+    background: var(--ib-bg);
+}
+
+.ib {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ib-bg);
+    color: var(--ib-ink);
+    caret-color: var(--ib-accent);
+    overflow-x: clip;
+}
+
+.ib ::selection {
+    background: color-mix(in srgb, var(--ib-accent) 30%, transparent);
+    color: var(--ib-ink);
+}
+
+.ib :focus-visible {
+    outline: 2px solid var(--ib-accent);
+    outline-offset: 3px;
+}
+
+.ib .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ib .ico {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ---------- base type, for redesigned pages and the nav ---------- */
+
+.ib-page,
+.ib-nav,
+.ib-topbar {
+    font-family: var(--ib-f-text);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    color: var(--ib-ink);
+}
+
+.ib-page a { color: inherit; }
+.ib-page h1, .ib-page h2, .ib-page h3 { margin: 0; font-family: var(--ib-f-display); text-wrap: balance; }
+.ib-page p { margin: 0; text-wrap: pretty; }
+.ib-page ul, .ib-page ol { margin: 0; padding: 0; list-style: none; }
+.ib-page figure { margin: 0; }
+.ib-page button, .ib-page input, .ib-page textarea { font: inherit; color: inherit; }
+
+
+/* ---------- the brand cursor ----------
+   A small Royal pointer with a white edge (it reads on light and
+   dark). Over anything clickable the bronze pupil appears in it;
+   pressing adds two ring lines at the tip. Text fields keep the
+   text cursor. Mouse only: touch screens show no cursor. The
+   Styles worlds (.pw) keep their own cursors, so every rule here
+   sits in :where() and never outranks theirs. */
+.ib { cursor: url("./cursors/arrow.svg") 8 7, auto; }
+.ib :where(a[href], button:not(:disabled), [role="button"], summary, label[for], select, [data-tag],
+    input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"])):where(:not(.pw *)) {
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+}
+.ib :where(a[href], button:not(:disabled), [role="button"], summary, [data-tag]):where(:not(.pw *)):active {
+    cursor: url("./cursors/press.svg") 8 7, pointer;
+}
+.ib :where(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]):where(:not(.pw *)) {
+    cursor: text;
+}
+.ib :where(.pw) { cursor: auto; }
+
+
+/* ---------- the eye-bell ---------- */
+
+.ib svg.ib-mark { display: block; width: 100%; height: auto; overflow: hidden; }
+.ib .c-lid { opacity: 0; visibility: hidden; }
+.ib .dings path {
+    fill: none;
+    stroke: var(--ib-mk-detail);
+    stroke-width: 6;
+    stroke-linecap: round;
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* the layers the bell animations use (bellPlays.js): hidden until a play shows them */
+.ib .ib-mark .guides,
+.ib .ib-mark .c-outline,
+.ib .ib-mark .c-split,
+.ib .ib-mark .c-slice { visibility: hidden; }
+.ib .ib-mark .guides .g {
+    fill: none;
+    stroke: color-mix(in srgb, var(--ib-mk-main) 50%, transparent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+.ib .ib-mark .guides .g-dot { fill: var(--ib-mk-detail); }
+.ib .ib-mark .c-outline * {
+    fill: none;
+    stroke: var(--ib-mk-main);
+    stroke-width: 6;
+    stroke-linejoin: round;
+}
+
+/* typed code (the Compile animation) */
+.ib .ib-code {
+    margin: 0;
+    padding: 10px 12px;
+    font-family: var(--ib-f-data);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--ib-ink);
+    background: color-mix(in srgb, var(--ib-ink) 5%, var(--ib-sheet));
+    border: 1px solid var(--ib-line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.ib .ib-code .ln { display: block; min-height: 1.65em; padding-inline: 4px; margin-inline: -4px; }
+.ib .ib-code .ln.run { background: color-mix(in srgb, var(--ib-mk-main) 20%, transparent); }
+.ib .ib-code .k { color: var(--ib-mk-main); }
+.ib .ib-code .s { color: var(--ib-bronze-text); }
+.ib .ib-code .c { color: var(--ib-muted); }
+.ib .ib-code .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: currentColor;
+    animation: ib-caret 1s steps(1) infinite;
+}
+@keyframes ib-caret { 50% { opacity: 0; } }
+
+/* a bell with typed code under it (Compile): while .is-coding the
+   bell shrinks up out of the code's way, then settles back */
+.ib .ib-bell-host { position: relative; }
+.ib .ib-bell-host > svg.ib-mark { transition: transform 0.55s var(--ib-snap); }
+.ib .ib-bell-host.is-coding > svg.ib-mark { transform: translateY(-27%) scale(0.5); }
+.ib .ib-bell-code {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    width: max-content;
+    min-width: 100%;
+    white-space: pre;
+    font-size: 0.74rem;
+    visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) { .ib .ib-bell-host > svg.ib-mark { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ib .ib-code .caret { animation: none; } }
+
+
+/* ---------- wordmark: "Ivhel Nales" with a bronze clapper dot ---------- */
+
+.ib .ib-word {
+    font-family: var(--ib-f-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.ib .ib-word::after {
+    content: "";
+    display: inline-block;
+    width: 0.28em;
+    height: 0.28em;
+    margin-left: 0.06em;
+    border-radius: 50%;
+    background: var(--ib-bronze);
+}
+
+
+/* ---------- layout ---------- */
+
+/* the page column: 1280px at most, centred in the space beside the
+   nav, so a wide screen gets the same air on both sides instead of
+   all of it on the right */
+.ib .ib-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.ib .ib-g12 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(14px, 1.8vw, 24px);
+}
+
+@media (min-width: 900px) {
+    .ib .ib-wrap {
+        padding-left: max(44px, env(safe-area-inset-left, 0px));
+        padding-right: max(44px, env(safe-area-inset-right, 0px));
+    }
+
+    .ib .ib-g12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+
+/* ---------- buttons and links ---------- */
+
+.ib .ib-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border: 0;
+    background: var(--ib-accent);
+    color: var(--ib-accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+    transition: background-color 0.15s ease, transform 0.15s var(--ib-snap);
+}
+
+.ib .ib-btn:hover { background: color-mix(in srgb, var(--ib-accent) 84%, var(--ib-ink)); }
+.ib .ib-btn:active { transform: translateY(1px); }
+.ib .ib-btn[disabled] { opacity: 0.6; cursor: progress; }
+
+.ib .ib-lnk {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+}
+
+.ib .ib-lnk:hover {
+    color: var(--ib-accent);
+    text-decoration-thickness: 2px;
+}
+
+
+/* ---------- covers: the framed objects (§6.1) ---------- */
+
+.ib .ib-cover {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6.5%;
+    background: var(--ib-wash-v);
+    color: var(--ib-accent);
+}
+
+.ib .ib-cover.b { background: var(--ib-wash-b); color: var(--ib-bronze-text); }
+.ib .ib-cover.i { background: var(--ib-wash-i); color: var(--ib-ink); }
+
+.ib .ib-cover .t {
+    font-family: var(--ib-f-display);
+    font-weight: 650;
+    font-size: clamp(22px, 10cqw, 64px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+/* a registration cross, drawn from two hairlines */
+.ib .ib-cover::before {
+    content: "";
+    position: absolute;
+    right: 9cqw;
+    top: 9cqw;
+    width: 22cqw;
+    height: 22cqw;
+    background:
+        linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+    opacity: 0.35;
+}
+
+.ib .ib-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ib .ib-obj {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+}
+
+/* blueprint corner guides on hover (§6.6) */
+.ib .ib-obj::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    background:
+        linear-gradient(var(--ib-accent), var(--ib-accent)) left top / 14px 1.5px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) left top / 1.5px 14px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) right top / 14px 1.5px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) right top / 1.5px 14px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) left bottom / 14px 1.5px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) left bottom / 1.5px 14px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) right bottom / 14px 1.5px no-repeat,
+        linear-gradient(var(--ib-accent), var(--ib-accent)) right bottom / 1.5px 14px no-repeat;
+}
+
+.ib .ib-obj:hover::after,
+.ib .ib-obj:focus-visible::after { opacity: 1; }
+
+.ib .ib-obj .ib-cover { transition: transform 0.24s var(--ib-snap); }
+.ib .ib-obj:hover .ib-cover { transform: scale(1.015); }
+
+.ib .ib-cap { margin-top: 14px; display: grid; gap: 2px; }
+
+.ib .ib-cap b {
+    font-family: var(--ib-f-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.015em;
+    transition: color 0.15s;
+}
+
+.ib .ib-cap span { color: var(--ib-muted); font-size: 0.94rem; }
+.ib .ib-obj:hover .ib-cap b { color: var(--ib-accent); }
+
+
+/* ---------- cursor tag: a circle, so it belongs to the brand ---------- */
+
+.ib-ctag {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px 5px 9px;
+    background: var(--ib-accent);
+    color: var(--ib-accent-ink);
+    font-family: var(--ib-f-data);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.6);
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition: opacity 0.12s ease, clip-path 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* a bronze tick at the corner nearest the pointer */
+.ib-ctag::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; background: var(--ib-bronze); }
+.ib-ctag svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.ib-ctag.is-on { opacity: 1; clip-path: inset(0 0 0 0); }
+
+@media (hover: none) {
+    .ib-ctag { display: none; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .ib .ib-obj .ib-cover, .ib .ib-btn { transition: none; }
+    .ib-ctag { transition: none; }
+}

@@ -20,7 +20,7 @@ function ScrollProgress() {
 
   // The Play page — and any preset-applied page — brings its
   // own presentation chrome.
-  if (location.pathname === "/play" || livePreset) {
+  if (location.pathname === "/styles" || livePreset) {
     return null;
   }
 

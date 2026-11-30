@@ -20,8 +20,11 @@ import { getSessionId, touchSession } from "./ids.js";
 // CONFIG
 // ============================================================
 
+// `|| {}` lets this module load under node for its tests.
+const env = import.meta.env || {};
+
 const API_BASE_URL =
-    import.meta.env.VITE_API_URL ||
+    env.VITE_API_URL ||
     "https://portfolio-nales-backend.onrender.com";
 
 const COLLECT_ENDPOINT = `${API_BASE_URL}/api/analytics/collect`;
@@ -129,6 +132,21 @@ const isAdminSession = () => {
 
 
 // ============================================================
+// WHO GETS RECORDED
+// ============================================================
+//
+// Nothing is recorded while the site runs under `npm run dev`,
+// so local testing never reaches the live analytics, or while an
+// admin is signed in in this browser.
+// ============================================================
+
+export const canRecord = ({
+    dev = Boolean(env.DEV),
+    adminSession = isAdminSession(),
+} = {}) => !dev && !adminSession;
+
+
+// ============================================================
 // TRACK
 // ============================================================
 
@@ -137,7 +155,7 @@ export const track = (type, data = {}) => {
         return;
     }
 
-    if (isAdminSession()) {
+    if (!canRecord()) {
         return;
     }
 

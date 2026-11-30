@@ -1,0 +1,65 @@
+/* The applied-style badge: an I-Bell object living inside any
+   style, so it carries its own colours and type, square corners,
+   and the bronze clapper dot. */
+
+.ib-applied {
+    position: fixed;
+    left: 16px;
+    bottom: calc(16px + var(--lift, 0px));
+    z-index: 70;
+    display: flex;
+    align-items: stretch;
+    height: 40px;
+    background: #14121a;
+    color: #edebf2;
+    font: 600 13px/1 "Onest Variable", "Onest", "Segoe UI", system-ui, sans-serif;
+    box-shadow: 0 2px 4px rgb(10 8 16 / 0.2), 0 14px 30px -14px rgb(10 8 16 / 0.55);
+}
+
+.ib-applied > * {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 14px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ib-applied > * + * { border-left: 1px solid rgb(237 235 242 / 0.16); }
+
+.ib-applied-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d69a55;
+}
+
+.ib-applied-eye { padding: 0 11px; }
+
+.ib-applied-eye svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ib-applied-reset { color: #a08cff; }
+
+.ib-applied > *:hover { background: rgb(237 235 242 / 0.08); }
+
+.ib-applied > *:focus-visible {
+    outline: 2px solid #a08cff;
+    outline-offset: -2px;
+}
+
+@media (max-width: 639px) {
+    .ib-applied { left: 8px; bottom: calc(68px + var(--lift, 0px)); height: 36px; font-size: 12px; }
+    .ib-applied > * { padding: 0 11px; }
+}

@@ -1,0 +1,215 @@
+/* ============================================================
+   PLAY: the gallery (inside the I-Bell frame) and the preview
+   bar (I-Bell chrome over a style, so it brings its own colours)
+   ============================================================ */
+
+/* ---------- gallery ---------- */
+
+.ib-page .pl-wearing { color: var(--ib-muted); max-width: 40ch; }
+.ib-page .pl-wearing b { color: var(--ib-ink); }
+
+.ib-page .pl-wearing button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ib-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.ib-page .pl-sec { padding-top: clamp(40px, 6vw, 72px); }
+
+.ib-page .pl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 56px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ib-page .pl-card { display: block; color: inherit; text-decoration: none; }
+
+.ib-page .pl-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ib-ink) 12%, transparent);
+}
+
+.ib-page .pl-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+.ib-page .pl-cover-name {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 8%;
+    font-family: var(--ib-f-display);
+    font-size: clamp(26px, 2.6vw, 38px);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+}
+
+.ib-page .pl-cover-name::before {
+    content: "";
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--c-accent);
+}
+
+.ib-page .pl-cap { margin-top: 14px; display: grid; gap: 3px; }
+.ib-page .pl-cap .pl-num { font-family: var(--ib-f-data); font-size: 0.76rem; }
+.ib-page .pl-cap .pl-sig { font-size: 0.86rem; }
+.ib-page .pl-card:is(:hover, :focus-visible) .pl-cap b { color: var(--ib-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ib-page .pl-card .pl-cover { transition: transform 0.24s var(--ib-snap); }
+    .ib-page .pl-card:hover .pl-cover { transform: scale(1.015); }
+}
+
+
+/* ---------- preview bar ---------- */
+
+.pl-preview { min-height: 100vh; }
+
+.pl-bar {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 52px;
+    padding: 0 10px 0 18px;
+    background: #14121a;
+    color: #edebf2;
+    font: 500 14px/1.2 "Onest Variable", "Onest", "Segoe UI", system-ui, sans-serif;
+}
+
+.pl-bar a,
+.pl-bar button { color: inherit; font: inherit; }
+
+.pl-bar-back { color: #a29dad; text-decoration: none; white-space: nowrap; }
+.pl-bar-back:hover { color: #edebf2; }
+
+.pl-bar-name {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+}
+
+.pl-bar-num { color: #d69a55; font: 500 11px/1 ui-monospace, "Cascadia Mono", monospace; }
+.pl-bar-name b { font-weight: 700; white-space: nowrap; }
+
+.pl-bar-ref {
+    min-width: 0;
+    overflow: hidden;
+    color: #a29dad;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pl-bar-acts { display: flex; align-items: center; gap: 6px; }
+
+.pl-bar-btn,
+.pl-bar-icon,
+.pl-bar-use {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid rgb(237 235 242 / 0.2);
+    background: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pl-bar-icon { width: 36px; padding: 0; }
+
+.pl-bar-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pl-bar-btn:hover,
+.pl-bar-icon:hover { background: rgb(237 235 242 / 0.08); }
+
+.pl-bar .pl-bar-use { border-color: #a08cff; background: #a08cff; color: #14121a; font-weight: 700; }
+.pl-bar .pl-bar-use:hover { border-color: #b9aaff; background: #b9aaff; }
+
+.pl-bar-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d69a55;
+}
+
+.pl-bar :focus-visible { outline: 2px solid #a08cff; outline-offset: 2px; }
+
+.pl-bar-toast {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 10px;
+    margin: 0;
+    padding: 9px 13px;
+    background: #14121a;
+    color: #edebf2;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.pl-bar-toast:empty { display: none; }
+
+@media (max-width: 860px) {
+    .pl-bar-ref { display: none; }
+}
+
+@media (max-width: 600px) {
+    .pl-bar { flex-wrap: wrap; gap: 8px 12px; padding: 9px 10px; }
+    .pl-bar-name { flex: 1 1 auto; justify-content: flex-end; }
+    .pl-bar-acts { width: 100%; }
+    .pl-bar-acts .pl-bar-use { margin-left: auto; }
+}
+
+/* the Customise panel arrives without framer-motion: a fade for the
+   scrim, the panel sliding in from the right */
+.pp-customise { animation: pp-fade 0.2s ease both; }
+.pp-customise-panel { animation: pp-slide 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes pp-fade { from { opacity: 0; } }
+@keyframes pp-slide { from { opacity: 0; transform: translateX(40px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-customise,
+    .pp-customise-panel { animation: none; }
+}

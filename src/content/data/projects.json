@@ -1,0 +1,757 @@
+[
+          {
+                    "id": "6aa1c4703d8c46b918d0b621",
+                    "slug": "toda-go-mobile",
+                    "name": "TODA-GO Mobile",
+                    "type": "Passenger & Driver Mobile Application",
+                    "description": "A mobile transportation application built for passengers and tricycle drivers, supporting ride booking, location-based services, and ride management.",
+                    "layout": "portrait",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/toda-go-frontend2",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "projects/TodaGo.jpg",
+                    "technologies": [
+                              "React Native",
+                              "Expo",
+                              "Node.js",
+                              "Express.js",
+                              "MongoDB",
+                              "Socket.IO",
+                              "OpenRouteService"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned how to develop mobile applications using React Native and gained practical experience across the full application stack, including MongoDB database design, backend development, REST APIs, authentication, data management, and connecting mobile applications to backend services."
+                              ],
+                              "challenges": [
+                                        "When we started our capstone project in third year, I had no prior experience with React Native. The framework was only introduced to us during fourth year, so I had to learn mobile development from scratch while actively building the project.",
+                                        "Rather than simply following tutorials, I began modifying and adapting the examples to fit our actual system. This meant experimenting with the framework, restructuring tutorial implementations, and learning through trial and error.",
+                                        "Looking back at the project today, I can see that my early code organization was far from ideal. Some parts became messy as I was learning and developing at the same time, but that experience taught me the importance of planning architecture, maintaining consistency, and writing code that remains understandable as a project grows."
+                              ],
+                              "technical": [
+                                        "React Native was used to develop the mobile application and provide a cross-platform development environment.",
+                                        "Node.js and Express were used to build the backend and REST API services responsible for handling application requests and business logic.",
+                                        "MongoDB was used as the database for storing and managing application data.",
+                                        "Authentication and authorization were implemented to control access to different parts of the system.",
+                                        "The mobile application communicates with the backend through REST APIs for retrieving and managing system data.",
+                                        "The project required integrating mobile interfaces, backend services, database operations, and API communication into a single working system."
+                              ],
+                              "reflection": [
+                                        "This project made me realize how much I enjoy taking on challenges that initially seem impossible and turning them into something that actually works.",
+                                        "I was repeatedly told that choosing React Native for our capstone was a mistake and that the project would be too difficult. My group was the only capstone group that chose to take on the challenges of mobile development with React Native, which made the project even more demanding.",
+                                        "I never doubted that I could eventually learn it, but I did have a different kind of fear: the fear of letting my groupmates down. I knew that choosing an unfamiliar technology meant that there was a real possibility that I could become the reason our project failed.",
+                                        "Instead of allowing that fear to stop me, I kept learning, experimenting, and building. Looking back now, the project represents more than just my first experience with mobile development. It is proof that unfamiliar technology becomes manageable when I am willing to learn what I do not know and keep pushing until I figure it out."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "images": [
+                                                  "https://res.cloudinary.com/durfrvlfi/image/upload/v1790656280/portfolio/project_image/wza4chsqae7f6gkjxg1k.jpg"
+                                        ],
+                                        "texts": [
+                                                  "TODA-Go was formally presented to Lucena City Mayor Mark Don Victor B. Alcala at the Lucena City Government Complex, where the research team introduced the platform's ride-hailing, driver verification, and TODA tagging features to city officials. The presentation was covered by The Dalubcenian Publication and the Lucena City Public Information Office, recognizing the project's relevance to local transportation management and passenger safety."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "https://res.cloudinary.com/durfrvlfi/image/upload/v1790656296/portfolio/project_image/bxkh2suivoe2n9nk7iln.jpg"
+                                        ],
+                                        "texts": [
+                                                  "During the presentation, the development team walked city administrators, school officials, and members of the Tricycle Operators and Drivers Association through the TODA-Go mobile and admin platforms, demonstrating core functionality such as driver verification and trip booking. The session gave stakeholders a firsthand look at how the system addresses ride distribution and passenger safety within Lucena's tricycle transport sector."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "https://res.cloudinary.com/durfrvlfi/image/upload/v1790655955/portfolio/project_image/ykdgvqscllds9cdlzxvg.jpg"
+                                        ],
+                                        "texts": [
+                                                  "TODA-Go received the FY 2025 Service Innovation Team Award under Lucena City's \"Sa Lucena, VIP Ka\" recognition program, honoring the TODAGO and TFRO Management System for its contribution to local transportation service innovation. The award was presented by Lucena City Mayor Mark Don Victor Alcala to the Dalubhasaan ng Lungsod ng Lucena IT Program team behind the project."
+                                        ]
+                              }
+                    ],
+                    "order": 1
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b622",
+                    "slug": "toda-go-admin",
+                    "name": "TODA-GO Admin",
+                    "type": "Web-Based Administration Platform",
+                    "description": "The web administration platform supporting the TODA-GO system, providing tools for managing users, drivers, records, and transportation operations.",
+                    "layout": "landscape",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/TODAGO-Admin",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "projects/TodaGoAdmin.jpg",
+                    "technologies": [
+                              "React",
+                              "Node.js",
+                              "Express.js",
+                              "MongoDB",
+                              "Socket.IO",
+                              "MapTiler"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Built upon my existing web development experience while learning how to analyze system requirements and design an administrative interface around the needs of an actual operational system.",
+                                        "Learned how to connect two separate applications through a shared backend, allowing the mobile application and web-based administrative system to communicate and work with the same data.",
+                                        "Gained a better understanding of administrative system design, including how information should be organized, managed, reviewed, and presented to administrators.",
+                                        "Learned to be more creative with frontend development by taking the initial design and requirements provided by my groupmates and turning them into a more complete and functional user interface."
+                              ],
+                              "challenges": [
+                                        "Unlike the mobile application, I already had prior experience with web development, so the main challenge was not learning the technology from scratch but understanding how to design an administrative system that could properly support another application.",
+                                        "The project required the web admin and mobile application to communicate through the backend. This introduced challenges beyond normal frontend development because changes made through one system needed to be properly reflected and managed across the other.",
+                                        "The project was also developed alongside the mobile application as part of the same capstone, which meant that the administrative system had to evolve together with the functionality and requirements of the mobile application."
+                              ],
+                              "technical": [
+                                        "React and Vite were used to develop the web-based administrative interface.",
+                                        "Node.js and Express were used to build the backend and REST APIs that connected the administrative system with the mobile application.",
+                                        "MongoDB was used as the database for storing and managing shared system data.",
+                                        "The admin system communicates with the mobile application through backend APIs, allowing both applications to work with the same underlying data.",
+                                        "The interface was designed around administrative workflows, including managing records, reviewing information, and organizing data for easier administration.",
+                                        "Frontend components and layouts were developed with a focus on making complex administrative information easier to understand and manage."
+                              ],
+                              "reflection": [
+                                        "This project gave me a better understanding of what it means to build an administrative system rather than simply building a website. The interface has to reflect how information is actually managed and how different parts of a system interact with each other.",
+                                        "One of the most valuable things I learned was how two different applications can become part of the same system through a shared backend. The mobile application handled one side of the experience while the web admin provided the tools needed to manage the information behind it.",
+                                        "Our capstone was also more demanding than most of the other groups. While many groups were developing a single project, our team was effectively building two connected applications: a mobile application and a web-based administrative system.",
+                                        "The administrative system was not completely finished, but the experience gave me a much clearer understanding of how I would approach a similar system today. I now have a better idea of how to structure an admin interface, how different applications should communicate, and how frontend design can support the actual workflow of the people using the system.",
+                                        "Looking back, I am proud that our team took on the additional complexity instead of reducing the project to a single application. Building both the mobile application and its administrative counterpart was difficult, but we managed to bring the two sides together into a working system."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Home.png"
+                                        ],
+                                        "texts": [
+                                                  "The Dashboard provides administrators with a centralized overview of the TODA-Go platform, presenting key information about registered drivers, passengers, trips, driver activity, and passenger reports. The page gives administrators a quick view of the current state of the platform without requiring them to open each management section individually.",
+                                                  "The dashboard displays summary metrics for registered drivers, registered users, and trips for the current month, with trend indicators and visual summaries based on available platform data. Administrators can switch between monthly and weekly visualizations to monitor changes in trip activity, user growth, and driver activity over time. The dashboard also provides a breakdown of driver availability, showing the number of online and offline drivers.",
+                                                  "Additional dashboard sections provide operational and service-quality information, including the highest-rated drivers, passenger report categories, and recent reports submitted through the platform. Report records display the reporter or booking information, report type, submission date, and current resolution status, while administrators can access the complete report management page when further action is required. This allows the dashboard to function as both a monitoring interface and an entry point for managing important platform activity."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Live.png"
+                                        ],
+                                        "texts": [
+                                                  "The Live Monitor page provides administrators with a real-time overview of active TODA-Go operations. It combines a live map with current driver locations, TODA locations, and ongoing booking transactions, allowing administrators to monitor activity across the platform from a single interface.",
+                                                  "The live map displays active or online drivers together with registered TODA locations and active booking information. Live driver and booking data are retrieved from the backend and periodically refreshed while the page is visible, allowing the monitoring interface to reflect changes in driver availability and booking status. Administrators can also manually refresh the displayed information when needed.",
+                                                  "The page includes a Driver Monitoring table showing active drivers, their franchise numbers, passenger ratings, TODA affiliations, and current online status. An Ongoing Booking Transactions table provides additional details about active bookings, including the passenger, assigned driver, pickup and drop-off locations, booking status, and creation time. Together with the live map, these monitoring tools give administrators a centralized view of current driver activity and ongoing passenger transactions."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Driver.png",
+                                                  "Manus/TodaGoAdmin/Passenger.png"
+                                        ],
+                                        "texts": [
+                                                  "The Drivers and Passengers pages provide administrators with centralized tools for managing the users of the TODA-Go platform. Both pages use searchable and paginated records to allow administrators to locate accounts efficiently while providing access to detailed user information and account management actions.",
+                                                  "The Drivers page focuses on driver registration and verification. Administrators can search and filter driver records by verification status, register new drivers, view driver information and submitted documents, verify or reject driver applications, send notifications, apply or remove account restrictions, and designate a driver as a TODA president when applicable. Driver records include information such as the driver's name, franchise number, plate number, TODA affiliation, contact information, rating, experience, verification state, and submitted identification or payment-related documents.",
+                                                  "The Passengers page manages registered passenger accounts and their verification-related information. Administrators can search passenger records and filter them by account verification and discount verification status. Passenger details can be reviewed through the account view, while eligible discount applications can be approved or rejected with the corresponding discount type or rejection reason. Administrators can also apply or remove account restrictions when necessary. Together, these pages provide separate but complementary management interfaces for maintaining driver compliance and passenger account records across the TODA-Go platform."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Trips.png"
+                                        ],
+                                        "texts": [
+                                                  "The Trips page provides administrators with a centralized view of TODA-Go booking and trip records. It brings together pending, accepted, enroute, canceled, and completed transactions in a single table, allowing administrators to review the history and current state of passenger bookings without switching between different management sections.",
+                                                  "Administrators can search trip records using information such as the passenger or rider name, assigned driver, pickup and drop-off locations, booking ID, date, booking type, and payment method. The page also provides filters for trip status and booking type, including Classic, Solo (VIP), and Group bookings. This allows specific types of transactions to be isolated when reviewing platform activity or investigating individual bookings.",
+                                                  "Each trip record contains important transaction details such as the passenger and rider information, assigned driver, pickup and destination locations, fare, booking type, group size, payment method and status, as well as relevant booking timestamps. Administrators can open an individual trip to view its complete information through the trip details modal, providing a more detailed reference for reviewing completed rides, canceled bookings, and ongoing transactions."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Configure.png"
+                                        ],
+                                        "texts": [
+                                                  "The Configuration Panel provides administrators with centralized controls for managing configurable aspects of the TODA-Go platform. The page brings together fare configuration, tricycle scheduling, TODA location management, and administrative development utilities, allowing system settings and operational data to be maintained from a single interface.",
+                                                  "The Fare Configuration tools allow administrators to manage the fare rules applied by the platform, including regular and special fare rates, included distances, additional charges per kilometer, charging modes, and passenger discount settings. Discount configuration includes the discount percentage and the passenger categories to which the discount applies. The Tricycle Scheduling tools provide additional operational controls by allowing administrators to define weekly time segments and specify which tricycle color groups are permitted to operate during each period. The schedule editor validates time ranges and prevents overlapping segments before configuration changes are saved.",
+                                                  "The panel also provides management of TODA location records used throughout the platform. Administrators can add, edit, and delete TODA locations while maintaining the location information used by other administrative and mapping features. A separate development tools section provides controlled utilities for tasks such as seeding ride history and test driver or passenger records, as well as removing generated records by month. These utilities are separated from the main configuration controls and are intended for administrative development and data-management purposes."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TodaGoAdmin/Report.png",
+                                                  "Manus/TodaGoAdmin/Appeal.png"
+                                        ],
+                                        "texts": [
+                                                  "The Reports & Feedback and Appeals pages provide administrators with tools for reviewing passenger-submitted concerns, service feedback, and user appeals related to account restrictions. These pages centralize records that require administrative review and provide the appropriate actions for resolving reports, communicating with users, applying restrictions, and processing appeals.",
+                                                  "The Reports & Feedback page separates submitted reports from passenger feedback through dedicated tabs. Reports include information about the reporter, reported driver, report subject, details, status, and resolution date, while administrators can open individual reports to review the associated user profiles and take administrative actions. Depending on the case, administrators can resolve a report, send a warning notification to the reported user, or apply an account restriction. The page also refreshes records automatically while visible and provides PDF export options for reports, feedback, or both records together.",
+                                                  "The Appeals page focuses on requests submitted by users to contest account restrictions. Administrators can search appeals using user information, restriction details, appeal messages, and administrative notes, while filtering records by pending, approved, rejected, or resolved status. Each appeal is linked with the corresponding passenger or driver record and its restriction information. Pending appeals can be opened for review, after which administrators can approve the appeal and lift the restriction or reject it with a required administrative reason. The page also recognizes restrictions that have already expired or been lifted, allowing resolved appeals to remain identifiable in the administrative records."
+                                        ]
+                              }
+                    ],
+                    "order": 2
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b623",
+                    "slug": "tirs",
+                    "name": "TIRS",
+                    "type": "Tricycle Integrated Records System",
+                    "description": "A records and transaction management system designed to organize driver, vehicle, franchise, violation, impoundment, and transaction records.",
+                    "layout": "landscape",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/TIRS-Frontend",
+                    "liveLink": "",
+                    "demoLink": "https://youtu.be/hs3MF7IALmQ",
+                    "image": "projects/TIRS.jpg",
+                    "technologies": [
+                              "React",
+                              "Node.js",
+                              "Express.js",
+                              "MongoDB",
+                              "Cloudinary"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned how to design and develop a management-oriented web application focused on maintaining operational records, particularly driver information, violations, and related transactions.",
+                                        "Learned how administrative systems differ from typical websites, where the primary goal is not simply presenting information but allowing users to create, update, review, organize, and manage records efficiently.",
+                                        "Learned how to design workflows around driver management and violation records, including how information needs to be structured so administrators can easily monitor and maintain it.",
+                                        "Learned how application architecture can evolve as project requirements change. TIRS was initially designed as a locally hosted system using local storage, but the project later transitioned toward a backend and MongoDB-based architecture."
+                              ],
+                              "challenges": [
+                                        "The initial plan for TIRS was for it to operate as a locally hosted system rather than relying on a cloud-based service. This meant approaching the project as a system that could run within a local environment and initially managing application data through local storage.",
+                                        "As the project evolved, the limitations of keeping the system primarily local became more apparent. The architecture eventually moved toward a backend and MongoDB-based approach, requiring the application to handle persistent data through a proper database rather than relying only on browser-side storage.",
+                                        "Another challenge was understanding how to translate real administrative requirements into an interface and workflow that could actually be used to manage drivers, violations, and other operational records."
+                              ],
+                              "technical": [
+                                        "The project was initially developed as a locally hosted management system, with local storage used during the early stages of development.",
+                                        "The system later transitioned to a backend-based architecture with Node.js and Express handling server-side operations and API communication.",
+                                        "MongoDB was introduced as the primary database as the project evolved from its original local-storage approach.",
+                                        "The system focuses on structured management of driver records, vehicle information, violations, and related administrative data.",
+                                        "The administrative interface was designed around CRUD-based workflows, allowing authorized users to create, view, update, and manage operational records.",
+                                        "The architecture evolved during development as the requirements of the system became clearer, moving from a primarily local implementation toward a more scalable database-backed system."
+                              ],
+                              "reflection": [
+                                        "TIRS gave me a better understanding of what it means to build software for actual management and administrative workflows. Instead of focusing primarily on what the user sees, I had to think about how information is created, maintained, reviewed, and used by administrators.",
+                                        "One of the most valuable lessons from the project was seeing how the architecture of a system can change as its requirements become clearer. TIRS started with the idea of being a locally hosted system with local data storage, but eventually evolved toward a backend and MongoDB architecture.",
+                                        "The project also helped me understand that management systems require a different approach to frontend design. A good administrative interface needs to make large amounts of information understandable while keeping common tasks such as managing records and reviewing violations efficient.",
+                                        "Looking back, TIRS gave me a stronger foundation for developing business-oriented applications. It taught me to think beyond individual pages and components and instead consider the complete workflow of the organization that will actually use the system."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "images": [
+                                                  "Manus/TIRS/Home.png"
+                                        ],
+                                        "texts": [
+                                                  "The Dashboard provides an overview of the Tricycle Integrated Records System, giving administrators a centralized view of driver records, violation activity, and compliance-related information.",
+                                                  "Administrators can monitor registered and temporary drivers, colorum cases, recorded violations, and violation processing status through summary cards, trend visualizations, and case breakdowns. The dashboard also highlights recent violations and the most common offenses to make frequently occurring issues easier to identify.",
+                                                  "The dashboard includes date-based filtering for today, the current week, the current month, or a custom date range. Data is retrieved from the system's backend and presented through interactive charts and tables, allowing administrators to analyze violation activity and monitor records more efficiently."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TIRS/Profile.png"
+                                        ],
+                                        "texts": [
+                                                  "The Profile Pages provide a centralized interface for managing driver, colorum, and enforcer records within the Tricycle Integrated Records System. Administrators can switch between the different profile categories to view the records relevant to each group.",
+                                                  "Driver records display key information such as the driver's name, operator, classification, contact details, address, violation status, and associated TODA or franchise information. Colorum profiles are presented separately, while enforcer records include their identification number, contact information, and address. Administrators can also open individual profiles to view more detailed information or access a driver's transaction records.",
+                                                  "The page includes profile searching, alphabetical sorting, record counts, Excel export, and forms for adding new drivers or enforcers. New profile records are submitted through the backend API, with profile photos uploaded separately and associated with the corresponding record. This allows the interface to serve as both a record management tool and an entry point to the more detailed profile and transaction pages."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TIRS/Driver.png",
+                                                  "Manus/TIRS/Colorum.png"
+                                        ],
+                                        "texts": [
+                                                  "The Driver and Colorum Information pages provide a detailed view of an individual driver record, including personal information, contact details, classification, profile photo, and associated vehicle records. The same interface adapts to the driver's classification, with franchised drivers displaying their TODA and franchise information while Colorum profiles focus on their vehicle records.",
+                                                  "The page provides comprehensive vehicle management, allowing administrators to add vehicles, view and edit vehicle information, update vehicle status, and attach franchise records to vehicles. Each vehicle also displays its apprehension count and pending cases. The driver profile includes an apprehension history table containing ticket numbers, violations, locations, fines, payment information, status, and the enforcer involved, with a direct link to the driver's transaction details.",
+                                                  "Administrators can edit driver information, upload or update the driver's profile photo, print the driver's information, and manage general driver documents. Authorized administrators can upload, preview, download, and delete documents associated with the driver, while supported file types can be viewed directly through the document viewer. All profile, vehicle, franchise, apprehension, and document information is retrieved and updated through the system's backend API."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TIRS/Violation.png"
+                                        ],
+                                        "texts": [
+                                                  "The Violations page serves as the main interface for recording, reviewing, and managing apprehension records within the Tricycle Integrated Records System. Administrators can view violation records with their ticket number, violation code, violation details, apprehension date, violator, classification, official penalty, payment information, assigned enforcers, and current processing status.",
+                                                  "The page includes status summaries, search, classification filtering, and sorting tools to make large sets of apprehension records easier to manage. It also provides a separate view of records currently being processed by the administrator, while the full apprehension list allows administrators to review and edit eligible records. New apprehensions can be created for registered drivers, Colorum drivers, or unregistered persons, with vehicles, violations, enforcers, apprehension details, commission rates, and remarks recorded as part of the process.",
+                                                  "Each apprehension has its own workflow for processing and resolution. Administrators can start processing a case, record payments and upload payment receipts, settle and release connected vehicles, mark vehicles as impounded, or cancel and dispute records with a required reason. The system also displays processors and transaction history for each case, while ticket numbers, penalties, and status are handled through the backend workflow to keep the records consistent across the system."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/TIRS/Settings2.png"
+                                        ],
+                                        "texts": [
+                                                  "The System Configuration page serves as the central configuration area of the Tricycle Integrated Records System. It provides administrators with tools for managing system-wide configuration, violation types and penalties, incentive rates, and the barangay and TODA directory.",
+                                                  "The General section provides account creation tools for super administrators, allowing authorized system users to be given a username, temporary password, and assigned role. The page also includes planned preferences for features such as dark mode, default table size, print layout, and system labels, which are currently marked as coming soon.",
+                                                  "The Violations & Penalties section allows administrators to create, edit, and deactivate violation types while defining their violation code, group, offense level, and penalty amount. The Barangay & TODA section manages TODA organizations assigned to Lucena barangays, including their officers and members, with tools for adding, editing, and removing records. System data is loaded and updated through the backend API, keeping these configuration records synchronized with the rest of TIRS."
+                                        ]
+                              }
+                    ],
+                    "order": 3
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b624",
+                    "slug": "farecheck-lucena",
+                    "name": "FareCheck Lucena",
+                    "type": "Offline Mobile Fare Calculator",
+                    "description": "An offline mobile application for calculating and verifying tricycle fares within Lucena City using local route data, offline maps, and an official fare matrix.",
+                    "layout": "portrait",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/FareCheckLucena",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "projects/FareCheck.jpg",
+                    "technologies": [
+                              "React Native",
+                              "Expo",
+                              "TypeScript",
+                              "Native Android Integration",
+                              "MapLibre",
+                              "GraphHopper",
+                              "AsyncStorage",
+                              "Node.js",
+                              "MongoDB",
+                              "NativeWind"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned how to design an offline-first mobile application and how to make core functionality work without continuously relying on a backend or database connection.",
+                                        "Learned how to determine which data needs to be available locally and how to store that data on the device so the application can continue functioning without an internet connection.",
+                                        "Learned how to use locally stored data alongside remotely managed data, including the process of saving necessary information locally while still allowing the application to receive updated data from the backend when a connection is available.",
+                                        "Learned how to embed essential static data directly into the application so that critical functionality remains available even when no external service can be reached."
+                              ],
+                              "challenges": [
+                                        "The main challenge was that I had no prior experience developing an offline mobile application. I was familiar with building applications that communicate with a backend, but designing one that could continue functioning when that connection was unavailable required a completely different way of thinking about data and application architecture.",
+                                        "I had to learn how to decide what information should come from the backend, what should be stored locally, and what could be embedded directly into the application. This required treating local data as an important part of the system rather than simply using it as a fallback when the internet was unavailable."
+                              ],
+                              "technical": [
+                                        "React Native and Expo were used to develop the mobile application.",
+                                        "MapLibre React Native was used for map rendering, including offline map data.",
+                                        "GraphHopper was integrated for offline route calculation, allowing routes to be calculated locally without depending on an online routing service.",
+                                        "AsyncStorage was used to store application data locally on the device, including the latest available fare matrix and other necessary information.",
+                                        "Essential offline map and routing data were embedded with the application so core functionality remained available without an internet connection.",
+                                        "The application uses a local-first data approach where necessary information is available on the device while the backend is used for updating and synchronizing data when connectivity is available.",
+                                        "Node.js and Express provide the backend API used for retrieving updated fare and application data when an internet connection is available.",
+                                        "MongoDB Atlas is used as the remote database for managing the application's server-side data."
+                              ],
+                              "reflection": [
+                                        "FareCheck Lucena changed how I think about application architecture. Before this project, I was more accustomed to applications depending heavily on the backend and database. Building an offline application taught me that a mobile system can be designed to remain useful even when those services are unavailable.",
+                                        "The biggest lesson was understanding that offline functionality is not simply a feature that can be added at the end of development. It affects how data is stored, how the application retrieves information, and how the backend and mobile application work together.",
+                                        "This project also taught me to be more deliberate about deciding which data is actually necessary for the application to function. Instead of sending every request to the backend, the application can keep essential information locally and only communicate with the server when it actually needs updated data.",
+                                        "Coming into the project without prior knowledge of offline mobile development made the process challenging, but it gave me experience with a type of application architecture I had never worked with before. It also helped me understand that building for unreliable connectivity requires designing around the possibility that the network simply will not be there."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "images": [
+                                                  "Manus/FareCheck/Map.jpg"
+                                        ],
+                                        "texts": [
+                                                  "The Map page provides the main interface for selecting the origin and destination of a tricycle trip within Lucena City. Users can manually set their starting point and destination through the offline map or available location search, allowing the application to determine the trip without requiring an active internet connection or GPS for the selected starting point.",
+                                                  "After both locations are selected, the application validates that the points are within Lucena City and calculates the appropriate road route between them using locally available routing data. The calculated route is displayed directly on the map as a route line, giving users a visual representation of the path used to determine the trip distance.",
+                                                  "The map and routing functionality are designed to operate offline, with the necessary map tiles, location data, and routing resources stored locally on the device. This allows users to select locations and generate a route even when an internet connection is unavailable, providing the distance information required for the fare calculation process."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/FareCheck/FareCheck.jpg"
+                                        ],
+                                        "texts": [
+                                                  "The FareCheck page calculates the estimated tricycle fare based on the route selected from the map. Users can choose between the applicable Regular and Special fare types and indicate whether the passenger is eligible for the available discount. These selections determine which fare rules are applied to the calculated trip.",
+                                                  "The application uses the route distance together with the locally stored fare matrix to calculate the corresponding fare. For regular fares, the calculation applies the official base fare, included distance, and additional fare per kilometer, while the Special fare uses its corresponding rates. Eligible passengers can also have the applicable discount automatically reflected in the calculation.",
+                                                  "The resulting fare is presented through a detailed fare breakdown showing the trip distance, base or included fare, additional distance charges, discount, and final amount. Once a fare has been generated, the result is locked to prevent the active route information from changing the displayed calculation until the user chooses to generate another fare."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "Manus/FareCheck/FareMatrix.jpg"
+                                        ],
+                                        "texts": [
+                                                  "The Fare Matrix page provides users with the official reference information used by FareCheck Lucena when calculating tricycle fares. It presents the applicable fare rates and explains the basic computation used to determine the passenger's fare based on the distance of the trip.",
+                                                  "The page also provides the official source of the fare information, including the relevant Lucena City fare ordinance and TFRO reference materials. Users can view the official fare matrix and supporting information directly within the application, allowing them to understand the basis of the calculation rather than relying only on the final amount displayed by the fare calculator.",
+                                                  "For additional verification or concerns regarding tricycle fares, the page provides the official TFRO contact information and relevant reference links. This gives users a direct way to consult the responsible office and verify the fare information used by the application."
+                                        ]
+                              }
+                    ],
+                    "order": 4
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b625",
+                    "slug": "personal-portfolio",
+                    "name": "Personal Portfolio",
+                    "type": "Interactive Developer Portfolio",
+                    "description": "My personal portfolio, rebuilt around its own brand, I-Bell: a home for my projects, skills and journey, plus fifteen complete styles that can restyle the whole site.",
+                    "layout": "landscape",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/portfolio-Nales",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "projects/PersonalPortfolio/portfolio-home.png",
+                    "technologies": [
+                              "React",
+                              "Vite",
+                              "GSAP",
+                              "Three.js",
+                              "Tailwind CSS",
+                              "Framer Motion",
+                              "Claude Code"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned how to build a brand rather than pick colours: I-Bell, an eye-bell mark, a single palette and three typefaces with fixed roles, applied the same way on every page.",
+                                        "Learned to design motion for every device and every person: the site picks full, light or no animation from what the device can handle and from the visitor's reduced-motion setting, and anything that moves on its own stops within five seconds or can be paused.",
+                                        "Learned that real content decides a layout. Tall phone screenshots and wide dashboard screenshots can't share one fixed frame, so images are shown whole and sized by their shape instead of cropped to fit.",
+                                        "Learned the View Transitions API, which lets each of the fifteen styles switch between light and dark with its own animation instead of a plain flick.",
+                                        "Put GSAP into practice at a larger scale: the light/dark switch is one long GSAP timeline, with labelled cursors that select and cut the page and a wave of tiles that rebuilds it, and the same animations step down to lighter versions on slower devices."
+                              ],
+                              "challenges": [
+                                        "The first version used named design trends for its styles, and the result looked generic. Each of the fifteen styles was rebuilt around a real object or place (a gallery, a magazine, a manual page, a rental shelf), with its own layout on every page and one interaction drawn from that object.",
+                                        "Keeping fifteen styles complete was a challenge in itself: every one needed all five pages, light and dark modes, three levels of motion, a phone layout, and the same content as the main site, so no style felt like a teaser.",
+                                        "Small interactive details turned out to have real edge cases. The hover tag that labels clickable things could get stuck on screen after a quick mouse sweep or when the pointer left the window, and was rebuilt to check what is under the pointer on every move."
+                              ],
+                              "technical": [
+                                        "React and Vite, with all public content kept in project files, so the public site needs no backend to load.",
+                                        "GSAP drives the main motion, including the light/dark switch, where a crew of labelled cursors cuts the page away and a wave of tiles rebuilds it in the new theme.",
+                                        "Each of the fifteen styles is a separately loaded module with its own scoped styles and self-hosted fonts, so the main site never downloads a style the visitor doesn't open.",
+                                        "Three.js renders the galaxy in the Star Chart style, loaded only for that style and only on devices that get full motion.",
+                                        "A visitor can customise a style's colours and fonts, share it as a link, and apply it to the whole site, with the choice remembered on their device.",
+                                        "Layouts and images are checked with automated tests and scripted headless-browser runs on desktop and phone widths."
+                              ],
+                              "reflection": [
+                                        "This project became much more than a portfolio for me. It started as a single landing page and grew into a site that shows the kind of work I can build.",
+                                        "An earlier version of this page said I wanted visitors to experience different layouts and presentation styles. The Styles section is that idea finished: fifteen complete ways to see the same portfolio, each one something you can actually use.",
+                                        "It also pushed me further into frontend work. I have usually been more comfortable on the backend, but designing a brand, a motion system and fifteen distinct styles made me think about how a page feels as much as whether it works."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "texts": [
+                                                  "The Home page introduces me and the work at a glance: my name and role, a collage of featured projects, and a strip of every project name running across the page.",
+                                                  "Below that come the selected work, my skills, the journey so far, a way into the Styles, and a closing \"Say hi\" band where visitors can ring the bell and send a message.",
+                                                  "A side navigation stays on every page. The site switches between light and dark with an animated transition, and its motion adapts to the device: full animation where the device can handle it, lighter effects where it can't, and none for visitors who prefer reduced motion."
+                                        ],
+                                        "images": [
+                                                  "projects/PersonalPortfolio/portfolio-home.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The Projects page groups every project by its status (finished, in progress and planned) with a count for each, so the state of the work is clear before opening anything.",
+                                                  "Each project opens into its own deep-dive, with screenshots, what it does, what I learned, the challenges, and links to the live site or a demo where there is one."
+                                        ],
+                                        "images": [
+                                                  "projects/PersonalPortfolio/portfolio-projects.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The Certificates page lists the courses and credentials I have earned, each with the organisation that issued it and a way to check it at the source."
+                                        ],
+                                        "images": [
+                                                  "projects/PersonalPortfolio/portfolio-certificates.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The About page gives a closer look at who I am beyond the projects: my portrait, what I focus on as a developer, my strengths, awards and hobbies, and my résumé to download."
+                                        ],
+                                        "images": [
+                                                  "projects/PersonalPortfolio/portfolio-about.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The Contact page is the \"Say hi\" band: ring the bell, write a message, and it arrives in my inbox. My other channels and my résumé are there too."
+                                        ],
+                                        "images": []
+                              },
+                              {
+                                        "texts": [
+                                                  "Styles is the part of the portfolio I enjoyed building most: fifteen complete styles for the same content, each based on a real object or place, such as a museum gallery, a magazine, a Unix manual page, a video rental shelf, trading cards and a star chart.",
+                                                  "Each style has its own layout on every page, its own interaction, and its own way of switching between light and dark. A visitor can try one, adjust its colours and fonts, share a link to it, or apply it to the whole site with an animated transition."
+                                        ],
+                                        "images": [
+                                                  "projects/PersonalPortfolio/portfolio-styles.png"
+                                        ]
+                              }
+                    ],
+                    "order": 5
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b626",
+                    "slug": "fico",
+                    "name": "FiCo",
+                    "type": "Personal & Shared Finance Management Application",
+                    "description": "A local-first Progressive Web App for everyday money, for one person or a whole family: record income, expenses and transfers, plan shopping trips, track bills and electricity use, scan receipts, and share chosen records with family. It works fully offline and syncs when a connection returns.",
+                    "layout": "landscape",
+                    "status": "complete",
+                    "github": "https://github.com/KNales179/FiCo",
+                    "liveLink": "https://fi-co-tau.vercel.app/welcome",
+                    "demoLink": "https://fi-co-tau.vercel.app/login",
+                    "image": "projects/Fico/fico-welcome.png",
+                    "technologies": [
+                              "React",
+                              "TypeScript",
+                              "Vite",
+                              "Tailwind CSS",
+                              "GSAP",
+                              "PWA (Workbox)",
+                              "IndexedDB",
+                              "Node.js",
+                              "Express",
+                              "MongoDB",
+                              "Mongoose",
+                              "Zod",
+                              "Argon2",
+                              "Tesseract.js (on-device OCR)",
+                              "Web Push",
+                              "Cloudinary",
+                              "Brevo",
+                              "Vitest",
+                              "Claude Code"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned how to build a real local-first sync engine, not just an app with an offline fallback — every write lands in IndexedDB first and appears instantly, with a generic push/pull layer reconciling against the server independently of when a connection exists.",
+                                        "Learned to treat the backend strictly as a sync target, never a gate — including for authentication itself, which had to be redesigned so a returning user opens with their locally cached session immediately instead of the whole app waiting on a live server response.",
+                                        "Learned how to apply practical security measures to a web application: Argon2id password hashing, HMAC-protected httpOnly session cookies, rate limits on login, registration and sync, a login that takes the same time whether or not the account exists so it can't be used to discover emails, and access control enforced on the server for shared family spaces.",
+                                        "Learned to treat security as part of the architecture from the start, written up with its accepted limitations, rather than something added after the features were done.",
+                                        "Learned GSAP for interface motion: timelines and eased transitions for the sign-in showcase, the charts, collapsible cards and the install prompt, kept short so the money stays the focus.",
+                                        "Learned how to build a Progressive Web App properly: an installable app with its own install prompt, a service worker that caches the app shell so it opens with no connection, and data that lives on the device rather than behind the server."
+                              ],
+                              "challenges": [
+                                        "The hardest problem was reasoning correctly about a shared local-first data model: with multiple people able to edit the same Finance from different devices, \"local-first\" isn't just about surviving no connection — it's about what happens when two people's offline changes both come back online at once.",
+                                        "Free-tier hosting introduced its own offline-first problem I hadn't planned for: a sleeping backend can take up to a minute to wake, and the app's auth flow was originally built to wait on that response before rendering anything at all — which quietly defeated the entire point of being local-first until it was found and fixed.",
+                                        "Deciding how to represent \"a bill I have no way of knowing the date of\" inside a due-date-driven bills system took a couple of wrong attempts before landing on giving it its own explicit type, instead of stretching a monthly recurrence to mean something it didn't."
+                              ],
+                              "technical": [
+                                        "React, TypeScript, and Vite, built as an installable Progressive Web App with a custom service worker and offline caching.",
+                                        "IndexedDB is the primary data store — every feature reads and writes to it directly, with a generic sync engine layered on top handling push/pull independently of any one entity type.",
+                                        "Node.js, Express, and MongoDB on the backend, with Zod-validated sync payloads that accept whatever shape a client's local record actually has, rather than a rigid per-entity REST contract.",
+                                        "Session auth uses an httpOnly cookie; getting this right across a cross-origin frontend/backend split required explicit SameSite/secure handling that a same-origin local setup never exercises.",
+                                        "A same-origin reverse-proxy rewrite, rather than a client-side workaround, keeps API calls looking same-origin to the browser — sidestepping browser-level cross-site tracking protections that were silently blocking the session cookie for some users.",
+                                        "Currency conversion is the one deliberate exception in an otherwise fully manual-entry, no-third-party-service app — a single external exchange-rate lookup used only for cross-currency transfers, with the last known rate cached locally so a lost connection doesn't block the transfer outright.",
+                                        "GSAP animates the sign-in showcase, charts, collapsible cards and the install prompt.",
+                                        "Receipt scanning uses Tesseract.js on the device, so a receipt photo never leaves it.",
+                                        "Vitest suites, using fake-indexeddb for the local store, cover the money rules, offline use and reconnection: changes made offline reach the server exactly once, with no duplicates or gaps."
+                              ],
+                              "reflection": [
+                                        "Building FiCo pushed local-first architecture further than a single-user offline tool needs to. A shared Finance means the backend isn't just a slow or sometimes-unavailable service to fall back away from — it's another person's device that might submit a conflicting change at any moment, online or not. Getting that right meant thinking about every feature twice: what it looks like the instant before the server ever hears about it, and what happens if it never does.",
+                                        "The biggest lesson was that local-first isn't a UI nicety bolted onto a normal client-server app — it changes what \"finished\" means for nearly every feature, authentication included. And deploying it for real, across two separate hosts, surfaced failure modes (a silently dropped session cookie, a backend that takes a minute to wake up) that never once showed up while everything ran on localhost — the kind of problem you only really learn by shipping."
+                              ]
+                    },
+                    "descriptions": [
+                              {
+                                        "images": [
+                                                  "projects/Fico/fico-dashboard.png"
+                                        ],
+                                        "texts": [
+                                                  "The Dashboard is the everyday landing screen — account balances (grouped by currency for anyone running mixed-currency accounts), the current bill reminders, and Quick Add for fast entry: an amount, a short title, and a pay source, with category and details staying optional.",
+                                                  "Picking a category marked to track individual items switches Quick Add into an itemized row editor for a multi-item purchase, and the same screen offers scanning a physical receipt with on-device OCR — pulling out line items automatically while leaving anything it can't confidently read blank rather than guessing.",
+                                                  "Every one of these writes to IndexedDB immediately, so the dashboard reflects a new entry instantly regardless of connectivity; a background sync engine reconciles with the server, and with the rest of a shared Finance, whenever a connection is actually available."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "projects/Fico/fico-to-buy.png"
+                                        ],
+                                        "texts": [
+                                                  "The Shopping page turns a shopping trip into a real plan instead of a mental list — create a list, optionally give it a budget, and add items with a planned price that's auto-suggested from that same item's last known price.",
+                                                  "While actually shopping, each item gets checked off and its real price recorded if it differs from what was planned, so the list stays an honest running total rather than a guess made once at the start.",
+                                                  "Completing a list converts every checked item straight into a real expense transaction, so a grocery run naturally becomes financial history — no separate step to \"remember to log what I bought.\""
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "projects/Fico/fico-bills.png"
+                                        ],
+                                        "texts": [
+                                                  "Bills doesn't force every obligation into the same shape: a bill can be due on a fixed day every month or year, due on an explicit list of irregular dates (a tuition bill due on whatever dates the school sets each term), or have no fixed date at all — a gas refill bought only when it runs out, tracked with full payment history but no due date to satisfy.",
+                                                  "Paying a bill records a real expense, advances it to its next occurrence, and — for a fixed-price bill — learns its real amount from what was actually paid, so the expected amount self-corrects instead of staying a stale guess. A payability window also stops a bill from being paid so far ahead of schedule that it silently looks \"already handled\" later.",
+                                                  "Mistakes are recoverable: deleting a bill payment undoes its linked expense and rolls the due date back to exactly what it was before that payment, instead of leaving a permanent, unfixable record."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "projects/Fico/fico-budget.png"
+                                        ],
+                                        "texts": [
+                                                  "Budget projects a chosen period's income against everything already spoken for: the bills due in that period (including an overdue one, if it should count), and any other one-off planned expenses entered by hand.",
+                                                  "It also recommends \"weekly staples\" on its own — small recurring purchases recognized from how often something's actually been bought, using the median of real past prices rather than a single outlier purchase — which stay fully editable or removable.",
+                                                  "The final breakdown is a real number, not a category guess: income minus bills minus planned expenses minus staples-per-week times weeks left gives an actual weekly discretionary budget, and flags it clearly if the fixed costs alone already exceed the income."
+                                        ]
+                              },
+                              {
+                                        "images": [
+                                                  "projects/Fico/fico-analytics.png"
+                                        ],
+                                        "texts": [
+                                                  "Analytics summarizes a chosen period — this month, last month, a custom range — into income, expenses, net, and spending broken down by category, so where the money actually went is visible at a glance instead of buried in a transaction list.",
+                                                  "In a shared Finance, it also breaks spending down by member — who actually recorded what — while still respecting anything marked private, which never enters shared analytics at all.",
+                                                  "It ties shopping back into the same picture too: planned versus actual spend across every list completed in the period, so a shopping habit shows up in the numbers instead of living in its own separate corner of the app."
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "FiCo can change its appearance to suit whoever is using it: pick a colour, a font, light or dark mode, and the text size that is comfortable to read. The same look carries across every screen, from a desktop to a phone.",
+                                                  "Motion is built with GSAP: the sign-in showcase, the charts, collapsible cards and the install prompt all animate, kept light so the numbers stay the focus."
+                                        ],
+                                        "images": [
+                                                  "projects/Fico/fico-appearance.png",
+                                                  "projects/Fico/fico-every-screen.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "FiCo is local-first: every change is saved on the device first, so it keeps working with no connection, and a sync engine sends the changes to the server when the connection returns, without duplicates, merging edits made on different devices.",
+                                                  "A family can share one space: invite members by email, keep any transaction, list or bill private to its creator, and see who changed what in an activity log.",
+                                                  "Receipt scanning runs entirely on the device, so the photo never leaves it. Anything the scanner can't read with confidence, especially the purchase date, is left blank and flagged for the person to fill in, rather than guessed."
+                                        ],
+                                        "images": []
+                              }
+                    ],
+                    "order": 7
+          },
+          {
+                    "id": "6aa1c4703d8c46b918d0b627",
+                    "slug": "beya",
+                    "name": "BEYA",
+                    "type": "AI-Powered Teacher Academic Assistance Application",
+                    "description": "A teacher-focused application designed to help educators better observe and understand student progress through academic data while reducing repetitive work through examinations, grading, student records, sections, and customizable academic management. An AI assistant helps teachers interpret academic information, identify student performance patterns, and provide useful insights to support more informed teaching and student monitoring.",
+                    "layout": "portrait",
+                    "status": "planned",
+                    "github": "",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "",
+                    "technologies": [],
+                    "notes": {
+                              "learned": [],
+                              "challenges": [],
+                              "technical": [],
+                              "reflection": []
+                    },
+                    "descriptions": [],
+                    "order": 8
+          },
+          {
+                    "id": "6aa2a0b9109478ab42fd5da9",
+                    "slug": "new-project",
+                    "name": "Resolve UK",
+                    "type": "Citizen Environmental Reporting Platform",
+                    "description": "A platform for reporting local environmental problems in the UK, such as fly-tipping, potholes and graffiti: a photo, a short description and a pin on the map, then a clear record of the report from reported to fixed. Community groups, councils, contractors and private landowners each have their own part in getting it cleared.",
+                    "layout": "landscape",
+                    "status": "incomplete",
+                    "github": "",
+                    "liveLink": "https://resolve-uk-ten.vercel.app/",
+                    "demoLink": "https://resolve-uk-ten.vercel.app/app/sign-in",
+                    "image": "projects/Resolve/resolve-landing.png",
+                    "technologies": [
+                              "React",
+                              "TypeScript",
+                              "Vite",
+                              "Tailwind CSS",
+                              "Supabase",
+                              "PostgreSQL",
+                              "MapLibre GL",
+                              "OpenFreeMap",
+                              "GSAP",
+                              "Lenis",
+                              "PWA (vite-plugin-pwa)",
+                              "PGlite",
+                              "Claude Code"
+                    ],
+                    "notes": {
+                              "learned": [
+                                        "Learned GSAP for interface motion: the animated logo, the sign-in layout, the guided tour and the devices showcase all use it.",
+                                        "Learned how to ship a Progressive Web App: an installable app with a manifest, and a service worker set to ask before updating, so a new version never replaces the app in the middle of someone's session."
+                              ],
+                              "challenges": [],
+                              "technical": [
+                                        "Supabase provides the Postgres database, file storage and API, so there is no custom server. Access rules live in the database itself: the public can add a report and read reports and their history, and stages, history and staff accounts are set by the database, never by whoever is asking.",
+                                        "The database access rules are tested on a local Postgres (PGlite), with no Supabase account needed.",
+                                        "The map uses MapLibre with OpenFreeMap's free vector maps, a detailed style by day and a dark one at night, with no API key.",
+                                        "Phone, tablet and desktop each get their own layout, every page loads only its own code, and photos are shrunk before upload."
+                              ],
+                              "reflection": []
+                    },
+                    "descriptions": [
+                              {
+                                        "texts": [
+                                                  "The public website explains the problem and the idea. Fly-tipping, potholes, graffiti, abandoned vehicles and damaged infrastructure wear a place down, and reporting them often feels like reporting into a void. Resolve keeps a plain record of each problem from reported to fixed.",
+                                                  "It also shows the other people who can help: community groups that clean up together, and, on private land, the landowner whose job it is to clear it."
+                                        ],
+                                        "images": [
+                                                  "projects/Resolve/resolve-problems.png",
+                                                  "projects/Resolve/resolve-community-groups.png",
+                                                  "projects/Resolve/resolve-private-land.png",
+                                                  "projects/Resolve/resolve-fixed.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "In the app, reporting takes a minute: choose what kind of problem it is, add a photo and a short description, and the map finds where you are, with a pin you can drag to the exact spot. Before a report is sent, Resolve checks whether someone has already reported the same problem, so people can back an existing report instead of adding a duplicate.",
+                                                  "Each report has its own timeline, and the home feed shows what is happening nearby."
+                                        ],
+                                        "images": [
+                                                  "projects/Resolve/resolve-app-report.png",
+                                                  "projects/Resolve/resolve-app-home.png",
+                                                  "projects/Resolve/resolve-app-reports.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The map shows reports across the country, the Community section lets people find or join a local group and offer a report to them as a job, and Private land handles clearance requests and quotes from licensed clearance companies.",
+                                                  "Council and contractor staff claim, acknowledge, schedule and clear reports, reviewers verify or reopen a cleared report, and admins manage councils, contractors and staff accounts."
+                                        ],
+                                        "images": [
+                                                  "projects/Resolve/resolve-app-map.png",
+                                                  "projects/Resolve/resolve-app-community.png",
+                                                  "projects/Resolve/resolve-app-private-land.png"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "How to try the demo: open the demo link, then press \"Try the demo\" under the sign-in form. No account is needed.",
+                                                  "The demo runs on sample data stored only in your browser, and nothing is sent. Use \"View as\" in the banner at the top to see the app as a Resident, a Community group, Staff or an Admin. \"Leave demo\" takes you back to the sign-in page, and \"Create an account\" starts a real one."
+                                        ],
+                                        "images": [
+                                                  "projects/Resolve/resolve-sign-in.png"
+                                        ]
+                              }
+                    ],
+                    "order": 9
+          },
+          {
+                    "id": "6aa2a0c3109478ab42fd5dab",
+                    "slug": "new-project-2",
+                    "name": "CELESTIAL COMPANIONS",
+                    "type": "AI-Powered Pet Memorial Companion Application",
+                    "description": "A memorial companion application that turns a pet's photos and videos into an interactive companion reacting to touch, resting when left alone, and playing their real recorded sounds. An AI conversational mode lets it respond warmly, offering comfort to a grieving owner.",
+                    "layout": "landscape",
+                    "status": "incomplete",
+                    "github": "",
+                    "liveLink": "",
+                    "demoLink": "",
+                    "image": "",
+                    "technologies": [
+                              "Three.js",
+                              "Python",
+                              "FastAPI",
+                              "PyTorch",
+                              "TripoSR",
+                              "ffmpeg",
+                              "Claude Code",
+                              "React",
+                              "Vite",
+                              "TypeScript",
+                              "Tripo3D"
+                    ],
+                    "notes": {
+                              "learned": [],
+                              "challenges": [],
+                              "technical": [],
+                              "reflection": []
+                    },
+                    "descriptions": [],
+                    "order": 10
+          }
+]

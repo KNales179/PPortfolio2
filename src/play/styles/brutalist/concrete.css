@@ -1,0 +1,593 @@
+/* ============================================================
+   CONCRETE: board-marked walls, recesses, steel and bronze
+   ============================================================
+   Big Shoulders Display for cast lettering and floor numbers,
+   Archivo for signage and text. Day is grey concrete in daylight;
+   night is the same building under sodium lamps.
+   ============================================================ */
+
+.pw-brutalist { font-size: 17px; line-height: 1.55; }
+
+.cn {
+    --pad: clamp(18px, 5vw, 72px);
+    --slab: color-mix(in srgb, var(--play-bg) 78%, #000);
+    --cast: color-mix(in srgb, var(--play-bg) 46%, #000);
+    --steel: linear-gradient(90deg, #8b8f95, #c9ccd1 28%, #9ca0a6 58%, #c5c8cc 82%, #92969c);
+    --hazard: repeating-linear-gradient(-45deg, #f2b705 0 16px, #1d1c1a 16px 32px);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    background-color: var(--play-bg);
+    background-image:
+        radial-gradient(circle, rgb(0 0 0 / 0.38) 2.4px, rgb(255 255 255 / 0.12) 3.4px, transparent 4.2px),
+        repeating-linear-gradient(0deg, transparent 0 21px, rgb(0 0 0 / 0.075) 21px 22px),
+        repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 4px),
+        var(--grain),
+        linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(0 0 0 / 0.06));
+    background-size: 164px 132px, auto, auto, 180px, auto;
+    background-position: 42px 34px, 0 0, 0 0, 0 0, 0 0;
+}
+
+.pw-brutalist[data-mode="dark"] .cn {
+    --cast: color-mix(in srgb, var(--play-bg) 38%, #fff);
+    background-image:
+        radial-gradient(ellipse 50% 40% at 18% 0%, rgb(245 166 35 / 0.22), transparent 70%),
+        radial-gradient(circle, rgb(0 0 0 / 0.5) 2.4px, rgb(255 255 255 / 0.06) 3.4px, transparent 4.2px),
+        repeating-linear-gradient(0deg, transparent 0 21px, rgb(0 0 0 / 0.16) 21px 22px),
+        var(--grain);
+    background-size: auto, 164px 132px, auto, 180px;
+    background-position: 0 0, 42px 34px, 0 0, 0 0;
+}
+
+:where(.cn) :where(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; }
+
+.cn a { text-underline-offset: 3px; }
+.cn-muted { color: var(--play-muted); }
+
+/* lettering cast into the wall: a shade darker, lit from above */
+.cn-cast {
+    color: var(--cast);
+    font-family: var(--play-font-head);
+    font-weight: 850;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgb(255 255 255 / 0.32), 0 -1px 0 rgb(0 0 0 / 0.45);
+}
+
+.pw-brutalist[data-mode="dark"] .cn-cast { text-shadow: 0 1px 0 rgb(0 0 0 / 0.6), 0 -1px 0 rgb(255 255 255 / 0.12); }
+
+
+/* ---------- the lift panel ---------- */
+
+.cn-lift {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    z-index: 50;
+    display: grid;
+    gap: 14px;
+    width: 108px;
+    padding: 16px 12px 18px;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 3px),
+        var(--steel);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 -2px 0 rgb(0 0 0 / 0.25), 0 14px 26px -12px rgb(0 0 0 / 0.7);
+    translate: 0 -50%;
+}
+
+.cn-lift-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 58px;
+    border-radius: 3px;
+    background: #120f0c;
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.8);
+    color: #ff7a1a;
+    font-family: var(--play-font-head);
+    font-weight: 800;
+    text-shadow: 0 0 8px rgb(255 122 26 / 0.8);
+}
+
+.cn-lift-floor { font-size: 2.4rem; line-height: 1; }
+.cn-lift-arrow { font-size: 0.9rem; opacity: 0.25; }
+.cn-lift-arrow.is-up,
+.cn-lift-arrow.is-down { opacity: 1; }
+
+.cn-lift ol { display: grid; gap: 10px; padding: 0; list-style: none; }
+
+.cn-lamp { display: grid; justify-items: center; gap: 3px; color: #1d1c1a; text-decoration: none; }
+
+.cn-lamp-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #f4f5f6, #a9adb3 70%);
+    box-shadow: inset 0 0 0 3px #7c8087, 0 2px 0 rgb(0 0 0 / 0.3);
+    font-family: var(--play-font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+    transition: box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.cn-lamp-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.cn-lamp:hover .cn-lamp-button { box-shadow: inset 0 0 0 3px #f2b705, 0 2px 0 rgb(0 0 0 / 0.3); }
+
+.cn-lamp[aria-current="page"] .cn-lamp-button {
+    background: radial-gradient(circle at 40% 35%, #fff4c2, #f2b705 70%);
+    box-shadow: inset 0 0 0 3px #b78900, 0 0 14px rgb(242 183 5 / 0.85);
+}
+
+.cn-lamp:focus-visible { outline: 3px solid #1d1c1a; outline-offset: 2px; }
+
+.cn-building { padding-right: 140px; }
+
+
+/* ---------- the lift doors (Full) ---------- */
+
+.cn-doors { position: fixed; inset: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+
+.cn-doors span {
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #9da1a7, #c6c9cd 50%, #9da1a7);
+    box-shadow: inset -2px 0 0 rgb(0 0 0 / 0.35);
+    transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.cn-doors span:first-child { transform: translateX(-101%); }
+.cn-doors span:last-child { transform: translateX(101%); box-shadow: inset 2px 0 0 rgb(0 0 0 / 0.35); }
+.cn-doors.is-opening span { transform: none; transition: none; }
+
+.pw-brutalist:not([data-tier="full"]) .cn-doors { display: none; }
+
+
+/* ---------- floors and headings ---------- */
+
+.cn-main { padding: 0 var(--pad) var(--play-section-y); }
+
+.cn-head { display: grid; gap: 12px; max-width: 52em; padding: clamp(48px, 8vw, 110px) 0 clamp(30px, 5vw, 56px); }
+.cn-head > p { color: var(--play-muted); font-size: 1.08rem; }
+
+.cn-title { font-size: clamp(3.4rem, 10vw, 6rem); line-height: 0.9; }
+.cn-title.is-long { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.98; }
+
+.cn-floor { display: grid; gap: 24px; margin-top: clamp(56px, 8vw, 104px); }
+
+.cn-floor-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    font-family: var(--play-font-head);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.cn-level { padding: 2px 9px; background: #1d1c1a; color: #f2b705; font-size: 0.6em; letter-spacing: 0.06em; }
+
+
+/* ---------- the facade ---------- */
+
+.cn-facade { display: grid; gap: 18px; padding: clamp(56px, 10vw, 130px) 0 0; }
+.cn-name { font-size: clamp(4rem, 13vw, 6rem); line-height: 0.86; letter-spacing: 0.01em; }
+.cn-role { font-family: var(--play-font-head); font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.cn-intro { max-width: 38em; font-size: 1.12rem; }
+
+.cn-windows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 30px; align-items: end; padding: 0; list-style: none; }
+
+.cn-window {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cn-window:focus-visible { outline: 3px solid var(--play-accent); outline-offset: 6px; }
+.cn-window-name { font-size: 1.6rem; line-height: 1; }
+
+/* a window set deep into the wall: the shadow sits over the picture */
+.cn-recess {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 12px solid var(--slab);
+    border-bottom-width: 20px;
+    background: #191816;
+}
+
+.cn-recess::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow:
+        inset 0 22px 26px -10px rgb(0 0 0 / 0.78),
+        inset 16px 0 20px -12px rgb(0 0 0 / 0.6),
+        inset -8px 0 14px -10px rgb(0 0 0 / 0.5);
+    pointer-events: none;
+}
+
+/* a screen is seen whole through the window, lit inside the dark room */
+.cn-recess img { width: 100%; height: 100%; padding: 14px 18px 8px; object-fit: contain; object-position: center bottom; filter: brightness(0.94) contrast(1.02); }
+.cn-recess-empty { display: block; height: 100%; background: repeating-linear-gradient(90deg, #a07a4a 0 46px, #8c6a3e 46px 48px); }
+/* the window is cast to what it shows, as brutalist facades mix their
+   openings: a phone app gets a tall slit, a dashboard a long low band.
+   Sills line up along the street (the row aligns at the bottom). */
+.cn-recess:not(.is-portrait, .is-doc):has(> img[data-shape="wide"]) { aspect-ratio: 2 / 1; }
+.cn-recess:not(.is-portrait, .is-doc):has(> img[data-shape="tall"]) { justify-self: center; width: min(50%, 240px); aspect-ratio: 1 / 2; }
+.cn-recess:has(> img[data-shape="tall"]) img { padding: 12px 10px 6px; }
+
+.cn-recess.is-portrait { aspect-ratio: 4 / 5; }
+.cn-recess.is-portrait img { object-fit: cover; padding: 18px 22px 10px; }
+.cn-recess.is-doc { aspect-ratio: 16 / 11; }
+.cn-recess.is-doc img { object-fit: contain; background: #f3f1ec; }
+
+.cn-window:is(:hover, :focus-visible) .cn-recess img { filter: brightness(1.05); }
+
+.cn-stone-row { justify-items: start; }
+
+.cn-stone {
+    display: grid;
+    gap: 4px;
+    padding: 26px 34px;
+    border: 2px solid rgb(0 0 0 / 0.25);
+    background: color-mix(in srgb, var(--play-bg) 86%, #fff);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(0 0 0 / 0.18);
+    text-align: center;
+}
+
+.cn-stone-small { color: var(--play-muted); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.cn-stone-year { color: var(--cast); font-family: var(--play-font-head); font-size: 3.6rem; font-weight: 900; line-height: 1; }
+
+
+/* ---------- storeys ---------- */
+
+.cn-storeys { display: grid; padding: 0; list-style: none; }
+
+.cn-storey {
+    display: grid;
+    gap: 22px;
+    align-items: center;
+    padding: 36px 0 44px;
+    border-top: 16px solid var(--slab);
+}
+
+@media (min-width: 980px) {
+    .cn-storey { grid-template-columns: 6.5rem minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
+}
+
+.cn-slab-number { color: var(--cast); font-family: var(--play-font-head); font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 900; line-height: 1; }
+
+.is-incomplete .cn-window::after {
+    content: "";
+    position: absolute;
+    top: 44%;
+    left: -3%;
+    right: -3%;
+    z-index: 2;
+    height: 28px;
+    background: var(--hazard);
+    box-shadow: 0 4px 6px rgb(0 0 0 / 0.35);
+    rotate: -4deg;
+}
+
+.cn-plaque { display: grid; gap: 8px; }
+.cn-plaque-name { font-size: clamp(2rem, 4vw, 3rem); line-height: 0.95; }
+.cn-spec { color: var(--play-muted); font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.cn-sign { display: inline-block; padding: 4px 10px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.cn-sign.is-complete { background: #f3f1ec; color: #1d1c1a; box-shadow: inset 0 0 0 2px #1d1c1a; }
+.cn-sign.is-incomplete { background: #1d1c1a; color: #f2b705; }
+.cn-sign.is-planned { background: transparent; color: var(--play-text); box-shadow: inset 0 0 0 2px currentColor; }
+
+
+/* ---------- plaques ---------- */
+
+.cn-plaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 32px; padding: 0; list-style: none; }
+.cn-plaques li { display: grid; gap: 18px; align-content: start; }
+
+.cn-bronze {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    padding: 28px 34px;
+    background: linear-gradient(135deg, #b8955c, #7d5d2d 42%, #caa46b 68%, #8a6a36);
+    color: #2a1d0b;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -3px 5px rgb(0 0 0 / 0.35), 0 12px 18px -10px rgb(0 0 0 / 0.65);
+}
+
+.cn-bronze h2 { font-family: var(--play-font-head); font-size: 1.8rem; font-weight: 850; line-height: 1; text-transform: uppercase; text-shadow: 0 1px 0 rgb(255 255 255 / 0.3); }
+.cn-bronze-issuer { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.cn-bronze a { justify-self: start; color: #2a1d0b; font-weight: 800; }
+
+.cn-screw {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background:
+        linear-gradient(45deg, transparent 44%, rgb(0 0 0 / 0.55) 44% 56%, transparent 56%),
+        radial-gradient(circle at 35% 30%, #e7d3a8, #8a6a36);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
+}
+
+.cn-screw.is-tl { top: 10px; left: 10px; }
+.cn-screw.is-tr { top: 10px; right: 10px; }
+.cn-screw.is-bl { bottom: 10px; left: 10px; }
+.cn-screw.is-br { bottom: 10px; right: 10px; }
+
+.cn-honours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; padding: 0; list-style: none; }
+.cn-honours li { display: grid; gap: 2px; padding: 14px 18px; background: #1d1c1a; color: #f3f1ec; }
+.cn-honours span { color: #f2b705; font-size: 0.84rem; }
+
+
+/* ---------- statement ---------- */
+
+.cn-statement { display: grid; gap: 36px; }
+
+@media (min-width: 980px) {
+    .cn-statement { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+}
+
+.cn-notice {
+    display: grid;
+    gap: 16px;
+    padding: 26px 28px;
+    border: 10px solid #6b6f74;
+    background: #f3f1ec;
+    color: #1d1c1a;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 14px 22px -12px rgb(0 0 0 / 0.55);
+}
+
+.cn-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+
+.cn-levels { display: grid; padding: 0; list-style: none; }
+.cn-levels li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 18px; padding: 18px 0 22px; border-top: 12px solid var(--slab); }
+.cn-level-year { color: var(--cast); font-family: var(--play-font-head); font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.cn-levels p { color: var(--play-muted); }
+
+.cn-materials { display: grid; gap: 10px; }
+.cn-materials div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 14px; padding-top: 10px; border-top: 2px solid var(--slab); }
+.cn-materials dt { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+
+
+/* ---------- intercom ---------- */
+
+.cn-door { display: grid; gap: 36px; }
+
+@media (min-width: 980px) {
+    .cn-door { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; }
+}
+
+/* the lobby directory: white letters pressed into black felt */
+.cn-directory {
+    display: grid;
+    gap: 2px;
+    max-width: 880px;
+    margin: 0;
+    padding: 18px 20px;
+    border: 10px solid var(--slab);
+    background:
+        repeating-linear-gradient(180deg, transparent 0 25px, rgb(255 255 255 / 0.04) 25px 27px),
+        #151514;
+    box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.7), 0 18px 26px -18px rgb(0 0 0 / 0.7);
+    list-style: none;
+}
+
+.cn-directory button {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: 4px 18px;
+    width: 100%;
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    color: #efeee9;
+    font-family: var(--play-font-head);
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cn-dir-level { color: #f2b705; }
+.cn-dir-name { font-size: 1.15rem; font-weight: 800; }
+.cn-dir-type { color: #b9b6ad; font-size: 0.86rem; }
+.cn-directory button:is(:hover, :focus-visible) .cn-dir-name { color: #f2b705; }
+.cn-directory button:focus-visible { outline: 2px solid #f2b705; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+    .cn-directory button { grid-template-columns: 3.6rem minmax(0, 1fr); }
+    .cn-dir-type { grid-column: 2; }
+}
+
+/* the facade's intercom: the same steel panel, smaller */
+.cn-panel-small { max-width: 460px; }
+
+.cn-panel {
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 3px),
+        var(--steel);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 16px 26px -14px rgb(0 0 0 / 0.7);
+}
+
+.cn-grille {
+    display: block;
+    height: 64px;
+    border-radius: 3px;
+    background: radial-gradient(circle, #2a2b2d 2.6px, transparent 3.2px) 0 0 / 12px 12px, #b8bbc0;
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+}
+
+.cn-buzzers { display: grid; gap: 10px; padding: 0; list-style: none; }
+
+.cn-buzzers a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; color: #1d1c1a; text-decoration: none; }
+
+.cn-buzzer {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #f6f6f7, #9ea2a8 70%);
+    box-shadow: inset 0 0 0 3px #74787e, 0 2px 0 rgb(0 0 0 / 0.3);
+}
+
+.cn-buzzers a:is(:hover, :focus-visible) .cn-buzzer { box-shadow: inset 0 0 0 3px #f2b705, 0 0 10px rgb(242 183 5 / 0.8); }
+.cn-buzzers a:focus-visible { outline: 3px solid #1d1c1a; outline-offset: 3px; }
+
+.cn-strip { display: grid; padding: 6px 12px; background: #f6f5f1; box-shadow: inset 0 0 0 2px #74787e; }
+.cn-strip b { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.cn-strip span { overflow: hidden; font-size: 0.86rem; text-overflow: ellipsis; white-space: nowrap; }
+
+.cn-message { display: grid; gap: 14px; padding: 26px; background: color-mix(in srgb, var(--play-bg) 88%, #fff); box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), inset 0 -3px 0 rgb(0 0 0 / 0.15); }
+.cn-message-head { font-family: var(--play-font-head); font-size: 1.8rem; font-weight: 850; text-transform: uppercase; }
+.cn-message label { display: grid; gap: 4px; }
+.cn-message label > span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.cn-message input,
+.cn-message textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 3px solid #6b6f74;
+    background: #f6f5f1;
+    color: #1d1c1a;
+}
+
+.cn-message textarea { resize: vertical; }
+.cn-message :is(input, textarea):focus-visible { outline: 3px solid #1d1c1a; outline-offset: 1px; }
+.cn-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+
+.cn-send button {
+    padding: 14px 26px;
+    border: 0;
+    background: #1d1c1a;
+    color: #f2b705;
+    font-family: var(--play-font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cn-send button:disabled { opacity: 0.6; cursor: progress; }
+.cn-send .is-error { color: #8a1c0c; font-weight: 700; }
+
+.cn-foot { padding: 32px var(--pad) 56px; border-top: 16px solid var(--slab); font-size: 1.2rem; }
+
+
+/* ---------- the plans (dialog) ---------- */
+
+.cn-dialog { width: 100vw; height: 100vh; height: 100dvh; }
+
+.cn-plans {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    background: #f3f1ec;
+    color: #1d1c1a;
+    font-family: var(--play-font-body);
+}
+
+.cn-plans-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding: 20px 26px; background: #1d1c1a; color: #f3f1ec; }
+.cn-plans-head h2 { font-family: var(--play-font-head); font-size: 2rem; font-weight: 850; text-transform: uppercase; }
+.cn-plans-sheet { color: #f2b705; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.cn-plans-head button {
+    margin-left: auto;
+    padding: 8px 16px;
+    border: 2px solid #f2b705;
+    background: transparent;
+    color: #f2b705;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cn-plans-body { display: grid; gap: 24px; overflow-y: auto; padding: 24px 26px 48px; }
+
+@media (min-width: 980px) {
+    .cn-plans-body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+    .cn-plans-drawing { position: sticky; top: 0; }
+}
+
+.cn-plans-drawing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background:
+        linear-gradient(rgb(29 28 26 / 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgb(29 28 26 / 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+        #fbfaf6;
+    box-shadow: inset 0 0 0 2px #1d1c1a;
+}
+
+.cn-plans-drawing img { max-width: 100%; max-height: 70vh; }
+.cn-plans-blank { padding: 80px 0; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.cn-plans-nav { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+
+.cn-plans-nav button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: #1d1c1a;
+    color: #f2b705;
+    cursor: pointer;
+}
+
+.cn-plans-text { display: grid; gap: 14px; max-width: 40em; }
+.cn-lede { font-size: 1.15rem; font-weight: 600; }
+.cn-plans-text h3 { margin-top: 8px; font-family: var(--play-font-head); font-size: 1.4rem; font-weight: 850; text-transform: uppercase; }
+.cn-links { display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 700; }
+.cn-links a { color: #1d1c1a; }
+
+
+/* ---------- phones: the lift becomes a strip across the top ---------- */
+
+@media (max-width: 860px) {
+    .cn-building { padding-right: 0; }
+
+    .cn-lift {
+        position: sticky;
+        top: 0;
+        right: auto;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        width: auto;
+        padding: 8px 10px;
+        border-radius: 0;
+        translate: none;
+    }
+
+    .cn-lift-display { height: 44px; padding: 0 12px; }
+    .cn-lift-floor { font-size: 1.7rem; }
+    .cn-lift ol { grid-auto-flow: column; justify-content: space-between; gap: 6px; }
+    .cn-lamp-button { width: 34px; height: 34px; font-size: 1rem; }
+    .cn-lamp-label { display: none; }
+}
+
+/* ---------- light and dark: the lift arrives and its doors open on the other floor ---------- */
+html[data-pw-vt="brutalist"]::view-transition-old(root) { animation: cn-vt-dim 0.85s ease both; }
+html[data-pw-vt="brutalist"]::view-transition-new(root) { animation: cn-vt-doors 0.85s cubic-bezier(0.7, 0, 0.25, 1) both; }
+@keyframes cn-vt-doors {
+    0%, 18% { clip-path: inset(0 50% 0 50%); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes cn-vt-dim { to { filter: brightness(0.7); } }

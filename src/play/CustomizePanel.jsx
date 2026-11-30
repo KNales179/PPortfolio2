@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
     Check,
     Layers,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { usePreset } from "./PresetContext";
+import { FONT_PAIRS, loadAllPairs } from "./kit/fontPairs";
 import {
     contrastGrade,
     contrastRatio,
@@ -57,34 +57,7 @@ const QUICK_PALETTES = [
     { label: "Forest", bg: "#122019" },
 ];
 
-const FONT_PAIRS = [
-    { label: "Preset default", head: null, body: null },
-    {
-        label: "Grotesk · Inter",
-        head: "'Space Grotesk', system-ui, sans-serif",
-        body: "'Inter', system-ui, sans-serif",
-    },
-    {
-        label: "Playfair · Serif",
-        head: "'Playfair Display', Georgia, serif",
-        body: "'Source Serif 4', Georgia, serif",
-    },
-    {
-        label: "Mono · Mono",
-        head: "'JetBrains Mono', ui-monospace, monospace",
-        body: "'JetBrains Mono', ui-monospace, monospace",
-    },
-    {
-        label: "Fredoka · Grotesk",
-        head: "'Fredoka', system-ui, sans-serif",
-        body: "'Space Grotesk', system-ui, sans-serif",
-    },
-    {
-        label: "Archivo · Grotesk",
-        head: "'Archivo Black', system-ui, sans-serif",
-        body: "'Space Grotesk', system-ui, sans-serif",
-    },
-];
+// the pairs (installed faces only) live in the kit: kit/fontPairs.js
 
 const DENSITIES = [
     { label: "Compact", value: "3.25rem" },
@@ -154,6 +127,8 @@ function CustomizePanel({ open, onClose }) {
         if (!open) {
             return undefined;
         }
+        // each pair's label is set in its own faces
+        loadAllPairs();
         const onKey = (e) => {
             if (e.key === "Escape") {
                 onClose();
@@ -223,32 +198,18 @@ function CustomizePanel({ open, onClose }) {
         FONT_PAIRS.find((p) => p.head === headFont)?.label ||
         (overrides["--play-font-head"]
             ? null
-            : "Preset default");
+            : FONT_PAIRS[0].label);
 
     return (
-        <AnimatePresence>
+        <>
             {open && (
-                <motion.div
-                    key="customise"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="fixed inset-0 z-[70]"
-                >
+                <div className="pp-customise fixed inset-0 z-[70]">
                     <div
                         onClick={onClose}
                         className="absolute inset-0 bg-black/30"
                     />
-                    <motion.aside
-                        initial={{ x: 40, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 320,
-                            damping: 34,
-                        }}
-                        className="play-scope absolute right-0 top-0 flex h-full w-[340px] max-w-[88vw] flex-col overflow-y-auto shadow-2xl"
+                    <aside
+                        className="pp-customise-panel play-scope absolute right-0 top-0 flex h-full w-[340px] max-w-[88vw] flex-col overflow-y-auto shadow-2xl"
                         style={{
                             background: "var(--play-surface)",
                             color: "var(--play-text)",
@@ -575,16 +536,13 @@ function CustomizePanel({ open, onClose }) {
                                         <button
                                             key={pair.label}
                                             type="button"
-                                            onClick={() =>
-                                                setOverrides(
-                                                    {
-                                                        "--play-font-head":
-                                                            pair.head,
-                                                        "--play-font-body":
-                                                            pair.body,
-                                                    }
-                                                )
-                                            }
+                                            onClick={() => {
+                                                pair.load?.();
+                                                setOverrides({
+                                                    "--play-font-head": pair.head,
+                                                    "--play-font-body": pair.body,
+                                                });
+                                            }}
                                             className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition"
                                             style={{
                                                 borderColor:
@@ -664,10 +622,10 @@ function CustomizePanel({ open, onClose }) {
                                 you use this style on the site.
                             </p>
                         </div>
-                    </motion.aside>
-                </motion.div>
+                    </aside>
+                </div>
             )}
-        </AnimatePresence>
+        </>
     );
 }
 

@@ -1,0 +1,312 @@
+/* ============================================================
+   INNER PAGES: Projects, Certificates, About, Contact, 404
+   Quiet pages on the same 12-column grid: titles hang left,
+   only openable things get a frame.
+   ============================================================ */
+
+/* ---------- page head ---------- */
+
+.ib-page .pg-head { padding-top: clamp(48px, 9vw, 120px); }
+.ib-page .pg-head-g { row-gap: 24px; align-items: end; }
+
+.ib-page .pg-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 750;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+}
+
+.ib-page .pg-side { display: grid; gap: 14px; }
+.ib-page .pg-note { color: var(--ib-muted); max-width: 40ch; }
+
+.ib-page .pg-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    color: var(--ib-muted);
+    font-size: 0.92rem;
+}
+
+.ib-page .pg-count .h-num { color: var(--ib-ink); margin-right: 3px; }
+
+
+/* ---------- projects: an asymmetric two-up of covers ---------- */
+
+.ib .ib-cap .ib-cap-detail { font-size: 0.86rem; }
+.ib-page .pj-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+.ib-page .pj-grid .ib-cover { aspect-ratio: 4 / 3; }
+
+
+/* ---------- certificates: framed documents ---------- */
+
+.ib-page .ct-sec { padding-top: clamp(56px, 7vw, 96px); }
+.ib-page .ct-grid { row-gap: 56px; }
+.ib-page .ct-item { margin: 0; }
+
+.ib-page .ct-frame {
+    width: 100%;
+    padding: clamp(10px, 1.4vw, 18px);
+    background: var(--ib-sheet);
+    border: 1px solid var(--ib-line);
+}
+
+.ib-page .ct-frame img { display: block; width: 100%; height: auto; }
+.ib-page .ct-verify { margin-top: 6px; }
+.ib-page .ct-verify .ib-lnk { color: var(--ib-ink); font-size: 0.92rem; }
+
+.ib-page.ct-view .ct-view-head { padding-top: clamp(32px, 5vw, 64px); display: grid; gap: 8px; }
+
+.ib-page.ct-view h2 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.ib-page.ct-view .ct-view-head p { color: var(--ib-muted); }
+
+.ib-page.ct-view .ct-view-img {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    margin: 32px 0 80px;
+    padding: clamp(10px, 1.4vw, 18px);
+    border: 1px solid var(--ib-line);
+    background: var(--ib-sheet);
+}
+
+
+/* ---------- about: the portrait rises out of a bronze field ---------- */
+
+.ib-page .ab-hero { padding-top: clamp(32px, 6vw, 88px); }
+.ib-page .ab-hero-g { row-gap: 40px; align-items: end; }
+
+/* the portrait as a polaroid, taped up a little crooked. Hover (or
+   focus within the hero) straightens it, lifts it off the page, and
+   peels the tape back a touch. */
+.ib-page .ab-polaroid {
+    --tilt: -3deg;
+    position: relative;
+    justify-self: start;
+    width: min(100%, 400px);
+    margin: 12px 0 0;
+    padding: 16px 16px 0;
+    background: #f7f4ee;
+    color: #24212b;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.18), 0 18px 34px -18px rgb(0 0 0 / 0.6);
+    rotate: var(--tilt);
+    transition: rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ib-page .ab-polaroid-photo { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #2c3138; }
+.ib-page .ab-polaroid-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: saturate(0.92) contrast(1.02); transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease; }
+
+/* a soft glare that sweeps across the print on hover */
+.ib-page .ab-polaroid-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 48%, transparent 60%) 120% 0 / 250% 100% no-repeat;
+    transition: background-position 0.8s ease;
+    pointer-events: none;
+}
+
+.ib-page .ab-polaroid figcaption { padding: 16px 4px 20px; font-family: var(--ib-f-display); font-size: 1rem; font-weight: 600; text-align: center; }
+
+.ib-page .ab-polaroid-tape {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    z-index: 2;
+    width: 110px;
+    height: 30px;
+    translate: -50% 0;
+    rotate: 4deg;
+    background: color-mix(in srgb, var(--ib-accent) 42%, rgb(255 255 255 / 0.5));
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.15);
+    transition: rotate 0.45s ease;
+}
+
+.ib-page .ab-polaroid:hover { --tilt: 0deg; translate: 0 -6px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 34px 50px -24px rgb(0 0 0 / 0.7); }
+.ib-page .ab-polaroid:hover .ab-polaroid-photo img { scale: 1.04; filter: saturate(1.05) contrast(1.04); }
+.ib-page .ab-polaroid:hover .ab-polaroid-photo::after { background-position: -40% 0; }
+.ib-page .ab-polaroid:hover .ab-polaroid-tape { rotate: -2deg; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ib-page .ab-polaroid,
+    .ib-page .ab-polaroid-photo img,
+    .ib-page .ab-polaroid-photo::after,
+    .ib-page .ab-polaroid-tape { transition: none; }
+}
+
+.ib-page .ab-statement {
+    margin-top: 28px;
+    font-family: var(--ib-f-display);
+    font-weight: 500;
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 26ch;
+}
+
+.ib-page .ab-body { margin-top: 20px; max-width: 62ch; color: var(--ib-muted); font-size: 1.05rem; }
+.ib-page .ab-intro .h-acts { margin-top: 32px; }
+
+.ib-page .ab-sub {
+    display: block;
+    margin-top: 2px;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--ib-muted);
+}
+
+
+/* ---------- contact ---------- */
+
+.ib-page.cn > .h-band:first-child { margin-top: 0; }
+.ib-page .cn-link { color: inherit; text-decoration: none; }
+.ib-page .cn-link:hover .k { color: var(--ib-accent); }
+
+
+/* ---------- 404: the bell is asleep ---------- */
+
+.ib-page .nf { padding-block: clamp(64px, 12vw, 160px); }
+.ib-page .nf-g { align-items: center; row-gap: 32px; }
+.ib-page .nf-bell { width: min(240px, 50vw); }
+.ib-page .nf-bell .c-lid { opacity: 1; visibility: visible; }
+
+.ib-page .nf-text h1 {
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+}
+
+.ib-page .nf-text p { margin-top: 18px; color: var(--ib-muted); max-width: 44ch; }
+
+
+/* ---------- the 12-column placements ---------- */
+
+@media (min-width: 900px) {
+    .ib-page .pg-title { grid-column: 1 / 9; }
+    .ib-page .pg-side { grid-column: 9 / 13; }
+
+    .ib-page .pj-title { align-self: start; position: sticky; top: 32px; }
+
+    .ib-page .pj-grid {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        column-gap: clamp(14px, 1.8vw, 24px);
+        row-gap: 64px;
+    }
+
+    .ib-page .pj-grid > :nth-child(4n + 1) { grid-column: 1 / 6; }
+    .ib-page .pj-grid > :nth-child(4n + 2) { grid-column: 6 / 10; margin-top: 88px; }
+    .ib-page .pj-grid > :nth-child(4n + 3) { grid-column: 1 / 5; }
+    .ib-page .pj-grid > :nth-child(4n + 4) { grid-column: 5 / 10; margin-top: 88px; }
+
+    .ib-page .ct-item:nth-child(4n + 1) { grid-column: 1 / 8; }
+    .ib-page .ct-item:nth-child(4n + 2) { grid-column: 8 / 13; margin-top: 120px; }
+    .ib-page .ct-item:nth-child(4n + 3) { grid-column: 2 / 7; }
+    .ib-page .ct-item:nth-child(4n + 4) { grid-column: 7 / 13; margin-top: 72px; }
+
+    .ib-page .ab-polaroid { grid-column: 1 / 6; }
+    .ib-page .ab-intro { grid-column: 6 / 13; padding-bottom: 24px; }
+
+    .ib-page .nf-bell { grid-column: 1 / 5; }
+    .ib-page .nf-text { grid-column: 5 / 12; }
+}
+
+
+/* ---------- labels that hang in the narrow left columns ----------
+   They're labels, not page titles: sized to fit three columns, so
+   a long word never runs into the rows beside it. */
+
+.ib-page .h-split > .h-title {
+    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+    letter-spacing: -0.03em;
+    hyphens: manual;
+}
+
+
+/* ============================================================
+   HOVER DETAILS (spec §6: Swiss at rest, blueprint on hover)
+   ============================================================ */
+
+/* letters roll up on any link that carries RollText */
+.ib .ib-roll-l { vertical-align: bottom; }
+
+/* clickable ruled rows: the bronze clapper dot marks the row, the
+   name steps in and turns violet, and a violet guide line draws
+   across the rule above */
+.ib-page .h-ruled li:has(> :is(a, button).h-row) { position: relative; }
+
+.ib-page .h-ruled li:has(> :is(a, button).h-row)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--ib-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+.ib-page .h-ruled li:has(> :is(a, button).h-row)::after {
+    content: "";
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: var(--ib-bronze);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ib-page .h-ruled li:has(> :is(a, button).h-row:is(:hover, :focus-visible))::before { transform: scaleX(1); }
+.ib-page .h-ruled li:has(> :is(a, button).h-row:is(:hover, :focus-visible))::after { opacity: 1; }
+.ib-page :is(a, button).h-row:is(:hover, :focus-visible) .k { color: var(--ib-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .ib :is(a, button):is(:hover, :focus-visible) .ib-roll-l span { transform: translateY(-1.4em); }
+
+    .ib-page .h-ruled li:has(> :is(a, button).h-row)::before { transition: transform 0.32s var(--ib-snap); }
+    .ib-page .h-ruled li:has(> :is(a, button).h-row)::after { transition: opacity 0.2s ease; }
+    .ib-page :is(a, button).h-row .k { display: inline-block; transition: color 0.15s, transform 0.24s var(--ib-snap); }
+    .ib-page :is(a, button).h-row:is(:hover, :focus-visible) .k { transform: translateX(6px); }
+
+    /* the round Play sticker straightens up when you reach for it */
+    .ib-page .h-sticker { transition: rotate 0.3s var(--ib-snap), scale 0.3s var(--ib-snap); }
+    .ib-page .h-sticker:is(:hover, :focus-visible) { rotate: 0deg; scale: 1.08; }
+
+    /* buttons: the arrow nudges toward where it goes */
+    .ib .ib-btn .ico { transition: transform 0.2s var(--ib-snap); }
+    .ib .ib-btn:is(:hover, :focus-visible) .ico { transform: translateX(3px); }
+    .ib .ib-btn:is(:hover, :focus-visible) .ico.ico-down { transform: translateY(2px); }
+}
+
+
+/* ---------- personal photos (Ivhel: one or two, and never on the
+   homepage) ----------
+   Not openable, so no frame: just the picture on the page. */
+
+.ib-page .cn-photo img,
+.ib-page .ab-side-photo img { display: block; width: 100%; height: auto; }
+.ib-page .cn-photo { margin: 32px 0 0; max-width: 760px; }
+.ib-page .cn-photo img { aspect-ratio: 16 / 9; object-fit: cover; }
+.ib-page .ab-side-photo { margin: 24px 0 0; }
+.ib-page .h-split-side > .h-title {
+    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+    letter-spacing: -0.03em;
+    hyphens: manual;
+}
+
+@media (min-width: 900px) {
+    .ib-page .h-split-side { grid-column: 1 / 4; align-self: start; position: sticky; top: 32px; }
+}

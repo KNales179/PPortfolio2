@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 34 176 176">
+  <style>.b{fill:#4F2BD1}.p{fill:#A4692B}@media (prefers-color-scheme:dark){.b{fill:#A08CFF}.p{fill:#D69A55}}</style>
+  <circle class="b" cx="120" cy="46" r="11"/>
+  <path class="b" fill-rule="evenodd" d="M80 96 A40 40 0 0 1 160 96 Q160 152 188 172 A85 85 0 0 1 52 172 Q80 152 80 96 Z M62 172 A98.03 98.03 0 0 1 178 172 A98.03 98.03 0 0 1 62 172 Z"/>
+  <circle class="p" cx="120" cy="173" r="15"/>
+</svg>

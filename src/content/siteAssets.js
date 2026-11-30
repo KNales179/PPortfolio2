@@ -2,16 +2,15 @@
 // SITE ASSETS
 // ============================================================
 //
-// Small helpers for binary site assets that the admin can
-// replace from the editor (currently just the résumé PDF).
-// The uploaded URL lives on the "site" SiteText key
-// (content.text.site.resumeUrl); until one is uploaded we fall
-// back to the file bundled in /public.
+// The résumé is the file in public/: Nales_Ivhel_Resume.pdf.
+// Replace that file to update it.
+//
+// Callers still pass `content`, from when the admin could upload
+// a replacement. It is ignored now.
 // ============================================================
 
-export const DEFAULT_RESUME_HREF = `${
-    import.meta.env.BASE_URL
-}Nales_Ivhel_Resume.pdf`;
+const env = import.meta.env || {};
 
-export const resumeHref = (content) =>
-    content?.text?.site?.resumeUrl || DEFAULT_RESUME_HREF;
+export const DEFAULT_RESUME_HREF = `${env.BASE_URL || "/"}Nales_Ivhel_Resume.pdf`;
+
+export const resumeHref = () => DEFAULT_RESUME_HREF;

@@ -7,16 +7,35 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and builds
 node_modules
 dist
 dist-ssr
+coverage
+*.tsbuildinfo
+
+# Secrets and local settings: never commit these
+.env
+.env.*
+!.env.example
 *.local
+
+# Hosting
+.vercel
+
+# Working notes from AI tools (local only)
+.superpowers
+graphify-out
+
+# Kept out of the repo on purpose
+src/sections/Journey.jsx
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj

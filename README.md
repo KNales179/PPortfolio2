@@ -1,16 +1,19 @@
-# React + Vite
+# Ivhel Nales — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the source of my personal portfolio: the site where I show who I am, the projects I have built, and the certificates I have earned. It also holds **Styles**, fifteen complete ways to view the same portfolio.
 
-Currently, two official plugins are available:
+## This is not a template
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository is public so people can see how I work. It is not open source, and it is not a starter kit.
 
-## React Compiler
+- You are welcome to read the code and look around.
+- You may not copy, reuse, rebrand, host or redistribute any part of it: the code, the design, the I-Bell name and mark, the photographs, the project screenshots or the writing.
+- Forking it on GitHub does not give you permission to use it.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Everything here is under copyright, with all rights reserved. See [LICENSE](LICENSE) for the full terms and for how to ask for permission.
 
-## Expanding the ESLint configuration
+## About the site
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Built with React and Vite, with motion by GSAP and the Star Chart style rendered in Three.js. The brand, I-Bell (pronounced "eye-bell"), is an eye-bell mark drawn only from circles, arcs and one curve.
+
+© 2026 Ivhel Nales. All rights reserved.

@@ -1,16 +1,13 @@
-import { MotionConfig } from "framer-motion";
-
 import { usePreset } from "./PresetContext";
-import HomeSurface from "./surfaces/HomeSurface";
-import PageSurface from "./surfaces/PageSurface";
+import StyleView from "./StyleView";
 
 
 // ============================================================
 // PresetOr
 // ============================================================
 //
-// Route-level switch: render a public page through the applied
-// preset, or fall back to its default implementation.
+// Route-level switch: a public page through the applied Play
+// style, or its own default page.
 //
 //   <Route path="/projects" element={
 //       <PresetOr page="projects" fallback={<Projects />} />
@@ -24,15 +21,7 @@ function PresetOr({ page, fallback }) {
         return fallback;
     }
 
-    return (
-        <MotionConfig reducedMotion="user">
-            {page === "home" ? (
-                <HomeSurface />
-            ) : (
-                <PageSurface page={page} />
-            )}
-        </MotionConfig>
-    );
+    return <StyleView styleId={livePreset.id} page={page} />;
 }
 
 export default PresetOr;

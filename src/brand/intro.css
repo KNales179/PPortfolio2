@@ -1,0 +1,91 @@
+/* ============================================================
+   BRAND INTRO (spec §5.1)
+   ============================================================ */
+
+.ib .ib-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    cursor: url("./cursors/point.svg") 8 7, pointer;
+}
+
+/* the cover: twelve columns of the page colour that lift away */
+.ib .ib-intro-strips {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.ib .ib-intro-strips i {
+    background: var(--ib-bg);
+    box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ib-accent) 7%, transparent);
+}
+
+/* the horizontal lockup: the bell beside the name */
+.ib .ib-intro-lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 2.6vw, 40px);
+    padding: 24px;
+}
+
+.ib .ib-intro-lock svg.ib-mark {
+    width: clamp(96px, 17vw, 230px);
+    height: auto;
+    flex: none;
+    overflow: visible;
+}
+
+/* the name, and (in Compile) the code typed in the same place first */
+.ib .ib-intro-text { display: grid; align-items: center; }
+.ib .ib-intro-text > * { grid-area: 1 / 1; }
+.ib .ib-intro-words { display: grid; gap: clamp(6px, 1.2vw, 14px); }
+.ib .ib-intro-code {
+    justify-self: start;
+    font-size: clamp(0.72rem, 1.05vw, 0.95rem);
+    min-width: min(31ch, 80vw);
+}
+
+.ib .ib-intro-name {
+    margin: 0;
+    font-family: var(--ib-f-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5.6vw, 5.4rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--ib-ink);
+    white-space: nowrap;
+}
+
+.ib .ib-intro-name .ch { display: inline-block; }
+
+.ib .ib-intro-dot {
+    display: inline-block;
+    width: 0.19em;
+    height: 0.19em;
+    margin-left: 0.06em;
+    border-radius: 50%;
+    background: var(--ib-bronze);
+}
+
+.ib .ib-intro-say {
+    margin: 0;
+    font-family: var(--ib-f-data);
+    font-size: clamp(0.72rem, 1.25vw, 1rem);
+    color: var(--ib-muted);
+}
+
+/* the nav's own bell hides while the flying one lands on it */
+html.ib-intro .ib-nav-mark svg,
+html.ib-intro .ib-tb-mark svg { visibility: hidden; }
+
+/* a phone stacks the lockup */
+@media (max-width: 599px) {
+    .ib .ib-intro-lock { flex-direction: column; text-align: center; }
+    .ib .ib-intro-text, .ib .ib-intro-words { justify-items: center; }
+    .ib .ib-intro-code { justify-self: center; }
+}

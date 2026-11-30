@@ -7,16 +7,14 @@ import { useAuth } from "./AuthContext";
 // EDIT MODE
 // ============================================================
 //
-// Edit mode ONLY exists inside the admin editing surface
-// (the /admin/edit route). That route wraps its subtree in
-// <EditModeProvider>. Every public route renders with NO
-// provider, so `useEditMode()` there always reports
-// `editing: false` and the shared section components render as
-// plain, read-only display.
+// RETIRED. The admin content editor (/admin/edit) is gone:
+// content now lives in src/content/data/ and is edited by hand.
+// Nothing mounts <EditModeProvider> any more, so `useEditMode()`
+// always reports `editing: false`, and every Editable* wrapper
+// renders as plain, read-only display.
 //
-// The provider still requires an authenticated admin — and the
-// backend `protect` middleware is the real boundary: every
-// content write endpoint rejects an unauthenticated request.
+// Plan 4 of the rework deletes this file together with the
+// Editable* components.
 // ============================================================
 
 const EditModeContext = createContext(null);

@@ -1,0 +1,230 @@
+/* VITRINE: a museum hall of glass cases. Cormorant Garamond for
+   placards, Cutive Mono for typed tags. The light follows the
+   pointer (Full, mouse); the glass reflections slide with it. */
+
+.pw-glassmorphism { font-size: 19px; line-height: 1.5; }
+
+.vt {
+    --pad: clamp(18px, 5vw, 72px);
+    --mono: "Cutive Mono", ui-monospace, monospace;
+    position: relative;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgb(255 226 170 / 0.1), transparent 65%),
+        var(--play-bg);
+}
+
+.vt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 320px), rgb(255 226 170 / 0.17), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.pw-glassmorphism[data-mode="light"] .vt::before { background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 320px), rgb(255 236 190 / 0.55), transparent 70%); }
+.vt[data-pointer]::before { opacity: 1; }
+.vt > * { position: relative; z-index: 1; }
+
+:where(.vt) :where(h1, h2, h3, p, ul, ol) { margin: 0; }
+
+.vt h1,
+.vt h2 { font-family: var(--play-font-head); font-weight: 600; line-height: 1.02; }
+.vt h1 { font-size: clamp(3rem, 8vw, 5.6rem); }
+.vt h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+.vt-muted { color: var(--play-muted); }
+.vt-mono { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.04em; }
+.vt a { color: inherit; text-underline-offset: 3px; }
+
+.vt-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; padding: 22px var(--pad); border-bottom: 1px solid var(--play-border); font-size: 1.05rem; }
+.vt-nav a { text-decoration: none; }
+.vt-nav a[aria-current="page"] { color: var(--play-accent); text-decoration: underline; text-underline-offset: 6px; }
+
+.vt-main { padding: 0 var(--pad) var(--play-section-y); }
+
+.vt-placard { display: grid; gap: 14px; max-width: 44em; margin: clamp(48px, 8vw, 110px) auto 0; text-align: center; }
+.vt-role { color: var(--play-accent); font-family: var(--mono); letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.85rem; }
+
+.vt-room { display: grid; gap: 18px; margin-top: clamp(48px, 8vw, 104px); }
+.vt-more { text-align: center; }
+
+.vt-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 72px 40px; margin-top: 22px; padding: 0; list-style: none; }
+.vt-item { display: grid; justify-items: start; }
+
+/* the case: real glass, with edges that catch light and a plinth */
+.vt-case {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 11%;
+    border: 0;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.07));
+    box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 0.24),
+        inset 0 1px 0 rgb(255 255 255 / 0.55),
+        inset 1px 0 0 rgb(255 255 255 / 0.3),
+        0 34px 40px -30px rgb(0 0 0 / 0.95);
+    cursor: pointer;
+}
+
+.pw-glassmorphism[data-mode="light"] .vt-case { background: linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(200 220 212 / 0.25)); box-shadow: inset 0 0 0 1px rgb(110 140 130 / 0.45), inset 0 1px 0 #fff, 0 30px 36px -28px rgb(0 0 0 / 0.45); }
+
+.vt-case::after { content: ""; position: absolute; left: 5%; right: 5%; bottom: -20px; height: 20px; background: linear-gradient(#3a352c, #1a1814); box-shadow: 0 10px 18px -8px rgb(0 0 0 / 0.8); }
+.vt-case:focus-visible { outline: 2px solid var(--play-accent); outline-offset: 8px; }
+
+/* pinned to the case's inner box, so a tall phone capture still fits */
+.vt-specimen { position: absolute; inset: 11%; display: flex; align-items: center; justify-content: center; }
+.vt-specimen img { max-width: 100%; max-height: 100%; padding: 6px; background: #f4efe2; object-fit: contain; box-shadow: 0 16px 22px -12px rgb(0 0 0 / 0.85); transition: transform 0.4s ease; }
+.vt-case:is(:hover, :focus-visible) .vt-specimen img { transform: translateY(-4px); }
+.vt-empty { color: var(--play-muted); font-family: var(--mono); font-size: 0.8rem; }
+
+/* reflections on the glass slide with the pointer */
+.vt-glass {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 28%, rgb(255 255 255 / 0.16) 40%, transparent 48%, transparent 60%, rgb(255 255 255 / 0.09) 68%, transparent 75%);
+    background-position: calc(var(--px, 0.5) * 100%) 0;
+    background-size: 260% 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.vt-case:is(:hover, :focus-visible) .vt-glass { opacity: 1.6; filter: brightness(1.5); }
+
+/* the typed tag, tied on with string */
+.vt-tag {
+    position: relative;
+    display: grid;
+    gap: 1px;
+    max-width: 100%;
+    margin-top: 40px !important;
+    padding: 10px 14px;
+    background: #efe6cf;
+    color: #2a2418;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    rotate: -1deg;
+    box-shadow: 0 6px 10px -6px rgb(0 0 0 / 0.6);
+}
+
+.vt-tag::before { content: ""; position: absolute; top: -20px; left: 24px; width: 1px; height: 20px; background: #bca97f; }
+.vt-tag b { font-size: 1rem; }
+.vt-tag a { color: #2a2418; }
+
+.vt-flat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px 36px; padding: 0; list-style: none; }
+.vt-flat img { width: 100%; padding: 8px; background: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 18px 24px -16px rgb(0 0 0 / 0.8); }
+
+.vt-notes { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.vt-portrait { position: relative; width: min(100%, 380px); padding: 18px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25), 0 30px 40px -30px rgb(0 0 0 / 0.9); }
+.vt-portrait img { width: 100%; display: block; }
+.vt-notes-text { display: grid; gap: 14px; max-width: 40em; }
+.vt-lede { font-size: 1.25rem; font-style: italic; }
+.vt-log { display: grid; gap: 10px; padding: 0; list-style: none; }
+
+@media (min-width: 960px) {
+    .vt-notes { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+}
+
+/* the accession register: the rest of the collection, typed */
+.vt-register { display: grid; margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--play-border); }
+.vt-register li { border-bottom: 1px solid var(--play-border); }
+
+.vt-register button {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1.3fr) 9rem;
+    align-items: baseline;
+    gap: 4px 22px;
+    width: 100%;
+    padding: 14px 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.vt-register span { color: var(--play-muted); font-family: var(--mono); font-size: 0.8rem; }
+.vt-register b { font-family: var(--play-font-head); font-size: 1.3rem; font-weight: 600; }
+.vt-register button:is(:hover, :focus-visible) b { color: var(--play-accent); }
+
+@media (max-width: 760px) {
+    .vt-register button { grid-template-columns: 4.6rem minmax(0, 1fr); }
+    .vt-register button > span:nth-of-type(n + 2) { grid-column: 2; }
+}
+
+/* collections and field notes, side by side on a wide screen */
+.vt-pair { display: grid; gap: 0 clamp(40px, 6vw, 88px); }
+
+@media (min-width: 960px) {
+    .vt-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+/* the curator's desk: a typed card under glass */
+.vt-desk-card {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    max-width: 720px;
+    padding: clamp(24px, 4vw, 40px);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.08));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24), inset 0 1px 0 rgb(255 255 255 / 0.5), 0 30px 40px -30px rgb(0 0 0 / 0.9);
+}
+
+.pw-glassmorphism[data-mode="light"] .vt-desk-card { background: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(200 220 212 / 0.3)); box-shadow: inset 0 0 0 1px rgb(110 140 130 / 0.45), inset 0 1px 0 #fff, 0 24px 30px -24px rgb(0 0 0 / 0.4); }
+.vt-desk-card p:not(.vt-desk-ways) { color: var(--play-muted); }
+.vt-desk-ways { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 1.1rem; }
+
+.vt-desk { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.vt-form { display: grid; gap: 14px; padding: 26px; box-shadow: inset 0 0 0 1px var(--play-border); background: var(--play-card); }
+.vt-form label { display: grid; gap: 4px; }
+.vt-form label > span { font-family: var(--mono); font-size: 0.78rem; color: var(--play-muted); }
+.vt-form input,
+.vt-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--play-border); background: var(--play-bg); color: var(--play-text); font-family: var(--play-font-body); font-size: 1rem; }
+.vt-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.vt-send button { padding: 12px 22px; border: 0; background: var(--play-accent); color: var(--play-accent-contrast); font-family: var(--play-font-head); font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+.vt-send button:disabled { opacity: 0.6; }
+
+.vt-foot { padding: 28px var(--pad) 48px; border-top: 1px solid var(--play-border); color: var(--play-muted); text-align: center; }
+
+.vt-dialog { width: 100vw; height: 100vh; height: 100dvh; }
+.vt-open { position: relative; display: grid; height: 100%; overflow-y: auto; background: var(--play-bg); color: var(--play-text); font-family: var(--play-font-body); font-size: 19px; }
+.vt-open-art { display: grid; place-items: center; align-content: center; gap: 14px; padding: 64px 28px 28px; background: radial-gradient(ellipse at 50% 40%, rgb(255 226 170 / 0.14), transparent 65%); }
+.vt-open-art img { max-width: 100%; max-height: 72vh; padding: 8px; background: #f4efe2; }
+.vt-open-nav { display: flex; align-items: center; gap: 14px; font-family: var(--mono); }
+.vt-open-nav button,
+.vt-close { min-width: 40px; height: 40px; padding: 0 14px; border: 1px solid var(--play-border); background: var(--play-bg); color: var(--play-text); font-family: var(--mono); cursor: pointer; }
+.vt-open-text { display: grid; align-content: start; gap: 12px; padding: clamp(28px, 5vw, 72px) clamp(22px, 4vw, 56px) 72px; }
+.vt-open-text h3 { margin-top: 8px; font-family: var(--play-font-head); font-size: 1.5rem; font-weight: 600; }
+.vt-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.vt-close { position: fixed; top: 16px; right: 16px; z-index: 3; }
+
+@media (min-width: 960px) {
+    .vt-open { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); overflow: hidden; }
+    .vt-open-art,
+    .vt-open-text { height: 100vh; height: 100dvh; }
+    .vt-open-text { overflow-y: auto; }
+}
+
+@media (max-width: 760px) {
+    .vt-nav { display: none; }
+}
+
+/* ---------- light and dark: a sweep of light crosses the glass and the hall is relit ---------- */
+html[data-pw-vt="glassmorphism"]::view-transition-old(root) { animation: none; }
+html[data-pw-vt="glassmorphism"]::view-transition-new(root) {
+    -webkit-mask: linear-gradient(110deg, #000 40%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+    mask: linear-gradient(110deg, #000 40%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+    animation: vt-vt-sweep 0.95s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+@keyframes vt-vt-sweep {
+    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: brightness(1.35); }
+    to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: none; }
+}

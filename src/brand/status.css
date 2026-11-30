@@ -1,0 +1,143 @@
+/* ============================================================
+   STATUS MARKERS: where a project stands, at a glance
+   ============================================================
+   Finished      a solid bronze dot, the bell's clapper
+   In progress   a violet dot inside a ring (a bell still ringing)
+   Planned       a hollow ring, drawn but not built yet
+
+   They sit on project covers (a paper tag in the corner), at
+   the end of ruled project rows, on the deep-dive's Status line
+   and beside the counts on the Projects page, which makes those
+   counts the legend. Sizes follow the text around them.
+   ============================================================ */
+
+.ib .ib-status {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-family: var(--ib-f-text);
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Every marker takes the same footprint: the dot plus room on
+   both sides for a ring, so dots and labels line up in a list. */
+.ib .ib-status i {
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: 0.62em;
+    height: 0.62em;
+    margin-inline: 0.3em;
+    border-radius: 50%;
+}
+
+/* the two rings, solid and dashed, share a size and a line */
+.ib .ib-status--incomplete i::before,
+.ib .ib-status--planned i::before {
+    content: "";
+    position: absolute;
+    inset: -0.3em;
+    border-radius: 50%;
+}
+
+.ib .ib-status--complete i { background: var(--ib-bronze); }
+
+.ib .ib-status--incomplete i { background: var(--ib-accent); }
+.ib .ib-status--incomplete i::before { border: 1.5px solid var(--ib-accent); opacity: 0.6; }
+
+/* "Planned": eight dashes, drawn as a mask so they stay crisp at
+   any size and take the theme's colour */
+.ib .ib-status--planned i::before {
+    background: var(--ib-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.25' fill='none' stroke='%23000' stroke-width='1.5' stroke-dasharray='3 2.69'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7.25' fill='none' stroke='%23000' stroke-width='1.5' stroke-dasharray='3 2.69'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* "In progress" also sends a ripple out through its ring */
+.ib .ib-status--incomplete i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--ib-accent);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+/* It rings twice when it appears, then rests (under the five
+   seconds after which moving content needs a pause control),
+   and rings for as long as you point at or focus its project.
+   The two keyframe sets match; the second name is what makes
+   the ringing start over on hover. */
+@media (prefers-reduced-motion: no-preference) {
+    .ib .ib-status--incomplete i::after {
+        animation: ib-status-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) 2;
+    }
+
+    .ib :is(a, button):is(:hover, :focus-visible) .ib-status--incomplete i::after {
+        animation: ib-status-ring-on 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+    }
+}
+
+@keyframes ib-status-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    75%, 100% { transform: scale(2.9); opacity: 0; }
+}
+
+@keyframes ib-status-ring-on {
+    0% { transform: scale(1); opacity: 0.7; }
+    75%, 100% { transform: scale(2.9); opacity: 0; }
+}
+
+
+/* ---------- on a cover: a paper tag across from the cross ---------- */
+
+.ib .ib-cover .ib-cover-status {
+    position: absolute;
+    left: 6.5cqw;
+    top: 6.5cqw;
+    z-index: 1;
+    padding: 0.5em 0.8em 0.5em 0.45em;
+    /* a faint ink tint, not a white box: it takes the card's own colour */
+    background: color-mix(in srgb, var(--ib-ink) 7%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ib-ink) 16%, transparent);
+    color: var(--ib-ink);
+    font-size: clamp(10.5px, 2.8cqw, 13px);
+}
+
+
+/* ---------- at the end of a ruled project row ----------
+   A fixed column, so the dots line up down a list like a table.
+   On phones it shares the name's line and the type drops below.
+   From 900px the name keeps the width it has in every other
+   ruled list (the 1 : 1.6 split across the 16px gap set in
+   pages.css), so the type column lines up down the page. */
+
+.ib-page .h-row.has-status { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+.ib-page .h-row.has-status .v { grid-column: 1 / -1; }
+
+.ib-page .h-row .h-row-status {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--ib-muted);
+    font-size: 0.8rem;
+}
+
+.ib-page .h-row.has-status .k,
+.ib-page .h-row .h-row-status { align-self: baseline; }
+
+@media (min-width: 900px) {
+    .ib-page .h-row.has-status { grid-template-columns: calc((100% - 16px) / 2.6) minmax(0, 1fr) 6.5rem; }
+    .ib-page .h-row.has-status .v { grid-column: auto; }
+    .ib-page .h-row .h-row-status { grid-column: 3; }
+}
+
+
+/* ---------- in the deep-dive's facts and the page counts ----------
+   Here the dot starts flush with the text edge; a ring may hang
+   just past it, like hanging punctuation. */
+
+.ib-page .ps-facts .ib-status { font-weight: inherit; }
+.ib-page :is(.ps-facts, .pg-count) .ib-status i { margin-left: 0; }
+.ib-page .pg-count .ib-status { margin-right: 0.45em; }
