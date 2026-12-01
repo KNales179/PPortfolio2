@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { usePortfolioContent } from "../content/usePortfolioContent";
 import { trackLink } from "../analytics/track";
+import FadeImg from "../brand/FadeImg";
 import PageHead from "../brand/PageHead";
 import Sheet from "../brand/Sheet";
 
@@ -43,7 +44,7 @@ function CertificatesPage() {
             <section className="h-sec ct-sec" aria-label="Certificates">
                 <div className="ib-wrap">
                     <div className="ib-g12 ct-grid">
-                        {certificates.map((certificate) => (
+                        {certificates.map((certificate, index) => (
                             <figure key={certificate.id} className="ct-item">
                                 <button
                                     type="button"
@@ -52,7 +53,7 @@ function CertificatesPage() {
                                     onClick={() => setOpenCertificate(certificate)}
                                     aria-label={`View the ${certificate.title} certificate`}
                                 >
-                                    {certificate.image && <img src={certificate.image} alt="" loading="lazy" />}
+                                    {certificate.image && <FadeImg src={certificate.image} eager={index < 2} />}
                                 </button>
                                 <figcaption className="ib-cap">
                                     <b>{certificate.title}</b>

@@ -2,6 +2,7 @@ import Sheet from "./Sheet";
 import { ArrowIcon } from "./ProjectCover";
 import { trackLink } from "../analytics/track";
 import StatusDot from "./StatusDot";
+import FadeImg from "./FadeImg";
 
 // ============================================================
 // PROJECT DEEP-DIVE (spec §11)
@@ -95,7 +96,7 @@ function ProjectSheet({ project, projects = [], onClose, onOpen }) {
                         <div className="ps-shots">
                             {(section.images || []).filter(Boolean).map((src, j) => (
                                 <a key={j} className="ib-obj ps-shot" href={src} target="_blank" rel="noreferrer" data-tag="View">
-                                    <img src={src} alt={`${project.name} screenshot ${i + 1}.${j + 1}`} loading="lazy" />
+                                    <FadeImg src={src} alt={`${project.name} screenshot ${i + 1}.${j + 1}`} />
                                 </a>
                             ))}
                         </div>

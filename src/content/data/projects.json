@@ -10,7 +10,7 @@
                     "github": "https://github.com/KNales179/toda-go-frontend2",
                     "liveLink": "",
                     "demoLink": "",
-                    "image": "projects/TodaGo.jpg",
+                    "image": "projects/TodaGo.webp",
                     "technologies": [
                               "React Native",
                               "Expo",
@@ -83,7 +83,7 @@
                     "github": "https://github.com/KNales179/TODAGO-Admin",
                     "liveLink": "",
                     "demoLink": "",
-                    "image": "projects/TodaGoAdmin.jpg",
+                    "image": "projects/TodaGoAdmin.webp",
                     "technologies": [
                               "React",
                               "Node.js",
@@ -123,7 +123,7 @@
                     "descriptions": [
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Home.png"
+                                                  "Manus/TodaGoAdmin/Home.webp"
                                         ],
                                         "texts": [
                                                   "The Dashboard provides administrators with a centralized overview of the TODA-Go platform, presenting key information about registered drivers, passengers, trips, driver activity, and passenger reports. The page gives administrators a quick view of the current state of the platform without requiring them to open each management section individually.",
@@ -133,7 +133,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Live.png"
+                                                  "Manus/TodaGoAdmin/Live.webp"
                                         ],
                                         "texts": [
                                                   "The Live Monitor page provides administrators with a real-time overview of active TODA-Go operations. It combines a live map with current driver locations, TODA locations, and ongoing booking transactions, allowing administrators to monitor activity across the platform from a single interface.",
@@ -143,8 +143,8 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Driver.png",
-                                                  "Manus/TodaGoAdmin/Passenger.png"
+                                                  "Manus/TodaGoAdmin/Driver.webp",
+                                                  "Manus/TodaGoAdmin/Passenger.webp"
                                         ],
                                         "texts": [
                                                   "The Drivers and Passengers pages provide administrators with centralized tools for managing the users of the TODA-Go platform. Both pages use searchable and paginated records to allow administrators to locate accounts efficiently while providing access to detailed user information and account management actions.",
@@ -154,7 +154,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Trips.png"
+                                                  "Manus/TodaGoAdmin/Trips.webp"
                                         ],
                                         "texts": [
                                                   "The Trips page provides administrators with a centralized view of TODA-Go booking and trip records. It brings together pending, accepted, enroute, canceled, and completed transactions in a single table, allowing administrators to review the history and current state of passenger bookings without switching between different management sections.",
@@ -164,7 +164,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Configure.png"
+                                                  "Manus/TodaGoAdmin/Configure.webp"
                                         ],
                                         "texts": [
                                                   "The Configuration Panel provides administrators with centralized controls for managing configurable aspects of the TODA-Go platform. The page brings together fare configuration, tricycle scheduling, TODA location management, and administrative development utilities, allowing system settings and operational data to be maintained from a single interface.",
@@ -174,8 +174,8 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TodaGoAdmin/Report.png",
-                                                  "Manus/TodaGoAdmin/Appeal.png"
+                                                  "Manus/TodaGoAdmin/Report.webp",
+                                                  "Manus/TodaGoAdmin/Appeal.webp"
                                         ],
                                         "texts": [
                                                   "The Reports & Feedback and Appeals pages provide administrators with tools for reviewing passenger-submitted concerns, service feedback, and user appeals related to account restrictions. These pages centralize records that require administrative review and provide the appropriate actions for resolving reports, communicating with users, applying restrictions, and processing appeals.",
@@ -197,7 +197,7 @@
                     "github": "https://github.com/KNales179/TIRS-Frontend",
                     "liveLink": "",
                     "demoLink": "https://youtu.be/hs3MF7IALmQ",
-                    "image": "projects/TIRS.jpg",
+                    "image": "projects/TIRS.webp",
                     "technologies": [
                               "React",
                               "Node.js",
@@ -235,7 +235,7 @@
                     "descriptions": [
                               {
                                         "images": [
-                                                  "Manus/TIRS/Home.png"
+                                                  "Manus/TIRS/Home.webp"
                                         ],
                                         "texts": [
                                                   "The Dashboard provides an overview of the Tricycle Integrated Records System, giving administrators a centralized view of driver records, violation activity, and compliance-related information.",
@@ -245,7 +245,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TIRS/Profile.png"
+                                                  "Manus/TIRS/Profile.webp"
                                         ],
                                         "texts": [
                                                   "The Profile Pages provide a centralized interface for managing driver, colorum, and enforcer records within the Tricycle Integrated Records System. Administrators can switch between the different profile categories to view the records relevant to each group.",
@@ -255,8 +255,8 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TIRS/Driver.png",
-                                                  "Manus/TIRS/Colorum.png"
+                                                  "Manus/TIRS/Driver.webp",
+                                                  "Manus/TIRS/Colorum.webp"
                                         ],
                                         "texts": [
                                                   "The Driver and Colorum Information pages provide a detailed view of an individual driver record, including personal information, contact details, classification, profile photo, and associated vehicle records. The same interface adapts to the driver's classification, with franchised drivers displaying their TODA and franchise information while Colorum profiles focus on their vehicle records.",
@@ -266,7 +266,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TIRS/Violation.png"
+                                                  "Manus/TIRS/Violation.webp"
                                         ],
                                         "texts": [
                                                   "The Violations page serves as the main interface for recording, reviewing, and managing apprehension records within the Tricycle Integrated Records System. Administrators can view violation records with their ticket number, violation code, violation details, apprehension date, violator, classification, official penalty, payment information, assigned enforcers, and current processing status.",
@@ -276,7 +276,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/TIRS/Settings2.png"
+                                                  "Manus/TIRS/Settings2.webp"
                                         ],
                                         "texts": [
                                                   "The System Configuration page serves as the central configuration area of the Tricycle Integrated Records System. It provides administrators with tools for managing system-wide configuration, violation types and penalties, incentive rates, and the barangay and TODA directory.",
@@ -342,7 +342,7 @@
                     "descriptions": [
                               {
                                         "images": [
-                                                  "Manus/FareCheck/Map.jpg"
+                                                  "Manus/FareCheck/Map.webp"
                                         ],
                                         "texts": [
                                                   "The Map page provides the main interface for selecting the origin and destination of a tricycle trip within Lucena City. Users can manually set their starting point and destination through the offline map or available location search, allowing the application to determine the trip without requiring an active internet connection or GPS for the selected starting point.",
@@ -352,7 +352,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/FareCheck/FareCheck.jpg"
+                                                  "Manus/FareCheck/FareCheck.webp"
                                         ],
                                         "texts": [
                                                   "The FareCheck page calculates the estimated tricycle fare based on the route selected from the map. Users can choose between the applicable Regular and Special fare types and indicate whether the passenger is eligible for the available discount. These selections determine which fare rules are applied to the calculated trip.",
@@ -362,7 +362,7 @@
                               },
                               {
                                         "images": [
-                                                  "Manus/FareCheck/FareMatrix.jpg"
+                                                  "Manus/FareCheck/FareMatrix.webp"
                                         ],
                                         "texts": [
                                                   "The Fare Matrix page provides users with the official reference information used by FareCheck Lucena when calculating tricycle fares. It presents the applicable fare rates and explains the basic computation used to determine the passenger's fare based on the distance of the trip.",
@@ -384,7 +384,7 @@
                     "github": "https://github.com/KNales179/portfolio-Nales",
                     "liveLink": "",
                     "demoLink": "",
-                    "image": "projects/PersonalPortfolio/portfolio-home.png",
+                    "image": "projects/PersonalPortfolio/portfolio-home.webp",
                     "technologies": [
                               "React",
                               "Vite",
@@ -429,7 +429,7 @@
                                                   "A side navigation stays on every page. The site switches between light and dark with an animated transition, and its motion adapts to the device: full animation where the device can handle it, lighter effects where it can't, and none for visitors who prefer reduced motion."
                                         ],
                                         "images": [
-                                                  "projects/PersonalPortfolio/portfolio-home.png"
+                                                  "projects/PersonalPortfolio/portfolio-home.webp"
                                         ]
                               },
                               {
@@ -438,7 +438,7 @@
                                                   "Each project opens into its own deep-dive, with screenshots, what it does, what I learned, the challenges, and links to the live site or a demo where there is one."
                                         ],
                                         "images": [
-                                                  "projects/PersonalPortfolio/portfolio-projects.png"
+                                                  "projects/PersonalPortfolio/portfolio-projects.webp"
                                         ]
                               },
                               {
@@ -446,7 +446,7 @@
                                                   "The Certificates page lists the courses and credentials I have earned, each with the organisation that issued it and a way to check it at the source."
                                         ],
                                         "images": [
-                                                  "projects/PersonalPortfolio/portfolio-certificates.png"
+                                                  "projects/PersonalPortfolio/portfolio-certificates.webp"
                                         ]
                               },
                               {
@@ -454,7 +454,7 @@
                                                   "The About page gives a closer look at who I am beyond the projects: my portrait, what I focus on as a developer, my strengths, awards and hobbies, and my résumé to download."
                                         ],
                                         "images": [
-                                                  "projects/PersonalPortfolio/portfolio-about.png"
+                                                  "projects/PersonalPortfolio/portfolio-about.webp"
                                         ]
                               },
                               {
@@ -469,7 +469,7 @@
                                                   "Each style has its own layout on every page, its own interaction, and its own way of switching between light and dark. A visitor can try one, adjust its colours and fonts, share a link to it, or apply it to the whole site with an animated transition."
                                         ],
                                         "images": [
-                                                  "projects/PersonalPortfolio/portfolio-styles.png"
+                                                  "projects/PersonalPortfolio/portfolio-styles.webp"
                                         ]
                               }
                     ],
@@ -486,7 +486,7 @@
                     "github": "https://github.com/KNales179/FiCo",
                     "liveLink": "https://fi-co-tau.vercel.app/welcome",
                     "demoLink": "https://fi-co-tau.vercel.app/login",
-                    "image": "projects/Fico/fico-welcome.png",
+                    "image": "projects/Fico/fico-welcome.webp",
                     "technologies": [
                               "React",
                               "TypeScript",
@@ -541,7 +541,7 @@
                     "descriptions": [
                               {
                                         "images": [
-                                                  "projects/Fico/fico-dashboard.png"
+                                                  "projects/Fico/fico-dashboard.webp"
                                         ],
                                         "texts": [
                                                   "The Dashboard is the everyday landing screen — account balances (grouped by currency for anyone running mixed-currency accounts), the current bill reminders, and Quick Add for fast entry: an amount, a short title, and a pay source, with category and details staying optional.",
@@ -551,7 +551,7 @@
                               },
                               {
                                         "images": [
-                                                  "projects/Fico/fico-to-buy.png"
+                                                  "projects/Fico/fico-to-buy.webp"
                                         ],
                                         "texts": [
                                                   "The Shopping page turns a shopping trip into a real plan instead of a mental list — create a list, optionally give it a budget, and add items with a planned price that's auto-suggested from that same item's last known price.",
@@ -561,7 +561,7 @@
                               },
                               {
                                         "images": [
-                                                  "projects/Fico/fico-bills.png"
+                                                  "projects/Fico/fico-bills.webp"
                                         ],
                                         "texts": [
                                                   "Bills doesn't force every obligation into the same shape: a bill can be due on a fixed day every month or year, due on an explicit list of irregular dates (a tuition bill due on whatever dates the school sets each term), or have no fixed date at all — a gas refill bought only when it runs out, tracked with full payment history but no due date to satisfy.",
@@ -571,7 +571,7 @@
                               },
                               {
                                         "images": [
-                                                  "projects/Fico/fico-budget.png"
+                                                  "projects/Fico/fico-budget.webp"
                                         ],
                                         "texts": [
                                                   "Budget projects a chosen period's income against everything already spoken for: the bills due in that period (including an overdue one, if it should count), and any other one-off planned expenses entered by hand.",
@@ -581,7 +581,7 @@
                               },
                               {
                                         "images": [
-                                                  "projects/Fico/fico-analytics.png"
+                                                  "projects/Fico/fico-analytics.webp"
                                         ],
                                         "texts": [
                                                   "Analytics summarizes a chosen period — this month, last month, a custom range — into income, expenses, net, and spending broken down by category, so where the money actually went is visible at a glance instead of buried in a transaction list.",
@@ -595,8 +595,8 @@
                                                   "Motion is built with GSAP: the sign-in showcase, the charts, collapsible cards and the install prompt all animate, kept light so the numbers stay the focus."
                                         ],
                                         "images": [
-                                                  "projects/Fico/fico-appearance.png",
-                                                  "projects/Fico/fico-every-screen.png"
+                                                  "projects/Fico/fico-appearance.webp",
+                                                  "projects/Fico/fico-every-screen.webp"
                                         ]
                               },
                               {
@@ -643,7 +643,7 @@
                     "github": "",
                     "liveLink": "https://resolve-uk-ten.vercel.app/",
                     "demoLink": "https://resolve-uk-ten.vercel.app/app/sign-in",
-                    "image": "projects/Resolve/resolve-landing.png",
+                    "image": "projects/Resolve/resolve-landing.webp",
                     "technologies": [
                               "React",
                               "TypeScript",
@@ -680,10 +680,10 @@
                                                   "It also shows the other people who can help: community groups that clean up together, and, on private land, the landowner whose job it is to clear it."
                                         ],
                                         "images": [
-                                                  "projects/Resolve/resolve-problems.png",
-                                                  "projects/Resolve/resolve-community-groups.png",
-                                                  "projects/Resolve/resolve-private-land.png",
-                                                  "projects/Resolve/resolve-fixed.png"
+                                                  "projects/Resolve/resolve-problems.webp",
+                                                  "projects/Resolve/resolve-community-groups.webp",
+                                                  "projects/Resolve/resolve-private-land.webp",
+                                                  "projects/Resolve/resolve-fixed.webp"
                                         ]
                               },
                               {
@@ -692,9 +692,9 @@
                                                   "Each report has its own timeline, and the home feed shows what is happening nearby."
                                         ],
                                         "images": [
-                                                  "projects/Resolve/resolve-app-report.png",
-                                                  "projects/Resolve/resolve-app-home.png",
-                                                  "projects/Resolve/resolve-app-reports.png"
+                                                  "projects/Resolve/resolve-app-report.webp",
+                                                  "projects/Resolve/resolve-app-home.webp",
+                                                  "projects/Resolve/resolve-app-reports.webp"
                                         ]
                               },
                               {
@@ -703,9 +703,9 @@
                                                   "Council and contractor staff claim, acknowledge, schedule and clear reports, reviewers verify or reopen a cleared report, and admins manage councils, contractors and staff accounts."
                                         ],
                                         "images": [
-                                                  "projects/Resolve/resolve-app-map.png",
-                                                  "projects/Resolve/resolve-app-community.png",
-                                                  "projects/Resolve/resolve-app-private-land.png"
+                                                  "projects/Resolve/resolve-app-map.webp",
+                                                  "projects/Resolve/resolve-app-community.webp",
+                                                  "projects/Resolve/resolve-app-private-land.webp"
                                         ]
                               },
                               {
@@ -714,7 +714,7 @@
                                                   "The demo runs on sample data stored only in your browser, and nothing is sent. Use \"View as\" in the banner at the top to see the app as a Resident, a Community group, Staff or an Admin. \"Leave demo\" takes you back to the sign-in page, and \"Create an account\" starts a real one."
                                         ],
                                         "images": [
-                                                  "projects/Resolve/resolve-sign-in.png"
+                                                  "projects/Resolve/resolve-sign-in.webp"
                                         ]
                               }
                     ],

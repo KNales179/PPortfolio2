@@ -13,7 +13,7 @@ import { trackInteraction } from "../analytics/track";
 // strengths, awards and hobbies as ruled rows.
 // ============================================================
 
-const PORTRAIT = `${import.meta.env.BASE_URL}Ivhel_Nales_3R.jpg`;
+const PORTRAIT = `${import.meta.env.BASE_URL}Ivhel_Nales_3R.webp`;
 
 const DownloadIcon = () => (
     <svg className="ico ico-down" viewBox="0 0 24 24" aria-hidden="true">

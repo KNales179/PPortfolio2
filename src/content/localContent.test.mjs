@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
     CONTENT_KEYS, EMPTY_CONTENT, validateContent, validateProjects,
-    toContent, toProjects, retired, RETIRED_MESSAGE, withBase,
+    toContent, toProjects, retired, RETIRED_MESSAGE, withBase, imageSize,
 } from "./localContent.js";
 
 const readData = (name) => JSON.parse(readFileSync(new URL(`./data/${name}`, import.meta.url), "utf8"));
@@ -111,4 +111,15 @@ test("local image paths get the site base, so they load from any page address", 
 test("a missing base falls back to the root", () => {
     assert.equal(withBase({ image: "certificates/a.png" }).image, "/certificates/a.png");
     assert.equal(withBase({ image: "certificates/a.png" }, "/site").image, "/site/certificates/a.png");
+});
+
+
+test("imageSize finds an image's width and height whatever base is in front of it", () => {
+    const sizes = { "certificates/Ethical_hacker.webp": [1084, 840] };
+    assert.deepEqual(imageSize("/portfolio-Nales/certificates/Ethical_hacker.webp", sizes), { width: 1084, height: 840 });
+    assert.deepEqual(imageSize("/certificates/Ethical_hacker.webp", sizes), { width: 1084, height: 840 });
+    assert.deepEqual(imageSize("certificates/Ethical_hacker.webp", sizes), { width: 1084, height: 840 });
+    assert.deepEqual(imageSize("/portfolio-Nales/certificates/Unknown.webp", sizes), {});
+    assert.deepEqual(imageSize("https://res.cloudinary.com/demo/certificates/Ethical_hacker.webp", sizes), {});
+    assert.deepEqual(imageSize("", sizes), {});
 });

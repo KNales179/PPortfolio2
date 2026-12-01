@@ -1,3 +1,4 @@
+import FadeImg from "./FadeImg";
 import StatusDot from "./StatusDot";
 import { STATUS_LABEL, statusKey } from "./projectStatus";
 
@@ -38,7 +39,7 @@ function ProjectCover({ project, tone = "", className = "", speed, strike = fals
                 {/* the tag is for the eye; the caption says the status after the name */}
                 {caption && <StatusDot status={project.status} className="ib-cover-status" aria-hidden="true" />}
                 {project.cover ? (
-                    <img src={project.cover} alt="" loading="lazy" />
+                    <FadeImg src={project.cover} />
                 ) : (
                     <span className="t" aria-hidden={caption ? true : undefined}>
                         {unbreakable(project.name)}

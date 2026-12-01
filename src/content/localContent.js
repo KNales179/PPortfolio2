@@ -178,3 +178,14 @@ export const withBase = (data, base = "/") => {
     };
     return walk(data);
 };
+
+
+// An image's natural width and height from the sizes list
+// (data/imageSizes.json), so a frame can hold the image's shape
+// before it loads. Matches with any site base in front; images on
+// other hosts are not in the list.
+export const imageSize = (src, sizes) => {
+    if (!src || /^[a-z][a-z0-9+.-]*:/i.test(src)) return {};
+    const key = Object.keys(sizes).find((path) => src === path || src.endsWith(`/${path}`));
+    return key ? { width: sizes[key][0], height: sizes[key][1] } : {};
+};

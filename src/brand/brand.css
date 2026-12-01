@@ -156,6 +156,16 @@ html:has(.ib) body {
 .ib :where(.pw) { cursor: auto; }
 
 
+/* ---------- images that fade in once loaded (FadeImg) ---------- */
+.ib .ib-fade-img {
+    opacity: 0;
+    background: color-mix(in srgb, var(--ib-ink) 6%, transparent);
+    transition: opacity 0.45s ease;
+}
+.ib .ib-fade-img.is-ready { opacity: 1; background: none; }
+@media (prefers-reduced-motion: reduce) { .ib .ib-fade-img { transition: none; } }
+
+
 /* ---------- the eye-bell ---------- */
 
 .ib svg.ib-mark { display: block; width: 100%; height: auto; overflow: hidden; }

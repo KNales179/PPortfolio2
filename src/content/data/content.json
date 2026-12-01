@@ -194,7 +194,7 @@
       "title": "Introduction to Cybersecurity",
       "issuer": "Cisco",
       "verifyUrl": "https://www.credly.com/badges/1684af74-8fc0-4df3-8d9e-37d20b80b174",
-      "image": "certificates/Cybersecurity_intro.png",
+      "image": "certificates/Cybersecurity_intro.webp",
       "order": 1
     },
     {
@@ -202,7 +202,7 @@
       "title": "Ethical Hacker",
       "issuer": "Cisco",
       "verifyUrl": "https://www.credly.com/badges/f1498d56-a6c0-4009-954f-d8fea6586fd1",
-      "image": "certificates/Ethical_hacker.png",
+      "image": "certificates/Ethical_hacker.webp",
       "order": 2
     },
     {
@@ -210,7 +210,7 @@
       "title": "Networking Basics",
       "issuer": "Cisco",
       "verifyUrl": "https://www.credly.com/badges/453b327a-9810-4a01-b85f-e1ffc5c6ae60",
-      "image": "certificates/Networking_basics.png",
+      "image": "certificates/Networking_basics.webp",
       "order": 3
     },
     {
@@ -218,7 +218,7 @@
       "title": "Python Developer",
       "issuer": "SoloLearn",
       "verifyUrl": "https://www.sololearn.com/certificates/CC-YIFBLQFD",
-      "image": "certificates/PythonDev.jpg",
+      "image": "certificates/PythonDev.webp",
       "order": 4
     }
   ],
