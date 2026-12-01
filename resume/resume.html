@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vhenn Ivhel Angelo L. Nales — Resume</title>
+<!--
+  MY RESUME, the editable version.
+  Edit the text below, then run:   npm run resume
+  That prints this page to public/Nales_Ivhel_Resume.pdf, the file the
+  portfolio's "Resume" button links to. Open this file in a browser to
+  preview it; it is laid out as one A4 page.
+-->
+<style>
+@font-face {
+    font-family: "Archivo";
+    src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Archivo";
+    src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-italic.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: italic;
+}
+
+@page { size: A4; margin: 11mm 14mm 10mm; }
+
+:root {
+    --ink: #1F1D24;
+    --muted: #4A4752;
+    --rule: #1343BF;
+}
+
+* { box-sizing: border-box; }
+html { background: #E9E8EE; }
+body {
+    margin: 0;
+    font-family: "Archivo", "Segoe UI", system-ui, sans-serif;
+    font-size: 9.9pt;
+    line-height: 1.33;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* on screen: a sheet of paper; in print: just the page */
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 11mm 14mm 10mm;
+    background: #fff;
+    box-shadow: 0 6px 30px rgb(0 0 0 / 0.15);
+}
+@media print {
+    html { background: none; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+}
+
+a { color: inherit; text-decoration: none; }
+
+header { text-align: center; padding-bottom: 7px; border-bottom: 1.5px solid var(--ink); }
+h1 {
+    margin: 0;
+    font-size: 23pt;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+}
+.title { margin: 2px 0 6px; font-size: 13.5pt; font-weight: 400; letter-spacing: 0.02em; }
+.contact { margin: 0; font-size: 8.6pt; color: var(--muted); }
+.contact span + span::before { content: "|"; margin: 0 6px; color: var(--ink); font-weight: 700; }
+.contact .web { text-decoration: underline; text-underline-offset: 2px; }
+
+section { margin-top: 8px; }
+h2 {
+    margin: 0 0 4px;
+    padding-bottom: 2px;
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    border-bottom: 1.2px solid var(--rule);
+}
+
+p { margin: 0; }
+.summary { text-align: justify; }
+
+ul { margin: 0; padding-left: 17px; }
+li { margin: 0; padding-left: 2px; }
+li::marker { font-size: 0.8em; }
+
+.item + .item { margin-top: 5px; }
+.item-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.item-head b { font-weight: 700; }
+.item-head .when { font-style: italic; white-space: nowrap; }
+.role { font-style: italic; font-size: 9.2pt; color: var(--muted); }
+.item ul { margin-top: 1px; font-size: 9.2pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+    <header>
+        <h1>VHENN IVHEL ANGELO L. NALES</h1>
+        <p class="title">FULL-STACK &amp; MOBILE APP DEVELOPER</p>
+        <p class="contact">
+            <span>Lucena City, Quezon</span>
+            <span><a href="tel:+639543305828">+63 954 330 5828</a></span>
+            <span><a href="mailto:ibelldev179@gmail.com">ibelldev179@gmail.com</a></span>
+            <span><a class="web" href="https://nales-portfolio-v2.vercel.app/#/">nales-portfolio-v2.vercel.app</a></span>
+        </p>
+    </header>
+
+    <section>
+        <h2>Profile Summary</h2>
+        <p class="summary">
+            Information Technology graduate with hands-on experience in full-stack web and mobile application
+            development through internship, capstone work, and personal projects. Experienced in developing
+            applications using React, React Native, Node.js, Express.js, MongoDB, TypeScript, and related technologies.
+            Contributed to real-world transportation systems, including a mobile ride-hailing application and a
+            web-based tricycle records management system. Experienced in frontend and backend development, database
+            management, API integration, system testing, troubleshooting, and data management. A fast learner and
+            adaptable developer seeking an opportunity to contribute technical skills while continuing to grow in a
+            professional development environment.
+        </p>
+    </section>
+
+    <section>
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>Languages: TypeScript, JavaScript, SQL, Python</li>
+            <li>Frameworks: React, React Native, Node.js, Express.js, Vite, Expo, NativeWind, Django</li>
+            <li>Databases &amp; Storage: MongoDB, MongoDB Atlas, MySQL, PostgreSQL, SQLite, AsyncStorage</li>
+            <li>Tools &amp; Platforms: Git, GitHub, Figma, Cloudinary, Render, Microsoft Office</li>
+            <li>Core Skills: Full-Stack Development, Mobile App Development, Database Management, System Testing,
+                Troubleshooting, UI/UX Design, Data Management, Cybersecurity Fundamentals</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+
+        <div class="item">
+            <div class="item-head">
+                <b>TODA-GO Mobile — Tricycle Ride-Hailing and Dispatch Application</b>
+                <span class="when">2025 - 2026</span>
+            </div>
+            <p class="role">Capstone Project - Full-stack Developer</p>
+            <ul>
+                <li>Designed and developed a full-stack tricycle transportation platform consisting of a React Native mobile
+                    application for passengers and drivers and a web-based administrative system for transportation management.</li>
+                <li>Designed the UI/UX and implemented core features including ride booking, location-based services, ride
+                    management, real-time communication, and administrative management of drivers, vehicles, franchises, and
+                    violations.</li>
+                <li>Developed the backend APIs, database architecture, and system integrations, while collaborating with the TFRO
+                    through multiple presentations and consultations to gather requirements and translate their operational needs
+                    into functional system features.</li>
+            </ul>
+        </div>
+
+        <div class="item">
+            <div class="item-head">
+                <b>TIRS — Tricycle Integrated Records System</b>
+                <span class="when">2026</span>
+            </div>
+            <p class="role">Intern - Full-stack Developer</p>
+            <ul>
+                <li>Designed and developed a full-stack web-based records and transaction management system for TFRO's tricycle
+                    regulatory operations.</li>
+                <li>Designed the system UI/UX and implemented administrative workflows for managing driver, vehicle, franchise,
+                    violation, impoundment, enforcer, and transaction records.</li>
+                <li>Developed backend APIs, database architecture, and document/image management functionality to support
+                    centralized transportation records and administrative operations.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <div class="item">
+            <div class="item-head">
+                <b>Bachelor of Science in Information Technology</b>
+                <span class="when">Graduated 2026</span>
+            </div>
+            <p class="role">Dalubhasaan ng Lungsod ng Lucena — Lucena City, Philippines</p>
+            <ul>
+                <li>Relevant Coursework: Object-Oriented Programming, Database Management Systems (PostgreSQL), Web
+                    Development (React &amp; Django), Mobile Application Development (React Native), Data Analytics (Python &amp;
+                    Jupyter Notebook), Network Security, Systems Analysis and Design</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Certifications &amp; Awards</h2>
+        <ul>
+            <li>Networking Basics — Cisco — Dec. 10, 2025</li>
+            <li>Ethical Hacker — Cisco — May 2, 2025</li>
+            <li>Introduction to Cybersecurity — Cisco — Dec. 2, 2024</li>
+            <li>Social Impact / Tech for Good Award — Capstone</li>
+            <li>Most Improved Student — BSIT Department</li>
+            <li>Research Presenter, DLL: Paghimay 2026 Research Congress</li>
+        </ul>
+    </section>
+
+</div>
+</body>
+</html>

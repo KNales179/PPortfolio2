@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "test": "node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.mjs\"",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "resume": "node scripts/resume-pdf.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

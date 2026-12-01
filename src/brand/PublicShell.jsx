@@ -7,6 +7,9 @@ import SiteFooter from "./SiteFooter";
 import BrandIntro from "./BrandIntro";
 import { startTierProbe } from "./tier";
 import { finishThemeSwitch } from "./themeSwitch";
+import { startWarmup } from "./warmup";
+import { usePortfolioContent } from "../content/usePortfolioContent";
+import { useProjects } from "../content/useProjects";
 
 import "./brand.css";
 import "./nav.css";
@@ -54,6 +57,14 @@ function PublicShell({ children }) {
     useEffect(() => {
         startTierProbe();
     }, []);
+
+    // The other pages' images (and the Styles code) load quietly in
+    // the background, so opening a page shows it at once.
+    const { content } = usePortfolioContent();
+    const { projects } = useProjects();
+    useEffect(() => {
+        startWarmup(content, projects);
+    }, [content, projects]);
 
     // A new page starts at the top, and a theme switch still
     // running jumps to its end.
