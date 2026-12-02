@@ -676,20 +676,22 @@
                     "descriptions": [
                               {
                                         "texts": [
-                                                  "The public website explains the problem and the idea. Fly-tipping, potholes, graffiti, abandoned vehicles and damaged infrastructure wear a place down, and reporting them often feels like reporting into a void. Resolve keeps a plain record of each problem from reported to fixed.",
-                                                  "It also shows the other people who can help: community groups that clean up together, and, on private land, the landowner whose job it is to clear it."
+                                                  "The public website explains the problem and the idea. Fly-tipping, potholes, graffiti, abandoned vehicles and damaged infrastructure wear a place down, and reporting them often feels like reporting into a void. Resolve keeps a plain record of each problem from reported to fixed, and backs the case with official figures, such as the 1.26 million fly-tipping incidents English councils dealt with in 2024/25.",
+                                                  "It also shows the other people who can help: community groups that clean up together, and, on private land, the landowner, who can ask licensed clearance companies for quotes through the Commercial page.",
+                                                  "Resolve works on phones, tablets and computers, follows the device's light or dark setting, and can be installed like an app."
                                         ],
                                         "images": [
-                                                  "projects/Resolve/resolve-problems.webp",
+                                                  "projects/Resolve/resolve-why.webp",
                                                   "projects/Resolve/resolve-community-groups.webp",
-                                                  "projects/Resolve/resolve-private-land.webp",
-                                                  "projects/Resolve/resolve-fixed.webp"
+                                                  "projects/Resolve/resolve-commercial.webp",
+                                                  "projects/Resolve/resolve-about.webp",
+                                                  "projects/Resolve/resolve-devices.webp"
                                         ]
                               },
                               {
                                         "texts": [
                                                   "In the app, reporting takes a minute: choose what kind of problem it is, add a photo and a short description, and the map finds where you are, with a pin you can drag to the exact spot. Before a report is sent, Resolve checks whether someone has already reported the same problem, so people can back an existing report instead of adding a duplicate.",
-                                                  "Each report has its own timeline, and the home feed shows what is happening nearby."
+                                                  "Each report has its own timeline. The home feed shows what is happening nearby, including stories people post about a report, which appear publicly once an admin approves them. People can comment on and thank posts, and follow a report to be told when it moves on."
                                         ],
                                         "images": [
                                                   "projects/Resolve/resolve-app-report.webp",
@@ -699,13 +701,14 @@
                               },
                               {
                                         "texts": [
-                                                  "The map shows reports across the country, the Community section lets people find or join a local group and offer a report to them as a job, and Private land handles clearance requests and quotes from licensed clearance companies.",
-                                                  "Council and contractor staff claim, acknowledge, schedule and clear reports, reviewers verify or reopen a cleared report, and admins manage councils, contractors and staff accounts."
+                                                  "The map shows reports across the country, along with the areas that community groups and clearance companies cover. The Community section lets people find or join a local group and offer a report to them as a job, and Private land handles clearance requests and quotes from licensed clearance companies.",
+                                                  "Council and contractor staff work from a queue that shows what is waiting to be claimed, what is overdue and how long reports take to clear. They claim, acknowledge, schedule and clear reports, reviewers verify or reopen a cleared report, and admins manage councils, contractors and staff accounts."
                                         ],
                                         "images": [
                                                   "projects/Resolve/resolve-app-map.webp",
                                                   "projects/Resolve/resolve-app-community.webp",
-                                                  "projects/Resolve/resolve-app-private-land.webp"
+                                                  "projects/Resolve/resolve-app-private-land.webp",
+                                                  "projects/Resolve/resolve-app-staff.webp"
                                         ]
                               },
                               {
