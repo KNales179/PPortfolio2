@@ -7,7 +7,9 @@
 
 /* ---------- hero ---------- */
 
-.ib-page .h-hero { position: relative; overflow: hidden; padding-top: clamp(40px, 8vw, 104px); }
+/* padding-bottom: room for the tilted strip's lower corner, so the hero's
+   overflow: hidden doesn't cut it flat */
+.ib-page .h-hero { position: relative; overflow: hidden; padding-top: clamp(40px, 8vw, 104px); padding-bottom: calc(2.2vw + 8px); }
 
 .ib-page .h-cols {
     position: absolute;
@@ -263,7 +265,8 @@
 .ib-page .h-band > .ib-wrap { padding-block: clamp(56px, 8vw, 104px); }
 .ib-page .h-band :focus-visible { outline-color: currentColor; }
 
-.ib-page .h-play { background: var(--ib-ink); color: var(--ib-bg); }
+/* padding-bottom: room for the tilted presets strip's lower corner (see .h-hero) */
+.ib-page .h-play { background: var(--ib-ink); color: var(--ib-bg); padding-bottom: calc(2.6vw + 8px); }
 
 .ib-page .h-giant {
     font-family: var(--ib-f-display);
