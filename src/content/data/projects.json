@@ -614,22 +614,69 @@
                     "id": "6aa1c4703d8c46b918d0b627",
                     "slug": "beya",
                     "name": "BEYA",
-                    "type": "AI-Powered Teacher Academic Assistance Application",
-                    "description": "A teacher-focused application designed to help educators better observe and understand student progress through academic data while reducing repetitive work through examinations, grading, student records, sections, and customizable academic management. An AI assistant helps teachers interpret academic information, identify student performance patterns, and provide useful insights to support more informed teaching and student monitoring.",
-                    "layout": "portrait",
-                    "status": "planned",
+                    "type": "Teaching Companion for DepEd Teachers",
+                    "description": "BEYA (Bridging Education, Your Assistant) is a teaching companion for Philippine DepEd teachers. It keeps classes, learners, scores and attendance in one place, works out grades with each teacher's own grading rules, and shows what needs attention: missing scores, attendance not taken, and learners below passing. Learner records stay private, and no outside AI service ever sees them.",
+                    "layout": "landscape",
+                    "status": "incomplete",
                     "github": "",
-                    "liveLink": "",
+                    "liveLink": "https://beya-delta.vercel.app/",
                     "demoLink": "",
-                    "image": "",
-                    "technologies": [],
+                    "image": "projects/BEYA/beya-dashboard.webp",
+                    "technologies": [
+                              "React",
+                              "TypeScript",
+                              "Vite",
+                              "Tailwind CSS",
+                              "React Router",
+                              "GSAP",
+                              "IndexedDB",
+                              "Vitest",
+                              "Node.js",
+                              "Express",
+                              "MongoDB (planned)"
+                    ],
                     "notes": {
                               "learned": [],
                               "challenges": [],
-                              "technical": [],
+                              "technical": [
+                                        "The grading engine is tested rule by rule against the DepEd method.",
+                                        "Prototype 1 keeps its data in the browser (IndexedDB), and a shared device keeps nothing after sign-out.",
+                                        "The frontend is hosted on Vercel; the Express and TypeScript backend is planned for Render."
+                              ],
                               "reflection": []
                     },
-                    "descriptions": [],
+                    "descriptions": [
+                              {
+                                        "texts": [
+                                                  "Prototype 1 runs entirely in the browser on sample data. Open the demo and you are signed in as Ma'am Bea, a sample teacher with four classes. Nothing is sent to a server yet; the backend comes in Prototype 2.",
+                                                  "The dashboard shows the day at a glance: classes today, learners, scores missing and learners below passing, with a list of what needs attention and the next class. Classes lists each class with its schedule, room, average and quick links to the roster, gradebook and attendance."
+                                        ],
+                                        "images": [
+                                                  "projects/BEYA/beya-dashboard.webp",
+                                                  "projects/BEYA/beya-classes.webp"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "The gradebook works with DepEd, CHED or custom grading, with scores, weights and decimals set per class. A missing score is a reminder, never a silent zero, and grades never change without the teacher.",
+                                                  "The timeline shows classes by day, week or month, and a task can be scored for the whole class straight from its day. Attendance is taken for each meeting, and past days can be looked back on."
+                                        ],
+                                        "images": [
+                                                  "projects/BEYA/beya-gradebook.webp",
+                                                  "projects/BEYA/beya-timeline.webp",
+                                                  "projects/BEYA/beya-attendance.webp"
+                                        ]
+                              },
+                              {
+                                        "texts": [
+                                                  "Analytics covers classes, subjects and learners: trends, grade bands, attendance by day, and attendance against grades. Every number comes only from recorded scores and attendance, so each one can be traced.",
+                                                  "Teachers can switch between light and dark, and choose any accent colour, a reading font and a text size. BEYA's own assistant is coming next."
+                                        ],
+                                        "images": [
+                                                  "projects/BEYA/beya-analytics.webp"
+                                        ]
+                              }
+                    ],
                     "order": 8
           },
           {

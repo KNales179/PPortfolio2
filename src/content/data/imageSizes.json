@@ -87,9 +87,29 @@
         1600,
         1129
     ],
-    "projects/FareCheck.webp": [
-        903,
-        2000
+    "projects/BEYA/beya-analytics.webp": [
+        1600,
+        758
+    ],
+    "projects/BEYA/beya-attendance.webp": [
+        1600,
+        757
+    ],
+    "projects/BEYA/beya-classes.webp": [
+        1600,
+        759
+    ],
+    "projects/BEYA/beya-dashboard.webp": [
+        1600,
+        758
+    ],
+    "projects/BEYA/beya-gradebook.webp": [
+        1600,
+        759
+    ],
+    "projects/BEYA/beya-timeline.webp": [
+        1600,
+        758
     ],
     "projects/Fico/fico-analytics.webp": [
         1600,
@@ -187,21 +207,9 @@
         1600,
         757
     ],
-    "projects/Resolve/resolve-fixed.webp": [
-        1600,
-        758
-    ],
     "projects/Resolve/resolve-landing.webp": [
         1600,
         756
-    ],
-    "projects/Resolve/resolve-private-land.webp": [
-        1600,
-        759
-    ],
-    "projects/Resolve/resolve-problems.webp": [
-        1600,
-        757
     ],
     "projects/Resolve/resolve-recent.webp": [
         1600,

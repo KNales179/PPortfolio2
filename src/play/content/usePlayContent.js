@@ -36,7 +36,9 @@ const FALLBACK = {
 };
 
 const BASE = import.meta.env?.BASE_URL || "/";
-const asset = (file) => (file ? (/^https?:/.test(file) ? file : `${BASE}${file.replace(/^\/+/, "")}`) : "");
+// Content paths already carry the site base (see content/withBase), so a
+// path starting with "/" is used as it is; only bare file names get the base.
+const asset = (file) => (file ? (/^(https?:|\/)/.test(file) ? file : `${BASE}${file}`) : "");
 
 
 export const usePlayContent = () => {
