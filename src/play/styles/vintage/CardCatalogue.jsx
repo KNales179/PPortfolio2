@@ -568,7 +568,7 @@ function Loans() {
                         <li>
                             <b>Copy on request:</b>{" "}
                             <a href={content.resumeHref} download>
-                                résumé (PDF)
+                                resumé (PDF)
                             </a>
                         </li>
                     </ul>

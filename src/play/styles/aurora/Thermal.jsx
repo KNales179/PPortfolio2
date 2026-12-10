@@ -666,7 +666,7 @@ function Report() {
                             <dt>Spec sheet</dt>
                             <dd>
                                 <a href={content.resumeHref} download>
-                                    Résumé (PDF)
+                                    Resumé (PDF)
                                 </a>
                             </dd>
                         </div>

@@ -272,14 +272,14 @@ function Contact() {
                   );
                 })}
 
-                {/* Résumé — a document download, not a contact
+                {/* Resumé — a document download, not a contact
                     channel, so it's set apart from the social/
                     contact links above rather than listed among
                     them. */}
                 <div className="flex items-center gap-3 pt-3">
                   <div className="h-px flex-1 bg-[var(--border)]" />
                   <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--muted)]">
-                    Résumé
+                    Resumé
                   </span>
                   <div className="h-px flex-1 bg-[var(--border)]" />
                 </div>
@@ -296,7 +296,7 @@ function Contact() {
                   className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 py-3 text-sm font-semibold text-[var(--accent)] transition-colors duration-300 hover:border-[var(--accent)]"
                 >
                   <Download size={15} />
-                  Download Résumé
+                  Download Resumé
                 </a>
 
                 <ResumeUploadControl className="pt-1" />

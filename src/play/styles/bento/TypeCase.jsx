@@ -763,7 +763,7 @@ function Galley() {
                             </li>
                         ))}
                         <li>
-                            <span>Résumé</span>
+                            <span>Resumé</span>
                             <a href={content.resumeHref} download>
                                 Download the PDF
                             </a>

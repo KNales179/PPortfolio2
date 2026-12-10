@@ -391,30 +391,20 @@ html:has(.ib) body {
     cursor: url("./cursors/point.svg") 8 7, pointer;
 }
 
-/* blueprint corner guides on hover (§6.6) */
-.ib .ib-obj::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.18s ease;
-    background:
-        linear-gradient(var(--ib-accent), var(--ib-accent)) left top / 14px 1.5px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) left top / 1.5px 14px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) right top / 14px 1.5px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) right top / 1.5px 14px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) left bottom / 14px 1.5px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) left bottom / 1.5px 14px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) right bottom / 14px 1.5px no-repeat,
-        linear-gradient(var(--ib-accent), var(--ib-accent)) right bottom / 1.5px 14px no-repeat;
+/* hover: the picture lifts off the page and casts a solid plate behind it,
+   like a cast object or a print block. The picture is the cover or card
+   inside the link when there is one, otherwise the link itself (a
+   certificate frame, a screenshot), so captions are never boxed in. */
+.ib .ib-obj:not(:has(> .ib-cover, > .pl-cover)),
+.ib .ib-obj > :is(.ib-cover, .pl-cover) {
+    transition: translate 0.22s var(--ib-snap), box-shadow 0.22s var(--ib-snap);
 }
 
-.ib .ib-obj:hover::after,
-.ib .ib-obj:focus-visible::after { opacity: 1; }
-
-.ib .ib-obj .ib-cover { transition: transform 0.24s var(--ib-snap); }
-.ib .ib-obj:hover .ib-cover { transform: scale(1.015); }
+.ib .ib-obj:is(:hover, :focus-visible):not(:has(> .ib-cover, > .pl-cover)),
+.ib .ib-obj:is(:hover, :focus-visible) > :is(.ib-cover, .pl-cover) {
+    translate: -4px -4px;
+    box-shadow: 7px 7px 0 0 var(--ib-accent);
+}
 
 .ib .ib-cap { margin-top: 14px; display: grid; gap: 2px; }
 
@@ -468,6 +458,6 @@ html:has(.ib) body {
 
 
 @media (prefers-reduced-motion: reduce) {
-    .ib .ib-obj .ib-cover, .ib .ib-btn { transition: none; }
+    .ib .ib-obj, .ib .ib-obj > :is(.ib-cover, .pl-cover), .ib .ib-btn { transition: none; }
     .ib-ctag { transition: none; }
 }

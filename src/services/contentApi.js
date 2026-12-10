@@ -242,7 +242,7 @@ export const uploadResume = async (file) => {
     const data = await uploadFile(
         "/api/content/resume",
         form,
-        "Résumé upload failed."
+        "Resumé upload failed."
     );
 
     return data.resumeUrl || "";

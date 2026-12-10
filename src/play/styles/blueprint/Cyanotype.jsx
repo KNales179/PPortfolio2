@@ -536,7 +536,7 @@ function Orders() {
                         <li>
                             <i>A printed catalogue:</i>{" "}
                             <a href={content.resumeHref} download>
-                                the résumé (PDF)
+                                the resumé (PDF)
                             </a>
                         </li>
                     </ul>

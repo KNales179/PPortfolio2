@@ -500,7 +500,7 @@ function PostBox() {
                     ))}
                     <li className="cl-lump cl-clay is-cream">
                         <a href={content.resumeHref} download>
-                            Résumé (PDF)
+                            Resumé (PDF)
                         </a>
                     </li>
                 </ul>

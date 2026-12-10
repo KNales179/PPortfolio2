@@ -567,7 +567,7 @@ function Information() {
                             <a href={content.resumeHref} download>
                                 Download the catalogue
                             </a>{" "}
-                            (résumé, PDF).
+                            (resumé, PDF).
                         </p>
                     </section>
 

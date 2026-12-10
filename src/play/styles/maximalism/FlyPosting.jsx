@@ -114,7 +114,7 @@ function TearOffs({ links, resume }) {
             {resume && (
                 <li>
                     <a href={resume} download>
-                        <b>Résumé</b>
+                        <b>Resumé</b>
                         <span>PDF</span>
                     </a>
                 </li>

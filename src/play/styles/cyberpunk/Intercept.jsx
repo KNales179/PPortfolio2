@@ -746,7 +746,7 @@ function CallIn() {
                             <span className="ic-ch-f">PDF</span>
                             <b>Station kit</b>
                             <a href={content.resumeHref} download>
-                                Résumé
+                                Resumé
                             </a>
                         </li>
                     </ul>

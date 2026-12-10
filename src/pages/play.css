@@ -79,10 +79,6 @@
 .ib-page .pl-cap .pl-sig { font-size: 0.86rem; }
 .ib-page .pl-card:is(:hover, :focus-visible) .pl-cap b { color: var(--ib-accent); }
 
-@media (prefers-reduced-motion: no-preference) {
-    .ib-page .pl-card .pl-cover { transition: transform 0.24s var(--ib-snap); }
-    .ib-page .pl-card:hover .pl-cover { transform: scale(1.015); }
-}
 
 
 /* ---------- preview bar ---------- */

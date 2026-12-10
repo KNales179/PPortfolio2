@@ -208,7 +208,7 @@ export const getEngagementAnalytics = async (
 export const INTERACTION_ACTION_LABELS = {
     NAV_CLICK: "Navigation clicks",
     PROJECT_OPENED: "Projects opened",
-    RESUME_DOWNLOAD: "Résumé downloads",
+    RESUME_DOWNLOAD: "Resumé downloads",
     EMAIL_CLICK: "Email clicks",
     GITHUB_CLICK: "GitHub clicks",
     EXTERNAL_LINK_CLICK: "External link clicks",

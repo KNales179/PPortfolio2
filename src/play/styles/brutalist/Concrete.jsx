@@ -509,7 +509,7 @@ function Intercom() {
                             <a href={content.resumeHref} download>
                                 <span className="cn-buzzer" aria-hidden="true" />
                                 <span className="cn-strip">
-                                    <b>Résumé</b>
+                                    <b>Resumé</b>
                                     <span>Download (PDF)</span>
                                 </span>
                             </a>

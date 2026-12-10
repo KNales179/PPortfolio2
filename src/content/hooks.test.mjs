@@ -34,7 +34,7 @@ test("useProjects serves projects.json with the same keys as before", async () =
     assert.equal(useProjects(), result, "same object on every call");
 });
 
-test("the résumé link is always the bundled file", () => {
+test("the resumé link is always the bundled file", () => {
     const uploaded = { text: { site: { resumeUrl: "https://res.cloudinary.com/old.pdf" } } };
     assert.equal(resumeHref(uploaded), DEFAULT_RESUME_HREF);
     assert.match(DEFAULT_RESUME_HREF, /Nales_Ivhel_Resume\.pdf$/);

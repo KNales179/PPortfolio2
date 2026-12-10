@@ -96,7 +96,7 @@ export function HeroCentered({ data }) {
                             borderRadius: "var(--play-radius)",
                         }}
                     >
-                        Résumé
+                        Resumé
                         <Download size={16} />
                     </a>
                 </div>
@@ -207,7 +207,7 @@ export function HeroMasthead({ data }) {
                                     "var(--play-text)",
                             }}
                         >
-                            Résumé
+                            Resumé
                         </a>
                     </div>
                 </div>
@@ -430,7 +430,7 @@ export function HeroSlab({ data }) {
                             boxShadow: "var(--play-shadow)",
                         }}
                     >
-                        Résumé
+                        Resumé
                         <Download size={16} />
                     </a>
                 </div>
@@ -653,7 +653,7 @@ export function HeroChrome({ data }) {
                         }}
                     >
                         <Download size={15} />
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>
@@ -759,7 +759,7 @@ export function HeroPane({ data }) {
                                 "var(--play-blur)",
                         }}
                     >
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>
@@ -851,7 +851,7 @@ export function HeroPrism({ data }) {
                             color: "var(--play-text)",
                         }}
                     >
-                        Résumé
+                        Resumé
                         <Download size={15} />
                     </a>
                 </div>
@@ -947,7 +947,7 @@ export function HeroClay({ data }) {
                             borderRadius: "999px",
                         }}
                     >
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>
@@ -1070,7 +1070,7 @@ export function HeroBento({ data }) {
                     style={panelStyle}
                 >
                     <span className="text-lg font-semibold">
-                        Résumé
+                        Resumé
                     </span>
                     <Download size={18} />
                 </a>
@@ -1195,7 +1195,7 @@ export function HeroMaxi({ data }) {
                         }}
                     >
                         <Download size={15} />
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>
@@ -1290,7 +1290,7 @@ export function HeroAurora({ data }) {
                                 "var(--play-blur)",
                         }}
                     >
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>
@@ -1511,7 +1511,7 @@ export function HeroVintage({ data }) {
                             borderColor: "var(--play-text)",
                         }}
                     >
-                        Résumé
+                        Resumé
                     </a>
                 </div>
             </motion.div>

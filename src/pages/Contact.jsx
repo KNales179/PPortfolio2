@@ -362,7 +362,7 @@ function Contact() {
               </div>
 
 
-              {/* Résumé */}
+              {/* Resumé */}
               <a
                 href={resumeHref(content)}
                 download
@@ -376,7 +376,7 @@ function Contact() {
               >
                 <Download size={17} />
 
-                Download Résumé
+                Download Resumé
               </a>
 
               <ResumeUploadControl className="mt-2 justify-center" />

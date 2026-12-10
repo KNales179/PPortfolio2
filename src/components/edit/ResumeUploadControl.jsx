@@ -9,11 +9,11 @@ import { useEditMode } from "../../context/EditModeContext";
 // ResumeUploadControl
 // ============================================================
 //
-// A small "replace the résumé" affordance shown next to every
-// résumé download link while edit mode is on. Renders nothing
+// A small "replace the resumé" affordance shown next to every
+// resumé download link while edit mode is on. Renders nothing
 // on the public site.
 //
-//   <a href={resumeHref(content)} download>Download Résumé</a>
+//   <a href={resumeHref(content)} download>Download Resumé</a>
 //   <ResumeUploadControl />
 // ============================================================
 
@@ -57,7 +57,7 @@ function ResumeUploadControl({ className = "" }) {
         try {
             await replaceResume(file);
             setStatus("done");
-            setMessage("Résumé replaced.");
+            setMessage("Resumé replaced.");
             setTimeout(() => {
                 setStatus("idle");
                 setMessage("");
@@ -89,7 +89,7 @@ function ResumeUploadControl({ className = "" }) {
                 )}
                 {status === "uploading"
                     ? "Uploading…"
-                    : "Replace résumé (PDF)"}
+                    : "Replace resumé (PDF)"}
             </button>
 
             {message && (

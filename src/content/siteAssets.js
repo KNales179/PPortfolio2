@@ -2,7 +2,7 @@
 // SITE ASSETS
 // ============================================================
 //
-// The résumé is the file in public/: Nales_Ivhel_Resume.pdf.
+// The resumé is the file in public/: Nales_Ivhel_Resume.pdf.
 // Replace that file to update it.
 //
 // Callers still pass `content`, from when the admin could upload

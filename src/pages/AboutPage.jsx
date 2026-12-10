@@ -90,7 +90,7 @@ function AboutPage() {
                                     download
                                     onClick={() => trackInteraction("RESUME_DOWNLOAD", "about")}
                                 >
-                                    Download résumé
+                                    Download resumé
                                     <DownloadIcon />
                                 </a>
                                 <Link className="ib-lnk" to="/contact">Say hi</Link>

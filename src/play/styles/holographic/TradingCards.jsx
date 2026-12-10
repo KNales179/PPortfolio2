@@ -493,7 +493,7 @@ function Trade() {
                         <li>
                             <span>Checklist</span>
                             <a href={content.resumeHref} download>
-                                Résumé (PDF)
+                                Resumé (PDF)
                             </a>
                         </li>
                     </ul>

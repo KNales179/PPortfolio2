@@ -19,7 +19,7 @@ These two files are the portfolio's content. Edit them in VS Code and save, and 
 - A full Cloudinary link (`https://res.cloudinary.com/…`), or
 - A file you put in `public/`, written without a leading slash: `projects/FiCo.jpg` for `public/projects/FiCo.jpg`.
 
-**The résumé** is `public/Nales_Ivhel_Resume.pdf`. Replace that file to update it.
+**The resumé** is `public/Nales_Ivhel_Resume.pdf`. Replace that file to update it.
 
 **The homepage.**
 - `text.home.featured` lists project slugs. They lead "Selected work" in that order:

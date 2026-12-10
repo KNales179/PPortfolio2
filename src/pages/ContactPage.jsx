@@ -49,7 +49,7 @@ function ContactPage() {
                                         download
                                         onClick={() => trackInteraction("RESUME_DOWNLOAD", "contact-page")}
                                     >
-                                        <span className="k"><RollText>Résumé</RollText></span>
+                                        <span className="k"><RollText>Resumé</RollText></span>
                                         <span className="v">Download the PDF</span>
                                     </a>
                                 </li>

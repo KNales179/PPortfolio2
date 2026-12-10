@@ -335,7 +335,7 @@ function Curator() {
                     <li>
                         <b>Catalogue:</b>{" "}
                         <a href={content.resumeHref} download>
-                            résumé (PDF)
+                            resumé (PDF)
                         </a>
                     </li>
                 </ul>

@@ -559,7 +559,7 @@ function Counter() {
                             <dt>Flyer</dt>
                             <dd>
                                 <a href={content.resumeHref} download>
-                                    Take the résumé (PDF)
+                                    Take the resumé (PDF)
                                 </a>
                             </dd>
                         </div>

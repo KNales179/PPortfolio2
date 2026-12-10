@@ -684,7 +684,7 @@ function Letters() {
                             <dt>Back issues</dt>
                             <dd>
                                 <a href={content.resumeHref} download>
-                                    The résumé, as a PDF
+                                    The resumé, as a PDF
                                 </a>
                             </dd>
                         </div>
