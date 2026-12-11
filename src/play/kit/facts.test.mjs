@@ -31,7 +31,7 @@ const full = {
 test("projectFacts gathers what every style needs from a full project", () => {
     const facts = projectFacts(full);
     assert.equal(facts.statusKey, "complete");
-    assert.equal(facts.statusLabel, "Finished");
+    assert.equal(facts.statusLabel, "Maintaining");
     assert.deepEqual(facts.techs, ["React", "TypeScript"]);
     assert.equal(facts.summary, "Money, recorded.");
     assert.equal(facts.cover, "a.png");

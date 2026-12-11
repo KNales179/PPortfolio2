@@ -149,8 +149,8 @@
     margin: clamp(48px, 7vw, 88px) -4vw 0;
     rotate: -2deg;
     padding: 14px 0;
-    background: var(--ib-ink);
-    color: var(--ib-bg);
+    background: var(--ib-band);
+    color: var(--ib-band-ink);
     font-size: clamp(1rem, 1.9vw, 1.35rem);
     letter-spacing: -0.01em;
 }
@@ -266,7 +266,8 @@
 .ib-page .h-band :focus-visible { outline-color: currentColor; }
 
 /* padding-bottom: room for the tilted presets strip's lower corner (see .h-hero) */
-.ib-page .h-play { background: var(--ib-ink); color: var(--ib-bg); padding-bottom: calc(2.6vw + 8px); }
+/* the band colours: dark on light mode; a pastel tint of the accent in dark mode (not stark white) */
+.ib-page .h-play { background: var(--ib-band); color: var(--ib-band-ink); padding-bottom: calc(2.6vw + 8px); }
 
 .ib-page .h-giant {
     font-family: var(--ib-f-display);
@@ -282,7 +283,7 @@
 .ib-page .h-play-g p {
     max-width: 38ch;
     font-size: 1.12rem;
-    color: color-mix(in srgb, var(--ib-bg) 78%, var(--ib-ink));
+    color: color-mix(in srgb, var(--ib-band-ink) 78%, var(--ib-band));
 }
 
 .ib-page .h-play .ib-btn { background: var(--ib-bronze); color: var(--ib-bronze-ink); }

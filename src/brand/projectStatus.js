@@ -1,6 +1,6 @@
 // How each project status reads on the site.
 export const STATUS_LABEL = {
-    complete: "Finished",
+    complete: "Maintaining",
     incomplete: "In progress",
     planned: "Planned",
 };
