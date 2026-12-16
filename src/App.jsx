@@ -45,6 +45,7 @@ import PresetOr from "./play/PresetOr";
 import { ThemeProvider } from "./context/ThemeContext";
 
 import PublicShell from "./brand/PublicShell";
+import { STYLES_ENABLED } from "./features";
 
 
 // ============================================================
@@ -178,14 +179,19 @@ function App() {
                             }
                         />
 
-                        <Route path="/play" element={<PlayRedirect />} />
+                        {/* the Styles page, while it is switched on (src/features.js) */}
+                        <Route path="/play" element={STYLES_ENABLED ? <PlayRedirect /> : <Navigate to="/" replace />} />
 
                         <Route
                             path="/styles"
                             element={
-                                <Suspense fallback={null}>
-                                    <Play />
-                                </Suspense>
+                                STYLES_ENABLED ? (
+                                    <Suspense fallback={null}>
+                                        <Play />
+                                    </Suspense>
+                                ) : (
+                                    <Navigate to="/" replace />
+                                )
                             }
                         />
 

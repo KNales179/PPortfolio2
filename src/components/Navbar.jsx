@@ -6,6 +6,7 @@ import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { trackInteraction } from "../analytics/track";
 import { usePreset } from "../play/PresetContext";
 import ThemeToggle from "./ThemeToggle";
+import { STYLES_ENABLED } from "../features";
 
 const navigationLinks = [
   {
@@ -32,7 +33,7 @@ const navigationLinks = [
     label: "Styles",
     path: "/styles",
   },
-];
+].filter((link) => STYLES_ENABLED || link.path !== "/styles");
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);

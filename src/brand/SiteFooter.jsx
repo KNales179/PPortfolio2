@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { usePortfolioContent } from "../content/usePortfolioContent";
 import { trackLink } from "../analytics/track";
 import RollText from "./RollText";
+import { STYLES_ENABLED } from "../features";
 
 // ============================================================
 // FOOTER (quiet), on every public page
@@ -14,7 +15,7 @@ const PAGES = [
     { to: "/about", label: "About" },
     { to: "/styles", label: "Styles" },
     { to: "/contact", label: "Contact" },
-];
+].filter((page) => STYLES_ENABLED || page.to !== "/styles");
 
 
 function SiteFooter() {

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import ProjectCover, { ArrowIcon } from "../brand/ProjectCover";
+import { STYLES_ENABLED } from "../features";
 
 // ============================================================
 // HERO (loud): Swiss grid + collage, the giant outlined IVHEL
@@ -47,7 +48,7 @@ function HomeHero({ hero, collage, names, onOpen, onJump }) {
                         <ProjectCover project={collage[0]} className="c1" speed="-0.06" strike caption={false} onOpen={onOpen} />
                         <ProjectCover project={collage[1]} tone="b" className="c2" speed="0.05" strike caption={false} onOpen={onOpen} />
                         <ProjectCover project={collage[2]} tone="i" className="c3" speed="-0.11" strike caption={false} onOpen={onOpen} />
-                        <Link className="h-sticker ib-strike" to="/styles">Styles</Link>
+                        {STYLES_ENABLED && <Link className="h-sticker ib-strike" to="/styles">Styles</Link>}
                     </div>
                 </div>
             </div>

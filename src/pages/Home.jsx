@@ -16,6 +16,7 @@ import HomeJourney from "../home/HomeJourney";
 import HomeInsights from "../home/HomeInsights";
 import HomePlay from "../home/HomePlay";
 import ContactBand from "../brand/ContactBand";
+import { STYLES_ENABLED } from "../features";
 
 // ============================================================
 // HOME (spec §6 "Homepage")
@@ -62,7 +63,7 @@ function Home() {
             <HomeSkills skills={content.skills} />
             <HomeJourney journey={content.journey} />
             <HomeInsights />
-            <HomePlay styleNames={STYLE_NAMES} />
+            {STYLES_ENABLED && <HomePlay styleNames={STYLE_NAMES} />}
             <ContactBand />
 
             {openProject && (

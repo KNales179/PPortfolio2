@@ -12,6 +12,7 @@ import {
     getPreset,
 } from "./registry";
 import { switchMode } from "./modeTransition";
+import { STYLES_ENABLED } from "../features";
 
 
 // ============================================================
@@ -233,7 +234,7 @@ export const PresetProvider = ({ children }) => {
             reset,
             // The preset that is actually live on the main site,
             // or null when the default site is showing.
-            livePreset: applied ? chosen : null,
+            livePreset: applied && STYLES_ENABLED ? chosen : null,
 
             overrides,
             setOverride,

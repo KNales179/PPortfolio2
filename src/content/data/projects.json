@@ -378,7 +378,7 @@
                     "slug": "personal-portfolio",
                     "name": "Personal Portfolio",
                     "type": "Interactive Developer Portfolio",
-                    "description": "My personal portfolio, rebuilt around its own brand, I-Bell: a home for my projects, skills and journey, plus fifteen complete styles that can restyle the whole site.",
+                    "description": "My personal portfolio, rebuilt around its own brand, I-Bell: a home for my projects, certificates and the story behind them.",
                     "layout": "landscape",
                     "status": "complete",
                     "github": "https://github.com/KNales179/portfolio-Nales",
@@ -389,7 +389,6 @@
                               "React",
                               "Vite",
                               "GSAP",
-                              "Three.js",
                               "Tailwind CSS",
                               "Framer Motion",
                               "Claude Code"
@@ -399,33 +398,31 @@
                                         "Learned how to build a brand rather than pick colours: I-Bell, an eye-bell mark, a single palette and three typefaces with fixed roles, applied the same way on every page.",
                                         "Learned to design motion for every device and every person: the site picks full, light or no animation from what the device can handle and from the visitor's reduced-motion setting, and anything that moves on its own stops within five seconds or can be paused.",
                                         "Learned that real content decides a layout. Tall phone screenshots and wide dashboard screenshots can't share one fixed frame, so images are shown whole and sized by their shape instead of cropped to fit.",
-                                        "Learned the View Transitions API, which lets each of the fifteen styles switch between light and dark with its own animation instead of a plain flick.",
+                                        "Learned to make a site feel instant: converting the images to WebP took them from about 24 MB to under 3 MB, and the pictures other pages need are fetched quietly in the background, so a page opens without visibly loading.",
                                         "Put GSAP into practice at a larger scale: the light/dark switch is one long GSAP timeline, with labelled cursors that select and cut the page and a wave of tiles that rebuilds it, and the same animations step down to lighter versions on slower devices."
                               ],
                               "challenges": [
-                                        "The first version used named design trends for its styles, and the result looked generic. Each of the fifteen styles was rebuilt around a real object or place (a gallery, a magazine, a manual page, a rental shelf), with its own layout on every page and one interaction drawn from that object.",
-                                        "Keeping fifteen styles complete was a challenge in itself: every one needed all five pages, light and dark modes, three levels of motion, a phone layout, and the same content as the main site, so no style felt like a teaser.",
+                                        "The logo took several rounds before it felt right. I built a lab page to try different animations side by side, kept the ones with meaning behind them, and ended up with four: the bell drawn from its geometry, typed as code, glitching in, and drawn by hand.",
+                                        "Images worked on my machine but broke for others when the site was opened from a different address, because their paths were relative to the page. Giving every image its full address fixed it everywhere at once.",
                                         "Small interactive details turned out to have real edge cases. The hover tag that labels clickable things could get stuck on screen after a quick mouse sweep or when the pointer left the window, and was rebuilt to check what is under the pointer on every move."
                               ],
                               "technical": [
                                         "React and Vite, with all public content kept in project files, so the public site needs no backend to load.",
                                         "GSAP drives the main motion, including the light/dark switch, where a crew of labelled cursors cuts the page away and a wave of tiles rebuilds it in the new theme.",
-                                        "Each of the fifteen styles is a separately loaded module with its own scoped styles and self-hosted fonts, so the main site never downloads a style the visitor doesn't open.",
-                                        "Three.js renders the galaxy in the Star Chart style, loaded only for that style and only on devices that get full motion.",
-                                        "A visitor can customise a style's colours and fonts, share it as a link, and apply it to the whole site, with the choice remembered on their device.",
+                                        "Four logo animations take turns as the opening intro, one per visit, and the bell in the \"Say hi\" band plays them in a loop that only runs while it is on screen and can be paused.",
+                                        "Images are WebP, sized to how they are shown, and they hold their shape while loading, so the page never jumps.",
                                         "Layouts and images are checked with automated tests and scripted headless-browser runs on desktop and phone widths."
                               ],
                               "reflection": [
                                         "This project became much more than a portfolio for me. It started as a single landing page and grew into a site that shows the kind of work I can build.",
-                                        "An earlier version of this page said I wanted visitors to experience different layouts and presentation styles. The Styles section is that idea finished: fifteen complete ways to see the same portfolio, each one something you can actually use.",
-                                        "It also pushed me further into frontend work. I have usually been more comfortable on the backend, but designing a brand, a motion system and fifteen distinct styles made me think about how a page feels as much as whether it works."
+                                        "It also pushed me further into frontend work. I have usually been more comfortable on the backend, but designing a brand and a motion system made me think about how a page feels as much as whether it works."
                               ]
                     },
                     "descriptions": [
                               {
                                         "texts": [
                                                   "The Home page introduces me and the work at a glance: my name and role, a collage of featured projects, and a strip of every project name running across the page.",
-                                                  "Below that come the selected work, my skills, the journey so far, a way into the Styles, and a closing \"Say hi\" band where visitors can ring the bell and send a message.",
+                                                  "Below that come the selected work, my skills, the journey so far, and a closing \"Say hi\" band where visitors can ring the bell and send a message.",
                                                   "A side navigation stays on every page. The site switches between light and dark with an animated transition, and its motion adapts to the device: full animation where the device can handle it, lighter effects where it can't, and none for visitors who prefer reduced motion."
                                         ],
                                         "images": [
@@ -434,7 +431,7 @@
                               },
                               {
                                         "texts": [
-                                                  "The Projects page groups every project by its status (finished, in progress and planned) with a count for each, so the state of the work is clear before opening anything.",
+                                                  "The Projects page groups every project by its status (maintaining, in progress and planned) with a count for each, so the state of the work is clear before opening anything.",
                                                   "Each project opens into its own deep-dive, with screenshots, what it does, what I learned, the challenges, and links to the live site or a demo where there is one."
                                         ],
                                         "images": [
@@ -462,15 +459,6 @@
                                                   "The Contact page is the \"Say hi\" band: ring the bell, write a message, and it arrives in my inbox. My other channels and my resumé are there too."
                                         ],
                                         "images": []
-                              },
-                              {
-                                        "texts": [
-                                                  "Styles is the part of the portfolio I enjoyed building most: fifteen complete styles for the same content, each based on a real object or place, such as a museum gallery, a magazine, a Unix manual page, a video rental shelf, trading cards and a star chart.",
-                                                  "Each style has its own layout on every page, its own interaction, and its own way of switching between light and dark. A visitor can try one, adjust its colours and fonts, share a link to it, or apply it to the whole site with an animated transition."
-                                        ],
-                                        "images": [
-                                                  "projects/PersonalPortfolio/portfolio-styles.webp"
-                                        ]
                               }
                     ],
                     "order": 5

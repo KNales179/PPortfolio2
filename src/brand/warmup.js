@@ -1,5 +1,6 @@
 import { onIntroReveal } from "./intro";
 import { shouldWarm, warmList } from "./warmupPlan.js";
+import { STYLES_ENABLED } from "../features";
 
 // ============================================================
 // WARM-UP: other pages ready before they are opened
@@ -52,7 +53,7 @@ export const startWarmup = (content, projects) => {
             }
         };
         await Promise.all(Array.from({ length: AT_ONCE }, worker));
-        import("../pages/Play").catch(() => {});
+        if (STYLES_ENABLED) import("../pages/Play").catch(() => {});
     };
 
     const begin = () => onIntroReveal(() => whenIdle(run));

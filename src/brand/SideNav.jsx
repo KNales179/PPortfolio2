@@ -7,6 +7,7 @@ import { RING_NAV_EVENT, followEye } from "./bellMotion";
 import { ringGlitch } from "./bellPlays";
 import { usePortfolioContent } from "../content/usePortfolioContent";
 import { trackInteraction } from "../analytics/track";
+import { STYLES_ENABLED } from "../features";
 
 // ============================================================
 // SIDE NAV (spec §7)
@@ -45,7 +46,7 @@ const PAGES = [
     { to: "/about", label: "About", icon: "about" },
     { to: "/contact", label: "Contact", icon: "contact" },
     { to: "/styles", label: "Styles", icon: "styles" },
-];
+].filter((page) => STYLES_ENABLED || page.to !== "/styles");
 
 const DEFAULT_BIO = "Turning ideas into reality, from the first rough sketch to a finished, working product.";
 
