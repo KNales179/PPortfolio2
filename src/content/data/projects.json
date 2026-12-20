@@ -294,7 +294,7 @@
                     "type": "Offline Tricycle Fare App for Lucena City",
                     "description": "Sakto (\"Tamang pamasahe\") tells a tricycle passenger in Lucena City the right fare before the ride. Set where you're getting on and where you're going, and Sakto finds the road route and works out the fare from the city's fare table, with no signal needed. It's a rebuild of my earlier FareCheck Lucena app, made as a web app you can install.",
                     "layout": "landscape",
-                    "status": "incomplete",
+                    "status": "complete",
                     "github": "https://github.com/KNales179/FareCheckLucena",
                     "liveLink": "",
                     "demoLink": "",
