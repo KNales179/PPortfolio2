@@ -31,6 +31,6 @@ test("fewer projects than slots leaves the later slots empty", () => {
 });
 
 test("without a list, the default order is used", () => {
-    assert.deepEqual(DEFAULT_FEATURED, ["fico", "toda-go-mobile", "farecheck-lucena", "tirs", "beya"]);
+    assert.deepEqual(DEFAULT_FEATURED, ["fico", "toda-go-mobile", "sakto", "tirs", "beya"]);
     assert.equal(pickFeatured([p("tirs"), p("fico")]).feature.slug, "fico");
 });

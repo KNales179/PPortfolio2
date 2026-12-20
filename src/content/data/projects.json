@@ -289,27 +289,30 @@
           },
           {
                     "id": "6aa1c4703d8c46b918d0b624",
-                    "slug": "farecheck-lucena",
-                    "name": "FareCheck Lucena",
-                    "type": "Offline Mobile Fare Calculator",
-                    "description": "An offline mobile application for calculating and verifying tricycle fares within Lucena City using local route data, offline maps, and an official fare matrix.",
-                    "layout": "portrait",
-                    "status": "complete",
+                    "slug": "sakto",
+                    "name": "Sakto",
+                    "type": "Offline Tricycle Fare App for Lucena City",
+                    "description": "Sakto (\"Tamang pamasahe\") tells a tricycle passenger in Lucena City the right fare before the ride. Set where you're getting on and where you're going, and Sakto finds the road route and works out the fare from the city's fare table, with no signal needed. It's a rebuild of my earlier FareCheck Lucena app, made as a web app you can install.",
+                    "layout": "landscape",
+                    "status": "incomplete",
                     "github": "https://github.com/KNales179/FareCheckLucena",
                     "liveLink": "",
                     "demoLink": "",
-                    "image": "projects/FareCheck.jpg",
+                    "image": "projects/Sakto/sakto-landing.webp",
                     "technologies": [
-                              "React Native",
-                              "Expo",
+                              "React",
                               "TypeScript",
-                              "Native Android Integration",
-                              "MapLibre",
-                              "GraphHopper",
-                              "AsyncStorage",
-                              "Node.js",
-                              "MongoDB",
-                              "NativeWind"
+                              "Vite",
+                              "Tailwind CSS",
+                              "MapLibre GL",
+                              "PMTiles",
+                              "OpenStreetMap",
+                              "MiniSearch",
+                              "GSAP",
+                              "PWA (Workbox)",
+                              "Vitest",
+                              "Playwright",
+                              "Claude Code"
                     ],
                     "notes": {
                               "learned": [
@@ -323,52 +326,34 @@
                                         "I had to learn how to decide what information should come from the backend, what should be stored locally, and what could be embedded directly into the application. This required treating local data as an important part of the system rather than simply using it as a fallback when the internet was unavailable."
                               ],
                               "technical": [
-                                        "React Native and Expo were used to develop the mobile application.",
-                                        "MapLibre React Native was used for map rendering, including offline map data.",
-                                        "GraphHopper was integrated for offline route calculation, allowing routes to be calculated locally without depending on an online routing service.",
-                                        "AsyncStorage was used to store application data locally on the device, including the latest available fare matrix and other necessary information.",
-                                        "Essential offline map and routing data were embedded with the application so core functionality remained available without an internet connection.",
-                                        "The application uses a local-first data approach where necessary information is available on the device while the backend is used for updating and synchronizing data when connectivity is available.",
-                                        "Node.js and Express provide the backend API used for retrieving updated fare and application data when an internet connection is available.",
-                                        "MongoDB Atlas is used as the remote database for managing the application's server-side data."
+                                        "A one-time 'Lucena pack' is prepared ahead from OpenStreetMap data by scripts: a map file (PMTiles), a compact road network, a places index and the fare table.",
+                                        "Routing runs on the phone in a Web Worker over a hand-built road graph, so no online routing service is needed. Lucena's whole road network is small enough for this to be fast.",
+                                        "Place search uses MiniSearch over the local places index, and the map is drawn with MapLibre GL, flat by default with a button to tilt it into 3D.",
+                                        "The app is a PWA: Workbox caches everything after the first download, and it has no backend, accounts or analytics.",
+                                        "Tested with Vitest and end-to-end with Playwright."
                               ],
                               "reflection": [
+                                        "Rebuilding FareCheck as Sakto showed me how much better a second attempt can be once I understand the problem: the first version taught me offline design, and the rebuild applied it properly, with a smaller download, no backend and a clear source for every fare.",
                                         "FareCheck Lucena changed how I think about application architecture. Before this project, I was more accustomed to applications depending heavily on the backend and database. Building an offline application taught me that a mobile system can be designed to remain useful even when those services are unavailable.",
-                                        "The biggest lesson was understanding that offline functionality is not simply a feature that can be added at the end of development. It affects how data is stored, how the application retrieves information, and how the backend and mobile application work together.",
-                                        "This project also taught me to be more deliberate about deciding which data is actually necessary for the application to function. Instead of sending every request to the backend, the application can keep essential information locally and only communicate with the server when it actually needs updated data.",
-                                        "Coming into the project without prior knowledge of offline mobile development made the process challenging, but it gave me experience with a type of application architecture I had never worked with before. It also helped me understand that building for unreliable connectivity requires designing around the possibility that the network simply will not be there."
+                                        "The biggest lesson was understanding that offline functionality is not simply a feature that can be added at the end of development. It affects how data is stored, how the application retrieves information, and how the backend and mobile application work together."
                               ]
                     },
                     "descriptions": [
                               {
-                                        "images": [
-                                                  "Manus/FareCheck/Map.webp"
-                                        ],
                                         "texts": [
-                                                  "The Map page provides the main interface for selecting the origin and destination of a tricycle trip within Lucena City. Users can manually set their starting point and destination through the offline map or available location search, allowing the application to determine the trip without requiring an active internet connection or GPS for the selected starting point.",
-                                                  "After both locations are selected, the application validates that the points are within Lucena City and calculates the appropriate road route between them using locally available routing data. The calculated route is displayed directly on the map as a route line, giving users a visual representation of the path used to determine the trip distance.",
-                                                  "The map and routing functionality are designed to operate offline, with the necessary map tiles, location data, and routing resources stored locally on the device. This allows users to select locations and generate a route even when an internet connection is unavailable, providing the distance information required for the fare calculation process."
+                                                  "Set your start (your location, a search, or a tap on the map) and your destination (any place or barangay in Lucena). Sakto follows the actual road route, not a straight line, measures it, and works out the fare from the city's tricycle fare table.",
+                                                  "The breakdown is one tap away: the base fare and the distance it covers, the rate per kilometre after that, and the 20% discount for students, seniors and PWDs when it's switched on. Every fare table shows its source, the ordinance number, the year it was passed and when it was last checked, so the fare is something a passenger can show a driver.",
+                                                  "After a one-time download of about 2.9 MB, everything works with no connection at all: the map of Lucena, its roads, the places to search and the fare table. There are no accounts, nothing is sent from the phone, and location stays off unless the passenger turns it on."
+                                        ],
+                                        "images": [
+                                                  "projects/Sakto/sakto-landing.webp"
                                         ]
                               },
                               {
-                                        "images": [
-                                                  "Manus/FareCheck/FareCheck.webp"
-                                        ],
                                         "texts": [
-                                                  "The FareCheck page calculates the estimated tricycle fare based on the route selected from the map. Users can choose between the applicable Regular and Special fare types and indicate whether the passenger is eligible for the available discount. These selections determine which fare rules are applied to the calculated trip.",
-                                                  "The application uses the route distance together with the locally stored fare matrix to calculate the corresponding fare. For regular fares, the calculation applies the official base fare, included distance, and additional fare per kilometer, while the Special fare uses its corresponding rates. Eligible passengers can also have the applicable discount automatically reflected in the calculation.",
-                                                  "The resulting fare is presented through a detailed fare breakdown showing the trip distance, base or included fare, additional distance charges, discount, and final amount. Once a fare has been generated, the result is locked to prevent the active route information from changing the displayed calculation until the user chooses to generate another fare."
-                                        ]
-                              },
-                              {
-                                        "images": [
-                                                  "Manus/FareCheck/FareMatrix.webp"
+                                                  "Sakto replaces FareCheck Lucena, a React Native app I first built while working at the Lucena TFRO, which was never put into use. The new version has its own name and brand, has no ties to TFRO or the city government, and runs as an installable web app instead of a native Android app."
                                         ],
-                                        "texts": [
-                                                  "The Fare Matrix page provides users with the official reference information used by FareCheck Lucena when calculating tricycle fares. It presents the applicable fare rates and explains the basic computation used to determine the passenger's fare based on the distance of the trip.",
-                                                  "The page also provides the official source of the fare information, including the relevant Lucena City fare ordinance and TFRO reference materials. Users can view the official fare matrix and supporting information directly within the application, allowing them to understand the basis of the calculation rather than relying only on the final amount displayed by the fare calculator.",
-                                                  "For additional verification or concerns regarding tricycle fares, the page provides the official TFRO contact information and relevant reference links. This gives users a direct way to consult the responsible office and verify the fare information used by the application."
-                                        ]
+                                        "images": []
                               }
                     ],
                     "order": 4

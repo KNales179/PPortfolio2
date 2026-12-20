@@ -13,7 +13,7 @@
 //   collage   the first three, for the hero
 // ============================================================
 
-export const DEFAULT_FEATURED = ["fico", "toda-go-mobile", "farecheck-lucena", "tirs", "beya"];
+export const DEFAULT_FEATURED = ["fico", "toda-go-mobile", "sakto", "tirs", "beya"];
 
 
 export const pickFeatured = (projects, featured = DEFAULT_FEATURED) => {
