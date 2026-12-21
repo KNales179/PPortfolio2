@@ -8,6 +8,7 @@ import BrandIntro from "./BrandIntro";
 import { startTierProbe } from "./tier";
 import { finishThemeSwitch } from "./themeSwitch";
 import { startWarmup } from "./warmup";
+import { usePageMotion } from "./pageMotion";
 import { usePortfolioContent } from "../content/usePortfolioContent";
 import { useProjects } from "../content/useProjects";
 
@@ -72,6 +73,10 @@ function PublicShell({ children }) {
         finishThemeSwitch();
         window.scrollTo(0, 0);
     }, [pathname]);
+
+    // Each page enters gently, and its sections reveal on scroll
+    // (after the jump to the top above, so it measures the new page).
+    usePageMotion(pathname);
 
     return (
         <div className={`ib${pinned ? " pinned" : ""}`}>
