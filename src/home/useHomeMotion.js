@@ -70,10 +70,19 @@ export const useHomeMotion = (rootRef) => {
                 intro.kill();
             });
 
-            // ---------- parallax and strips, tied to scroll ----------
+            // ---------- parallax and strips ----------
+            // The strips drift on their own (and scrolling still pushes them).
+            // The drift pauses while a strip is hovered, off screen, or the
+            // tab is hidden.
             const floaters = [...root.querySelectorAll("[data-speed]")];
             const strips = [...root.querySelectorAll(".h-strip-in")];
+            const DRIFT = 40; // px per second
             let ticking = false;
+            let drift = 0;
+            let last = 0;
+            let frame = 0;
+            let held = false;
+            let visible = true;
 
             const update = () => {
                 ticking = false;
@@ -85,11 +94,52 @@ export const useHomeMotion = (rootRef) => {
                     const half = el.scrollWidth / 2;
                     if (!half) return;
                     const dir = Number(el.dataset.dir);
-                    const travel = (window.innerHeight - el.parentElement.getBoundingClientRect().top) * 0.45;
+                    const travel = (window.innerHeight - el.parentElement.getBoundingClientRect().top) * 0.45 + drift;
                     const x = ((travel % half) + half) % half;
                     el.style.transform = `translateX(${(dir < 0 ? -x : x - half).toFixed(1)}px)`;
                 });
             };
+
+            const tick = (now) => {
+                if (last) drift += (Math.min(now - last, 100) / 1000) * DRIFT;
+                last = now;
+                update();
+                frame = window.requestAnimationFrame(tick);
+            };
+            const syncDrift = () => {
+                const run = visible && !held && !document.hidden;
+                if (run && !frame) {
+                    last = 0;
+                    frame = window.requestAnimationFrame(tick);
+                } else if (!run && frame) {
+                    window.cancelAnimationFrame(frame);
+                    frame = 0;
+                }
+            };
+            const watch = typeof IntersectionObserver === "undefined"
+                ? null
+                : new IntersectionObserver((entries) => {
+                    visible = entries.some((entry) => entry.isIntersecting);
+                    syncDrift();
+                });
+            const hold = () => { held = true; syncDrift(); };
+            const release = () => { held = false; syncDrift(); };
+            strips.forEach((el) => {
+                watch?.observe(el.parentElement);
+                el.parentElement.addEventListener("pointerenter", hold);
+                el.parentElement.addEventListener("pointerleave", release);
+            });
+            document.addEventListener("visibilitychange", syncDrift);
+            syncDrift();
+            cleanups.push(() => {
+                window.cancelAnimationFrame(frame);
+                watch?.disconnect();
+                document.removeEventListener("visibilitychange", syncDrift);
+                strips.forEach((el) => {
+                    el.parentElement.removeEventListener("pointerenter", hold);
+                    el.parentElement.removeEventListener("pointerleave", release);
+                });
+            });
 
             const queue = () => {
                 if (!ticking) {
