@@ -317,6 +317,20 @@
         "sakto",
         "tirs",
         "beya"
+      ],
+      "ribbon": [
+        "TypeScript",
+        "React",
+        "React Native",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Supabase",
+        "MongoDB",
+        "Expo",
+        "Tailwind CSS",
+        "GSAP",
+        "Vercel"
       ]
     },
     "nav": {

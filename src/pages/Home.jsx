@@ -38,9 +38,11 @@ function Home() {
 
     const hero = content.text.hero || {};
     const sets = pickFeatured(projects, content.text.home?.featured);
-    const projectNames = [sets.feature, sets.side, ...sets.row, ...sets.also]
-        .filter(Boolean)
-        .map((project) => project.name);
+    // The hero ribbon lists the stack (content.json → text.home.ribbon), so the
+    // homepage does not repeat the project names shown just above and below.
+    const ribbon = Array.isArray(content.text.home?.ribbon) && content.text.home.ribbon.length
+        ? content.text.home.ribbon
+        : (content.skills || []).flatMap((skill) => skill.items || []).slice(0, 12);
 
     useHomeMotion(rootRef);
 
@@ -58,7 +60,7 @@ function Home() {
 
     return (
         <div className="ib-page ib-home" ref={rootRef}>
-            <HomeHero hero={hero} collage={sets.collage} names={projectNames} onOpen={open} onJump={jump} />
+            <HomeHero hero={hero} collage={sets.collage} names={ribbon} onOpen={open} onJump={jump} />
             <HomeWork sets={sets} onOpen={open} />
             <HomeSkills skills={content.skills} />
             <HomeJourney journey={content.journey} />
